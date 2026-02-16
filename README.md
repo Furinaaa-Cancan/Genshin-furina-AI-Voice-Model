@@ -23,28 +23,28 @@
 <div align="center">
 
 ### 🏠 主页界面
-<img src="网页图片/2e95730cd42f89a4814c397d3bc402de.jpg" alt="主页" width="90%"/>
+<img src="assets/screenshots/2e95730cd42f89a4814c397d3bc402de.jpg" alt="主页" width="90%"/>
 
 *优雅的主页设计,展示项目核心功能和导航*
 
 ---
 
 ### 💬 AI 对话界面
-<img src="网页图片/f965c295c5087ab91d8543cf43fda5e3.jpg" alt="对话界面" width="90%"/>
+<img src="assets/screenshots/f965c295c5087ab91d8543cf43fda5e3.jpg" alt="对话界面" width="90%"/>
 
 *实时 AI 对话,支持文本和语音交互*
 
 ---
 
 ### 🎤 语音生成系统
-<img src="网页图片/336a45de960bef53a82e0457ad3a15dc.jpg" alt="语音生成" width="90%"/>
+<img src="assets/screenshots/336a45de960bef53a82e0457ad3a15dc.jpg" alt="语音生成" width="90%"/>
 
 *强大的 TTS 系统,可精细调节语音参数*
 
 ---
 
 ### 🛠️ 技术栈展示
-<img src="网页图片/e10696cbcbfa4afda26ea253bfc92d16.jpg" alt="技术栈" width="90%"/>
+<img src="assets/screenshots/e10696cbcbfa4afda26ea253bfc92d16.jpg" alt="技术栈" width="90%"/>
 
 *采用现代化 AI 技术栈构建*
 
@@ -299,7 +299,7 @@ chmod +x start_furina_website.sh
 
 ### 💬 文本对话
 
-<img src="网页图片/9a9b1dceb3f1a8d6f44e6f58e5f7cd13.jpg" alt="主页" width="600"/>
+<img src="assets/screenshots/9a9b1dceb3f1a8d6f44e6f58e5f7cd13.jpg" alt="主页" width="600"/>
 
 1. **访问主页**: 打开浏览器访问 `http://localhost:3000`
 2. **开始对话**: 点击"体验语音生成"或"AI Chat"按钮
