@@ -6,7 +6,7 @@
 
 ### 基于 GPT-SoVITS 和 Qwen2.5 的原神角色 AI 对话系统
 
-[![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/yourusername/furina-ai)
+[![Version](https://img.shields.io/badge/version-1.0.0-blue)](https://github.com/Furinaaa-Cancan/Genshin-furina-AI-Voice-Model)
 [![Python](https://img.shields.io/badge/python-3.11+-green)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-orange)](LICENSE)
 [![GPT-SoVITS](https://img.shields.io/badge/GPT--SoVITS-latest-purple)](https://github.com/RVC-Boss/GPT-SoVITS)
@@ -193,7 +193,7 @@
 
 ```bash
 # 克隆仓库
-git clone https://github.com/yourusername/furina-ai.git
+git clone https://github.com/Furinaaa-Cancan/Genshin-furina-AI-Voice-Model.git
 cd furina-ai
 ```
 
@@ -659,8 +659,8 @@ print(torch.backends.mps.is_available())  # 应返回True
 
 ## �📧 联系方式
 
-- 💬 **问题反馈**: [GitHub Issues](https://github.com/yourusername/furina-ai/issues)
-- 🗨️ **讨论交流**: [GitHub Discussions](https://github.com/yourusername/furina-ai/discussions)
+- 💬 **问题反馈**: [GitHub Issues](https://github.com/Furinaaa-Cancan/Genshin-furina-AI-Voice-Model/issues)
+- 🗨️ **讨论交流**: [GitHub Discussions](https://github.com/Furinaaa-Cancan/Genshin-furina-AI-Voice-Model/discussions)
 - 📧 **邮件联系**: your-email@example.com
 - 🐦 **Twitter**: [@YourHandle](https://twitter.com/yourhandle)
 
@@ -686,7 +686,7 @@ in the Software without restriction...
 
 如果这个项目对你有帮助,请给个 Star 支持一下! ⭐
 
-[![Star History Chart](https://api.star-history.com/svg?repos=yourusername/furina-ai&type=Date)](https://star-history.com/#yourusername/furina-ai&Date)
+[![Star History Chart](https://api.star-history.com/svg?repos=Furinaaa-Cancan/Genshin-furina-AI-Voice-Model&type=Date)](https://star-history.com/#Furinaaa-Cancan/Genshin-furina-AI-Voice-Model&Date)
 
 ---
 
