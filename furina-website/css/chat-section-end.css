@@ -1,0 +1,48 @@
+/* ==========================================
+   🔧 Chat Section 结束修复
+   确保chat section后立即结束，无多余空白
+   ========================================== */
+
+/* 强制移除所有section的最小高度 */
+.chat-section,
+#chat,
+.chat-integrated-with-tech,
+.chat-section.chat-integrated-with-tech,
+#chat.chat-section {
+    min-height: 0 !important;
+    height: auto !important;
+}
+
+/* 强制设置body和html */
+html {
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+}
+
+body {
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    display: block !important;
+}
+
+/* 移除sticky定位 */
+#chat {
+    position: relative !important;
+}
+
+/* 限制chat section底部padding */
+.chat-section {
+    padding-bottom: 40px !important;
+    margin-bottom: 0 !important;
+}
+
+/* 确保页面在footer后停止滚动 */
+body::after {
+    content: '';
+    display: block;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}

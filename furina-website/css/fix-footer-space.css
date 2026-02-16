@@ -1,0 +1,51 @@
+/* ==========================================
+   🔧 修复页脚底部多余空间
+   ========================================== */
+
+/* 确保所有固定/绝对定位元素不占用文档流空间 */
+.modal,
+#imageModal,
+.btn-fab,
+#fabButton,
+.social-modal,
+#socialModal {
+    position: fixed !important;
+    pointer-events: none;
+}
+
+.modal.active,
+#imageModal.active,
+.social-modal.active,
+#socialModal.active,
+.btn-fab,
+#fabButton {
+    pointer-events: auto;
+}
+
+/* 确保页脚是最后一个可见元素 */
+.footer-premium,
+.footer-elegant {
+    margin-bottom: 0 !important;
+    display: block !important;
+    visibility: visible !important;
+}
+
+/* 防止页脚后有额外滚动空间 */
+body {
+    padding-bottom: 0 !important;
+}
+
+html, body {
+    scroll-padding-bottom: 0 !important;
+}
+
+/* 确保页面高度正好等于内容高度 */
+html {
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+body {
+    min-height: 0 !important;
+    height: auto !important;
+}

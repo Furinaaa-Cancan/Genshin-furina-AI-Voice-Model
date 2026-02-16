@@ -1,0 +1,50 @@
+/* ==========================================
+   📜 层叠滚动效果 - Stacking Scroll
+   上一个section固定，下一个section从下往上覆盖
+   ========================================== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/* Hero section - 正常滚动 */
+.hero-section {
+    min-height: 100vh;
+    height: 100vh;
+    position: relative;
+    z-index: 1;
+}
+
+/* Tech-stack section - 正常滚动 */
+#tech-stack {
+    position: relative;
+    z-index: 2;
+}
+
+/* 所有需要层叠效果的section */
+#chat {
+    min-height: 100vh !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 3 !important;
+}
+
+/* 禁用平滑滚动（可访问性） */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* 移动端优化 - 禁用sticky效果 */
+@media (max-width: 768px) {
+    #chat {
+        position: relative !important;
+        min-height: auto !important;
+    }
+}

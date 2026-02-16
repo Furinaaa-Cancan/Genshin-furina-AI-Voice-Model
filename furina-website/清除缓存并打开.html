@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>清除缓存并打开</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'SF Pro Display', -apple-system, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 50px;
+            max-width: 600px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideIn 0.5s ease-out;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1 {
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        .emoji {
+            font-size: 4rem;
+            margin: 20px 0;
+            animation: bounce 2s ease-in-out infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        .message {
+            font-size: 1.2rem;
+            color: #4a5568;
+            margin: 20px 0;
+            line-height: 1.8;
+        }
+        .highlight {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        .btn {
+            display: inline-block;
+            padding: 18px 40px;
+            margin: 20px 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        .step {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .step h3 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .step-number {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+        .code {
+            background: #2d3748;
+            color: #48bb78;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Monaco', monospace;
+            margin: 10px 0;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        #countdown {
+            font-size: 3rem;
+            color: #667eea;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="emoji">🌊</div>
+        <h1>准备打开芙宁娜对话</h1>
+        
+        <div class="message">
+            页面已添加<span class="highlight">强力冲突修复</span><br>
+            即将自动打开主页...
+        </div>
+        
+        <div id="countdown">3</div>
+        
+        <div class="step">
+            <h3>
+                <span class="step-number">!</span>
+                打开后请立即按下：
+            </h3>
+            <div class="code">
+                Mac: Cmd + Shift + R<br>
+                Win: Ctrl + Shift + R
+            </div>
+            <p style="color: #718096; margin-top: 10px; text-align: center;">
+                强制刷新以清除所有缓存
+            </p>
+        </div>
+        
+        <button class="btn" onclick="openNow()">
+            立即打开
+        </button>
+        
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #e2e8f0;">
+            <p style="color: #64748b; font-size: 0.95rem;">
+                ✅ 已添加 chat-fix.js 冲突修复脚本<br>
+                ✅ 已添加版本号强制刷新<br>
+                ✅ 已优化事件绑定逻辑
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        let count = 3;
+        const countdownEl = document.getElementById('countdown');
+        
+        const timer = setInterval(() => {
+            count--;
+            countdownEl.textContent = count;
+            
+            if (count === 0) {
+                clearInterval(timer);
+                openNow();
+            }
+        }, 1000);
+        
+        function openNow() {
+            clearInterval(timer);
+            
+            // 添加时间戳确保不使用缓存
+            const timestamp = Date.now();
+            const url = `index.html?t=${timestamp}#chat`;
+            
+            // 打开新窗口
+            const win = window.open(url, '_blank');
+            
+            // 显示提示
+            setTimeout(() => {
+                countdownEl.textContent = '✓';
+                countdownEl.style.color = '#48bb78';
+                
+                document.querySelector('.message').innerHTML = `
+                    <div style="color: #48bb78; font-weight: 600; margin: 20px 0;">
+                        ✅ 页面已打开！
+                    </div>
+                    <div style="color: #f56565; font-weight: 700; font-size: 1.3rem; animation: pulse 1s ease-in-out infinite;">
+                        ⚠️ 现在按 Cmd+Shift+R 刷新！
+                    </div>
+                `;
+                
+                // 添加脉冲动画
+                const style = document.createElement('style');
+                style.textContent = `
+                    @keyframes pulse {
+                        0%, 100% { opacity: 1; transform: scale(1); }
+                        50% { opacity: 0.7; transform: scale(1.05); }
+                    }
+                `;
+                document.head.appendChild(style);
+            }, 500);
+        }
+    </script>
+</body>
+</html>

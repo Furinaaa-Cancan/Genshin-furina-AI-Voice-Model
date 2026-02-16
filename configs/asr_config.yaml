@@ -1,0 +1,39 @@
+# ASR配置 - Faster-Whisper
+
+asr:
+  provider: "faster-whisper"
+  
+  # 模型配置
+  model:
+    size: "medium"  # tiny, base, small, medium, large-v2, large-v3
+    download_root: "models/asr"
+    device: "auto"  # auto, cpu, cuda, mps
+    compute_type: "default"  # default, int8, float16, float32
+    
+  # 识别参数
+  transcription:
+    language: "zh"  # 主要识别中文
+    task: "transcribe"  # transcribe 或 translate
+    beam_size: 5
+    best_of: 5
+    patience: 1.0
+    temperature: [0.0, 0.2, 0.4, 0.6, 0.8, 1.0]
+    
+  # 音频预处理
+  preprocessing:
+    sample_rate: 16000
+    normalize: true
+    vad_filter: true  # 语音活动检测
+    vad_threshold: 0.5
+    
+  # 性能优化
+  performance:
+    num_workers: 4
+    cpu_threads: 12  # M4 Pro 12核心
+    
+  # 后处理
+  postprocessing:
+    remove_punctuation: false
+    lowercase: false
+    remove_spaces: false
+

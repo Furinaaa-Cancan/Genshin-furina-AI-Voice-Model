@@ -1,0 +1,118 @@
+/* ==========================================
+   🔧 Chat Bento Layout Fix - 最高优先级
+   强制微信风格布局：芙宁娜左，用户右
+   ========================================== */
+
+/* 消息区域容器 - 确保子元素可以独立对齐 */
+.chat-bento-messages {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+}
+
+/* 基础消息容器 */
+.chat-bento-message {
+    display: flex !important;
+    gap: 12px !important;
+    align-items: flex-start !important;
+    margin-bottom: 16px !important;
+    width: 100% !important;
+}
+
+/* 芙宁娜消息 - 强制左对齐 */
+.chat-bento-message.ai-message {
+    justify-content: flex-start !important;
+    flex-direction: row !important;
+}
+
+/* 用户消息 - 强制右对齐 */
+.chat-bento-message.user-message {
+    justify-content: flex-end !important;
+    flex-direction: row-reverse !important;
+}
+
+/* 头像 */
+.chat-bento-message-avatar {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 1.2rem !important;
+    font-weight: 600 !important;
+    flex-shrink: 0 !important;
+}
+
+/* 芙宁娜头像 - 紫色 */
+.chat-bento-message.ai-message .chat-bento-message-avatar {
+    background: linear-gradient(135deg, #8b5cf6, #a855f7) !important;
+    color: white !important;
+}
+
+/* 用户头像 - 蓝色 */
+.chat-bento-message.user-message .chat-bento-message-avatar {
+    background: linear-gradient(135deg, #3b82f6, #60a5fa) !important;
+    color: white !important;
+}
+
+/* 消息内容容器 */
+.chat-bento-message-content {
+    max-width: 70% !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+/* 消息气泡 */
+.chat-bento-message-bubble {
+    padding: 12px 16px !important;
+    font-size: 0.95rem !important;
+    line-height: 1.6 !important;
+    border-radius: 12px !important;
+    word-wrap: break-word !important;
+}
+
+/* 芙宁娜消息气泡 - 半透明灰色 + 紫边框 */
+.chat-bento-message.ai-message .chat-bento-message-bubble {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(139, 92, 246, 0.2) !important;
+    color: rgba(255, 255, 255, 0.95) !important;
+    border-radius: 12px 12px 12px 4px !important;
+}
+
+/* 用户消息气泡 - 蓝色渐变 */
+.chat-bento-message.user-message .chat-bento-message-bubble {
+    background: linear-gradient(135deg, #3b82f6, #2563eb) !important;
+    border: none !important;
+    color: white !important;
+    border-radius: 12px 12px 4px 12px !important;
+}
+
+/* 时间戳 */
+.chat-bento-message-time {
+    font-size: 0.7rem !important;
+    color: rgba(255, 255, 255, 0.5) !important;
+    margin-top: 6px !important;
+    display: block !important;
+    opacity: 0.8 !important;
+}
+
+/* AI消息时间 */
+.chat-bento-message.ai-message .chat-bento-message-time {
+    text-align: right !important;
+}
+
+/* 用户消息时间 */
+.chat-bento-message.user-message .chat-bento-message-time {
+    text-align: left !important;
+}
+
+/* 调试：红色边框 - 测试时可取消注释 */
+/*
+.chat-bento-message.user-message {
+    border: 2px solid red !important;
+}
+.chat-bento-message.ai-message {
+    border: 2px solid purple !important;
+}
+*/

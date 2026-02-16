@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>声音问题解决方案</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 800px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #667eea;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .problem {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .solution {
+            background: #d1fae5;
+            border-left: 4px solid #48bb78;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .step {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+        }
+        .step h3 {
+            color: #2d3748;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .step-num {
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            margin: 10px 5px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+        .btn-test {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+        }
+        .center {
+            text-align: center;
+            margin: 30px 0;
+        }
+        code {
+            background: #2d3748;
+            color: #48bb78;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        ul {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        li {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+        .test-area {
+            background: #e0f2fe;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+        #testResult {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>🔊 芙宁娜声音问题解决</h1>
+        
+        <div class="problem">
+            <h3>🤔 可能的问题</h3>
+            <ul>
+                <li>浏览器阻止了自动播放（最常见）</li>
+                <li>音频格式不兼容</li>
+                <li>缓存没有清除</li>
+                <li>音量被关闭或静音</li>
+            </ul>
+        </div>
+        
+        <div class="solution">
+            <h3>✅ 解决方案</h3>
+            <p>我已经优化了音频播放代码，添加了：</p>
+            <ul>
+                <li>✅ 多格式支持（WAV + MP3 fallback）</li>
+                <li>✅ 更好的错误处理</li>
+                <li>✅ 视觉提示（播放失败时高亮显示）</li>
+                <li>✅ 详细的调试日志</li>
+            </ul>
+        </div>
+        
+        <div class="test-area">
+            <h3 style="text-align: center; margin-bottom: 20px;">🧪 立即测试</h3>
+            <div class="center">
+                <button class="btn btn-test" onclick="testSound()">
+                    🎵 测试播放声音
+                </button>
+                <button class="btn" onclick="testAPI()">
+                    🔌 测试API连接
+                </button>
+            </div>
+            <div id="testResult"></div>
+        </div>
+        
+        <div class="step">
+            <h3>
+                <span class="step-num">1</span>
+                允许浏览器自动播放
+            </h3>
+            <p><strong>Chrome/Edge:</strong></p>
+            <ul>
+                <li>点击地址栏左侧的图标</li>
+                <li>找到"声音"设置</li>
+                <li>选择"允许"</li>
+            </ul>
+            <p><strong>或者：</strong></p>
+            <ul>
+                <li>进入 <code>chrome://settings/content/sound</code></li>
+                <li>将网站添加到允许列表</li>
+            </ul>
+        </div>
+        
+        <div class="step">
+            <h3>
+                <span class="step-num">2</span>
+                清除浏览器缓存
+            </h3>
+            <p>按 <code>Cmd + Shift + R</code> (Mac) 或 <code>Ctrl + Shift + R</code> (Windows)</p>
+            <p>或者点击下方按钮自动打开并刷新：</p>
+            <div class="center">
+                <button class="btn" onclick="openAndRefresh()">
+                    🔄 打开主页并刷新
+                </button>
+            </div>
+        </div>
+        
+        <div class="step">
+            <h3>
+                <span class="step-num">3</span>
+                手动点击播放
+            </h3>
+            <p>如果自动播放失败，会看到：</p>
+            <ul>
+                <li>播放器被<strong>蓝色边框</strong>高亮显示</li>
+                <li>控制台显示 <code>⚠️ 自动播放失败</code></li>
+                <li>点击▶️播放按钮即可手动播放</li>
+            </ul>
+        </div>
+        
+        <div class="center" style="margin-top: 40px; padding-top: 30px; border-top: 2px solid #e2e8f0;">
+            <h3 style="color: #64748b; margin-bottom: 20px;">准备好了吗？</h3>
+            <button class="btn" onclick="goToChat()" style="font-size: 1.1rem; padding: 18px 40px;">
+                🌊 前往AI对话
+            </button>
+        </div>
+    </div>
+    
+    <script>
+        function testSound() {
+            const result = document.getElementById('testResult');
+            result.innerHTML = '<p style="text-align: center;">🎵 生成测试音频...</p>';
+            
+            // 创建一个简单的测试音频
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = 440; // A4 音符
+            gainNode.gain.value = 0.3;
+            
+            oscillator.start();
+            setTimeout(() => oscillator.stop(), 500);
+            
+            result.innerHTML = `
+                <div style="background: #d1fae5; padding: 15px; border-radius: 8px; text-align: center;">
+                    <p style="color: #276749; font-weight: 600;">✅ 如果听到了"哔"的一声，说明浏览器音频正常！</p>
+                    <p style="color: #64748b; margin-top: 10px;">现在可以前往AI对话测试芙宁娜的声音了。</p>
+                </div>
+            `;
+        }
+        
+        async function testAPI() {
+            const result = document.getElementById('testResult');
+            result.innerHTML = '<p style="text-align: center;">🔌 测试API中...</p>';
+            
+            try {
+                const response = await fetch('http://127.0.0.1:8000/api/tts', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ text: '测试声音' })
+                });
+                
+                const data = await response.json();
+                
+                if (data.audio_base64) {
+                    result.innerHTML = `
+                        <div style="background: #d1fae5; padding: 20px; border-radius: 8px;">
+                            <p style="color: #276749; font-weight: 600; text-align: center; margin-bottom: 15px;">
+                                ✅ API连接成功！音频数据已返回
+                            </p>
+                            <p style="text-align: center; color: #64748b;">
+                                音频大小: ${data.audio_base64.length} 字符
+                            </p>
+                            <audio controls style="width: 100%; margin-top: 15px;">
+                                <source src="data:audio/wav;base64,${data.audio_base64}" type="audio/wav">
+                            </audio>
+                            <p style="text-align: center; margin-top: 10px; color: #64748b; font-size: 0.9rem;">
+                                点击上方播放按钮试听
+                            </p>
+                        </div>
+                    `;
+                } else {
+                    throw new Error('API返回数据异常');
+                }
+            } catch (error) {
+                result.innerHTML = `
+                    <div style="background: #fee; padding: 20px; border-radius: 8px; text-align: center;">
+                        <p style="color: #c53030; font-weight: 600;">❌ API连接失败</p>
+                        <p style="color: #64748b; margin-top: 10px;">错误: ${error.message}</p>
+                        <p style="color: #64748b; margin-top: 10px;">请确保后端服务正在运行</p>
+                    </div>
+                `;
+            }
+        }
+        
+        function openAndRefresh() {
+            alert('页面将打开，请记得按：\n\nMac: Cmd + Shift + R\nWindows: Ctrl + Shift + R\n\n强制刷新以加载最新代码！');
+            window.open('index.html?t=' + Date.now() + '#chat', '_blank');
+        }
+        
+        function goToChat() {
+            window.location.href = 'index.html?t=' + Date.now() + '#chat';
+        }
+    </script>
+</body>
+</html>

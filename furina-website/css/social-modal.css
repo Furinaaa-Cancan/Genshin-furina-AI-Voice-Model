@@ -1,0 +1,270 @@
+/* ==========================================
+   🔗 Social Links Modal
+   社交链接弹窗样式
+   ========================================== */
+
+/* 弹窗容器 */
+.social-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10000;
+    animation: fadeIn 0.3s ease;
+}
+
+.social-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 遮罩层 */
+.social-modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* 弹窗内容 */
+.social-modal-content {
+    position: relative;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.95));
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 40px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    animation: slideUp 0.3s ease;
+}
+
+/* 关闭按钮 */
+.social-modal-close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+}
+
+.social-modal-close:hover {
+    background: rgba(255, 0, 0, 0.2);
+    color: white;
+    transform: rotate(90deg);
+}
+
+/* 弹窗头部 */
+.social-modal-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.social-modal-header h3 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: white;
+    margin: 0 0 12px 0;
+    background: linear-gradient(135deg, #a855f7, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.social-modal-header p {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0;
+}
+
+/* 社交链接卡片 */
+.social-modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.social-link-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.social-link-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(132, 0, 255, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.social-link-card:hover::before {
+    left: 100%;
+}
+
+.social-link-card:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(132, 0, 255, 0.3);
+    transform: translateX(8px);
+    box-shadow: 0 8px 24px rgba(132, 0, 255, 0.2);
+}
+
+/* 图标 */
+.social-link-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+.social-link-card[data-platform="bilibili"] .social-link-icon {
+    background: linear-gradient(135deg, #00a1d6, #00b5e5);
+}
+
+.social-link-card[data-platform="github"] .social-link-icon {
+    background: linear-gradient(135deg, #333, #555);
+}
+
+.social-link-card[data-platform="x"] .social-link-icon {
+    background: linear-gradient(135deg, #000, #333);
+}
+
+.social-link-card:hover .social-link-icon {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.social-link-icon svg {
+    color: white;
+}
+
+/* 信息 */
+.social-link-info {
+    flex: 1;
+}
+
+.social-link-info h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: white;
+    margin: 0 0 4px 0;
+}
+
+.social-link-info p {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin: 0;
+}
+
+/* 箭头 */
+.social-link-arrow {
+    color: rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+.social-link-card:hover .social-link-arrow {
+    color: rgba(132, 0, 255, 0.8);
+    transform: translateX(4px);
+}
+
+/* 滚动条 */
+.social-modal-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.social-modal-content::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 3px;
+}
+
+.social-modal-content::-webkit-scrollbar-thumb {
+    background: rgba(132, 0, 255, 0.3);
+    border-radius: 3px;
+}
+
+.social-modal-content::-webkit-scrollbar-thumb:hover {
+    background: rgba(132, 0, 255, 0.5);
+}
+
+/* 动画 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .social-modal-content {
+        padding: 30px 20px;
+        max-width: 95%;
+    }
+
+    .social-modal-header h3 {
+        font-size: 1.5rem;
+    }
+
+    .social-link-card {
+        padding: 16px;
+    }
+
+    .social-link-icon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .social-link-icon svg {
+        width: 24px;
+        height: 24px;
+    }
+}

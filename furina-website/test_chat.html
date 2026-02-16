@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试芙宁娜对话</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h2 { color: #667eea; }
+        input, button {
+            padding: 10px;
+            margin: 5px;
+            font-size: 16px;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover { background: #5568d3; }
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f0f0f0;
+            border-radius: 5px;
+            white-space: pre-wrap;
+        }
+        .status {
+            padding: 5px 10px;
+            border-radius: 3px;
+            display: inline-block;
+            margin: 5px 0;
+        }
+        .status.ok { background: #48bb78; color: white; }
+        .status.error { background: #f56565; color: white; }
+    </style>
+</head>
+<body>
+    <h1>🌊 芙宁娜对话测试</h1>
+
+    <!-- 测试1: 后端连接 -->
+    <div class="test-box">
+        <h2>测试1: 后端服务状态</h2>
+        <button onclick="testBackend()">检查后端</button>
+        <div id="backendStatus"></div>
+    </div>
+
+    <!-- 测试2: 文字对话 -->
+    <div class="test-box">
+        <h2>测试2: 文字对话</h2>
+        <input type="text" id="messageInput" placeholder="输入消息..." style="width: 70%;">
+        <button onclick="sendMessage()">发送</button>
+        <div id="chatResult"></div>
+    </div>
+
+    <!-- 测试3: 语音对话 -->
+    <div class="test-box">
+        <h2>测试3: 语音对话</h2>
+        <button id="recordBtn" onclick="toggleRecording()">🎤 开始录音</button>
+        <div id="voiceStatus"></div>
+        <div id="voiceResult"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://127.0.0.1:8000';
+        let isRecording = false;
+        let mediaRecorder = null;
+        let audioChunks = [];
+
+        // 测试后端连接
+        async function testBackend() {
+            const statusDiv = document.getElementById('backendStatus');
+            statusDiv.innerHTML = '检查中...';
+            
+            try {
+                const response = await fetch(`${API_BASE}/`);
+                const data = await response.json();
+                
+                statusDiv.innerHTML = `
+                    <span class="status ok">✓ 连接成功</span>
+                    <div class="result">
+服务: ${data.message}
+版本: ${data.version}
+端点: 
+  - 对话: ${data.endpoints.chat_api}
+  - 语音: ${data.endpoints.voice_chat_api}
+                    </div>
+                `;
+            } catch (error) {
+                statusDiv.innerHTML = `
+                    <span class="status error">✗ 连接失败</span>
+                    <div class="result">错误: ${error.message}</div>
+                `;
+            }
+        }
+
+        // 发送文字消息
+        async function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const resultDiv = document.getElementById('chatResult');
+            const message = input.value.trim();
+            
+            if (!message) {
+                alert('请输入消息');
+                return;
+            }
+
+            resultDiv.innerHTML = '发送中...';
+
+            try {
+                const response = await fetch(`${API_BASE}/api/chat`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ message }),
+                });
+
+                const data = await response.json();
+                
+                resultDiv.innerHTML = `
+                    <span class="status ok">✓ 回复成功</span>
+                    <div class="result">
+你: ${message}
+
+芙宁娜: ${data.response}
+
+${data.audio_base64 ? '✓ 已生成语音' : '✗ 无语音'}
+                    </div>
+                `;
+
+                // 播放音频
+                if (data.audio_base64) {
+                    const audio = new Audio(`data:audio/mp3;base64,${data.audio_base64}`);
+                    audio.play();
+                }
+
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <span class="status error">✗ 发送失败</span>
+                    <div class="result">错误: ${error.message}</div>
+                `;
+            }
+        }
+
+        // 录音功能
+        async function toggleRecording() {
+            const btn = document.getElementById('recordBtn');
+            const statusDiv = document.getElementById('voiceStatus');
+
+            if (!isRecording) {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    mediaRecorder = new MediaRecorder(stream);
+                    audioChunks = [];
+
+                    mediaRecorder.ondataavailable = (event) => {
+                        audioChunks.push(event.data);
+                    };
+
+                    mediaRecorder.onstop = async () => {
+                        const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                        await sendVoiceMessage(audioBlob);
+                    };
+
+                    mediaRecorder.start();
+                    isRecording = true;
+                    btn.textContent = '⏹ 停止录音';
+                    btn.style.background = '#f56565';
+                    statusDiv.innerHTML = '<span class="status ok">🎤 正在录音...</span>';
+
+                } catch (error) {
+                    alert('无法访问麦克风: ' + error.message);
+                }
+            } else {
+                mediaRecorder.stop();
+                mediaRecorder.stream.getTracks().forEach(track => track.stop());
+                isRecording = false;
+                btn.textContent = '🎤 开始录音';
+                btn.style.background = '#667eea';
+                statusDiv.innerHTML = '处理中...';
+            }
+        }
+
+        // 发送语音消息
+        async function sendVoiceMessage(audioBlob) {
+            const resultDiv = document.getElementById('voiceResult');
+            const statusDiv = document.getElementById('voiceStatus');
+
+            try {
+                const formData = new FormData();
+                formData.append('audio', audioBlob, 'recording.wav');
+
+                const response = await fetch(`${API_BASE}/api/voice_chat`, {
+                    method: 'POST',
+                    body: formData,
+                });
+
+                const data = await response.json();
+                statusDiv.innerHTML = '';
+
+                resultDiv.innerHTML = `
+                    <span class="status ok">✓ 处理成功</span>
+                    <div class="result">
+识别文本: ${data.recognized_text || '无'}
+
+芙宁娜: ${data.response_text || '无'}
+
+${data.response_audio_base64 ? '✓ 已生成语音' : ''}
+${data.error ? '错误: ' + data.error : ''}
+                    </div>
+                `;
+
+                // 播放回复音频
+                if (data.response_audio_base64) {
+                    const audio = new Audio(`data:audio/wav;base64,${data.response_audio_base64}`);
+                    audio.play();
+                }
+
+            } catch (error) {
+                statusDiv.innerHTML = '';
+                resultDiv.innerHTML = `
+                    <span class="status error">✗ 处理失败</span>
+                    <div class="result">错误: ${error.message}</div>
+                `;
+            }
+        }
+
+        // 页面加载时测试连接
+        window.onload = () => {
+            testBackend();
+        };
+
+        // 回车发送
+        document.getElementById('messageInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>

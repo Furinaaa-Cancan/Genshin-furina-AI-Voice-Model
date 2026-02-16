@@ -1,0 +1,444 @@
+/* ==========================================
+   🎭 介绍模块 - ReactBits 炫酷风格
+   大字号 + 强动画 + 渐变效果
+   ========================================== */
+
+.intro-section {
+    padding: 140px 0 160px;
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+}
+
+/* 动态背景网格 */
+.intro-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: gridMove 20s linear infinite;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+@keyframes gridMove {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(50px, 50px); }
+}
+
+/* 光晕背景 */
+.intro-section::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(
+        circle at center,
+        rgba(139, 92, 246, 0.08) 0%,
+        rgba(59, 130, 246, 0.05) 30%,
+        transparent 70%
+    );
+    animation: pulse 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+/* 容器 */
+.intro-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    position: relative;
+    z-index: 1;
+}
+
+/* 标题区域 */
+.intro-header {
+    text-align: center;
+    margin-bottom: 100px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUp 1s ease forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 超大标题 - ReactBits 风格 */
+.intro-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin: 0 0 24px 0;
+    letter-spacing: -1px;
+    font-family: 'Inter', sans-serif;
+    line-height: 1.2;
+    background: linear-gradient(
+        135deg,
+        #ffffff 0%,
+        #e0e7ff 50%,
+        #c7d2fe 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 8s ease infinite;
+    background-size: 200% 200%;
+    text-shadow: 0 0 40px rgba(255, 255, 255, 0.1);
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* 副标题 */
+.intro-subtitle {
+    font-size: 1.25rem;
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: 500;
+    letter-spacing: 2px;
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeIn 1s ease 0.3s forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* 特性网格 */
+.intro-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 60px;
+}
+
+/* 特性卡片 - 炫酷玻璃态设计 */
+.intro-feature-card {
+    position: relative;
+    padding: 48px 40px;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.05) 0%,
+        rgba(255, 255, 255, 0.02) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+    cursor: pointer;
+    overflow: hidden;
+}
+
+/* 卡片光晕效果 */
+.intro-feature-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(
+        circle,
+        rgba(139, 92, 246, 0.1) 0%,
+        transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+}
+
+.intro-feature-card:hover::before {
+    opacity: 1;
+    animation: rotate 10s linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* 交错动画延迟 */
+.intro-feature-card:nth-child(1) {
+    animation: fadeInUp 0.8s ease 0.2s forwards;
+}
+
+.intro-feature-card:nth-child(2) {
+    animation: fadeInUp 0.8s ease 0.4s forwards;
+}
+
+.intro-feature-card:nth-child(3) {
+    animation: fadeInUp 0.8s ease 0.6s forwards;
+}
+
+/* 悬停效果 - 超强动画 */
+.intro-feature-card:hover {
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.08) 0%,
+        rgba(255, 255, 255, 0.04) 100%
+    );
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.3),
+        0 0 0 1px rgba(255, 255, 255, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* 卡片顶部光效 */
+.intro-feature-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(139, 92, 246, 0.6),
+        rgba(59, 130, 246, 0.6),
+        transparent
+    );
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.intro-feature-card:hover::after {
+    opacity: 1;
+    animation: shimmer 2s linear infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* 图标容器 - 炫酷渐变设计 */
+.intro-feature-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background: linear-gradient(
+        135deg,
+        rgba(139, 92, 246, 0.1),
+        rgba(59, 130, 246, 0.05)
+    );
+    border: 2px solid rgba(139, 92, 246, 0.2);
+    box-shadow: 
+        0 8px 32px rgba(139, 92, 246, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* 图标光晕 */
+.intro-feature-icon::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+        circle,
+        rgba(139, 92, 246, 0.3) 0%,
+        transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.intro-feature-card:hover .intro-feature-icon {
+    background: linear-gradient(
+        135deg,
+        rgba(139, 92, 246, 0.2),
+        rgba(59, 130, 246, 0.1)
+    );
+    border-color: rgba(139, 92, 246, 0.4);
+    transform: scale(1.1) rotate(-5deg);
+    box-shadow: 
+        0 12px 48px rgba(139, 92, 246, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.intro-feature-card:hover .intro-feature-icon::before {
+    opacity: 1;
+}
+
+.intro-feature-icon svg {
+    width: 40px;
+    height: 40px;
+    color: rgba(255, 255, 255, 0.8);
+    transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 2px 8px rgba(139, 92, 246, 0.3));
+}
+
+.intro-feature-card:hover .intro-feature-icon svg {
+    color: rgba(255, 255, 255, 1);
+    transform: scale(1.2) rotate(10deg);
+    filter: drop-shadow(0 4px 16px rgba(139, 92, 246, 0.6));
+}
+
+/* 卡片标题 - 超大粗体 */
+.intro-feature-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.95);
+    margin: 0 0 20px 0;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: -0.5px;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+}
+
+.intro-feature-card:hover .intro-feature-title {
+    color: rgba(255, 255, 255, 1);
+    transform: translateY(-2px);
+    text-shadow: 0 2px 12px rgba(139, 92, 246, 0.3);
+}
+
+/* 卡片描述 - 加大字号 */
+.intro-feature-desc {
+    font-size: 1.0625rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.6);
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.3px;
+    font-weight: 400;
+    transition: all 0.4s ease;
+}
+
+.intro-feature-card:hover .intro-feature-desc {
+    color: rgba(255, 255, 255, 0.8);
+    transform: translateY(-1px);
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+    .intro-features {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+    }
+    
+    .intro-feature-card:nth-child(3) {
+        grid-column: span 2;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    
+    .intro-title {
+        font-size: 2.75rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .intro-section {
+        padding: 80px 0 100px;
+    }
+    
+    .intro-container {
+        padding: 0 24px;
+    }
+    
+    .intro-header {
+        margin-bottom: 60px;
+    }
+    
+    .intro-title {
+        font-size: 2rem;
+        letter-spacing: -0.5px;
+    }
+    
+    .intro-subtitle {
+        font-size: 1rem;
+    }
+    
+    .intro-features {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    
+    .intro-feature-card:nth-child(3) {
+        grid-column: span 1;
+        max-width: none;
+    }
+    
+    .intro-feature-card {
+        padding: 40px 32px;
+    }
+    
+    .intro-feature-title {
+        font-size: 1.5rem;
+    }
+    
+    .intro-feature-desc {
+        font-size: 1rem;
+    }
+    
+    .intro-feature-icon {
+        width: 64px;
+        height: 64px;
+    }
+    
+    .intro-feature-icon svg {
+        width: 32px;
+        height: 32px;
+    }
+}
+
+/* 分隔线装饰 */
+.intro-divider {
+    margin: 0 auto;
+    width: 200px;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.1),
+        transparent
+    );
+    opacity: 0;
+    animation: fadeIn 0.8s ease 0.8s forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}

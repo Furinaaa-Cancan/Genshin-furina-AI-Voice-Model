@@ -1,0 +1,48 @@
+# TTS配置 - GPT-SoVITS
+
+tts:
+  provider: "gpt-sovits"
+  
+  # GPT-SoVITS模型路径（使用实际可用的模型）
+  models:
+    # 使用实际存在的模型（完整路径）
+    gpt_model: "/Volumes/Seagate/Furinaaa/GPT-SoVITS/GPT_SoVITS/pretrained_models/s1bert25hz-2kh-longer-epoch=68e-step=50232.ckpt"
+    sovits_model: "/Volumes/Seagate/Furinaaa/GPT-SoVITS/logs/furina-voice/logs_s2_v2Pro/G_950.pth"
+    
+    # 预训练基础模型（如果还没训练芙宁娜模型）
+    pretrained:
+      gpt: "models/gpt_sovits/pretrained/s1bert25hz-2kh-longer-epoch=68e-step=50232.ckpt"
+      sovits: "models/gpt_sovits/pretrained/s2G488k.pth"
+  
+  # 参考音频（用于零样本推理）
+  reference:
+    audio_path: "/Volumes/Seagate/Furinaaa/GPT-SoVITS/output/slicer_opt/fyningna.wav_0000078400_0000283840.wav"
+    text: "芙宁娜"
+    language: "zh"
+  
+  # 合成参数
+  synthesis:
+    top_k: 10
+    top_p: 0.8
+    temperature: 0.8
+    text_split_method: "cut5"  # 中文切分方式
+    batch_size: 4
+    speed_factor: 1.0  # 语速
+    
+  # 音频输出
+  output:
+    sample_rate: 32000
+    format: "wav"
+    
+  # 性能配置
+  performance:
+    device: "mps"  # Mac使用MPS加速
+    fp16: true
+    batch_inference: false
+    
+# 备用方案：CosyVoice2（如果GPT-SoVITS未就绪）
+cosyvoice:
+  enabled: false
+  model_path: "models/tts/cosyvoice2-0.5b"
+  reference_audio: "data/voice_processed/furina_ref.wav"
+

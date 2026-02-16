@@ -1,0 +1,422 @@
+/* ==========================================
+   🎵 语音生成界面重新设计
+   简洁、优雅、专业的现代化设计
+   ========================================== */
+
+/* 语音区域标题 - 简洁设计 */
+.voice-simple-header {
+    text-align: center !important;
+    padding: 0 0 3rem 0 !important;
+    margin-bottom: 0 !important;
+}
+
+.voice-title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem) !important;
+    font-weight: 700 !important;
+    color: #FFFFFF !important;
+    margin-bottom: 0.75rem !important;
+    background: none !important;
+    -webkit-text-fill-color: initial !important;
+}
+
+.voice-description {
+    font-size: 1rem !important;
+    color: rgba(255, 255, 255, 0.6) !important;
+    margin: 0 !important;
+}
+
+/* 语音工作室 - 单列布局 */
+.voice-studio {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1.5rem !important;
+    max-width: 800px !important;
+    margin: 0 auto !important;
+}
+
+/* 主面板 - 简化设计 */
+.voice-main-panel {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 16px !important;
+    padding: 2rem !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+/* 头部卡片 - 精简 */
+.voice-header-card {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 0 0 1.5rem 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+    margin-bottom: 1.5rem !important;
+}
+
+.voice-avatar-section {
+    display: flex !important;
+    align-items: center !important;
+    gap: 1rem !important;
+}
+
+/* 头像 - 去除多余效果 */
+.voice-avatar {
+    width: 48px !important;
+    height: 48px !important;
+    position: relative !important;
+}
+
+.avatar-glow {
+    display: none !important;
+}
+
+.voice-avatar svg {
+    width: 48px !important;
+    height: 48px !important;
+    filter: drop-shadow(0 2px 8px rgba(91, 159, 216, 0.3)) !important;
+}
+
+.voice-info h3 {
+    font-size: 1.125rem !important;
+    font-weight: 600 !important;
+    color: #FFFFFF !important;
+    margin: 0 0 0.25rem 0 !important;
+}
+
+.voice-status {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    font-size: 0.875rem !important;
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.status-indicator {
+    width: 8px !important;
+    height: 8px !important;
+    background: #10B981 !important;
+    border-radius: 50% !important;
+}
+
+.voice-controls {
+    display: none !important;
+}
+
+/* 文本输入区域 - 优化设计 */
+.voice-input-panel {
+    margin-bottom: 1.5rem !important;
+}
+
+.input-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    margin-bottom: 0.75rem !important;
+}
+
+.input-header h4 {
+    font-size: 0.875rem !important;
+    font-weight: 600 !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+    margin: 0 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+}
+
+.char-counter {
+    font-size: 0.875rem !important;
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+.char-limit {
+    color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.text-input-container {
+    position: relative !important;
+}
+
+.voice-textarea {
+    width: 100% !important;
+    min-height: 120px !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 12px !important;
+    padding: 1rem !important;
+    color: #FFFFFF !important;
+    font-size: 0.95rem !important;
+    line-height: 1.6 !important;
+    resize: vertical !important;
+    font-family: inherit !important;
+    transition: all 0.2s ease !important;
+}
+
+.voice-textarea:focus {
+    outline: none !important;
+    border-color: rgba(91, 159, 216, 0.5) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+}
+
+.voice-textarea::placeholder {
+    color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.input-actions {
+    position: absolute !important;
+    bottom: 0.75rem !important;
+    right: 0.75rem !important;
+    display: flex !important;
+    gap: 0.5rem !important;
+}
+
+.action-btn {
+    width: 32px !important;
+    height: 32px !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 6px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+}
+
+.action-btn:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+.action-btn svg {
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* 预设台词 - 网格布局 */
+.voice-presets-panel {
+    margin-bottom: 0 !important;
+}
+
+.preset-title {
+    font-size: 0.875rem !important;
+    font-weight: 600 !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+    margin: 0 0 0.75rem 0 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+}
+
+.preset-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important;
+    gap: 0.75rem !important;
+}
+
+.preset-btn {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 10px !important;
+    padding: 0.875rem 1rem !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+}
+
+.preset-btn:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: rgba(91, 159, 216, 0.3) !important;
+    transform: translateY(-2px) !important;
+}
+
+.preset-icon {
+    font-size: 1.5rem !important;
+}
+
+.preset-text {
+    font-size: 0.875rem !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+    font-weight: 500 !important;
+}
+
+/* 控制面板 - 简化 */
+.voice-control-panel {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 16px !important;
+    padding: 2rem !important;
+    display: block !important;
+    visibility: visible !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+.generation-section {
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* 生成按钮 - 重新设计 */
+.voice-generate-btn {
+    width: 100% !important;
+    background: linear-gradient(135deg, #5B9FD8 0%, #4A7FB8 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 12px !important;
+    padding: 1rem 2rem !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    box-shadow: 0 4px 16px rgba(91, 159, 216, 0.3) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.75rem !important;
+    margin-bottom: 1.5rem !important;
+    min-height: auto !important;
+    position: relative !important;
+    z-index: auto !important;
+}
+
+.voice-generate-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #4A7FB8 0%, #3B6A9F 100%) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(91, 159, 216, 0.4) !important;
+}
+
+.voice-generate-btn:disabled {
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+}
+
+.voice-generate-btn svg {
+    width: 20px !important;
+    height: 20px !important;
+}
+
+/* 生成提示 - 简化 */
+.generation-tips {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.5rem !important;
+    padding: 1rem !important;
+    background: rgba(255, 255, 255, 0.02) !important;
+    border-radius: 8px !important;
+    margin-bottom: 1rem !important;
+}
+
+.tip-item {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    font-size: 0.875rem !important;
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.tip-icon {
+    font-size: 1rem !important;
+}
+
+/* 加载和结果状态 */
+.voice-loading,
+.voice-result {
+    padding: 2rem !important;
+    text-align: center !important;
+}
+
+.voice-loading.hidden,
+.voice-result.hidden {
+    display: none !important;
+}
+
+.sound-wave {
+    display: flex !important;
+    justify-content: center !important;
+    gap: 0.25rem !important;
+    margin-bottom: 1rem !important;
+}
+
+.wave-bar {
+    width: 4px !important;
+    height: 24px !important;
+    background: #5B9FD8 !important;
+    border-radius: 2px !important;
+    animation: wave 1s ease-in-out infinite !important;
+}
+
+.wave-bar:nth-child(2) { animation-delay: 0.1s !important; }
+.wave-bar:nth-child(3) { animation-delay: 0.2s !important; }
+.wave-bar:nth-child(4) { animation-delay: 0.3s !important; }
+.wave-bar:nth-child(5) { animation-delay: 0.4s !important; }
+
+@keyframes wave {
+    0%, 100% { height: 24px; opacity: 0.5; }
+    50% { height: 40px; opacity: 1; }
+}
+
+.voice-loading p {
+    color: rgba(255, 255, 255, 0.7) !important;
+    font-size: 0.95rem !important;
+}
+
+/* 成功结果 */
+.result-success {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.75rem !important;
+    margin-bottom: 1.5rem !important;
+}
+
+.success-icon {
+    width: 32px !important;
+    height: 32px !important;
+    background: rgba(16, 185, 129, 0.15) !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.success-icon svg {
+    color: #10B981 !important;
+    width: 20px !important;
+    height: 20px !important;
+}
+
+.result-success h4 {
+    font-size: 1.125rem !important;
+    font-weight: 600 !important;
+    color: #FFFFFF !important;
+    margin: 0 !important;
+}
+
+/* 音频播放器 */
+.audio-player-container {
+    margin-top: 1rem !important;
+}
+
+.voice-audio-player {
+    width: 100% !important;
+    border-radius: 8px !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .voice-main-panel,
+    .voice-control-panel {
+        padding: 1.5rem !important;
+    }
+    
+    .preset-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+    
+    .voice-title {
+        font-size: 1.75rem !important;
+    }
+}

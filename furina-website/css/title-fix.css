@@ -1,0 +1,124 @@
+/* ==========================================
+   🎭 标题文字修复 - 最高优先级
+   确保芙宁娜和Furina标题可见
+   ========================================== */
+
+/* 移除h1的所有渐变效果 */
+h1.hero-title {
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    -webkit-text-fill-color: initial !important;
+    background-clip: initial !important;
+    color: transparent !important;
+    text-shadow: none !important;
+}
+
+/* 芙宁娜 - 优雅金色（低调荧光） */
+.hero-title .title-line:not(.title-en) {
+    display: inline-block !important;
+    background: linear-gradient(135deg, #FCD34D 0%, #FBBF24 25%, #F59E0B 50%, #FBBF24 75%, #FCD34D 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    font-size: clamp(3rem, 10vw, 6rem) !important;
+    font-weight: 900 !important;
+    letter-spacing: -0.02em !important;
+    margin-bottom: 1rem !important;
+    filter: drop-shadow(0 2px 6px rgba(245, 158, 11, 0.2)) !important;
+    text-shadow: none !important;
+    animation: none !important;
+}
+
+/* Furina - 纯白优雅（低调荧光） */
+.hero-title .title-line.title-en {
+    display: inline-block !important;
+    background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 50%, #E2E8F0 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    font-size: clamp(2.5rem, 8vw, 5rem) !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.15em !important;
+    font-family: 'Playfair Display', serif !important;
+    filter: drop-shadow(0 1px 4px rgba(255, 255, 255, 0.15)) !important;
+    text-shadow: none !important;
+    animation: none !important;
+}
+
+/* 确保容器不影响 */
+.hero-title {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+}
+
+/* 隐藏滚动提示 */
+.scroll-indicator {
+    display: none !important;
+}
+
+/* 隐藏英雄区域按钮 */
+.hero-buttons {
+    display: none !important;
+}
+
+/* 隐藏浮动按钮 */
+.btn-fab,
+#fabButton {
+    display: none !important;
+}
+
+/* 修复about卡片排版 - 移除所有悬停效果 */
+.about-card {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 12px !important;
+    padding: 2rem !important;
+    transition: none !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.about-card:hover {
+    transform: none !important;
+    box-shadow: none !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+}
+
+.about-card h3 {
+    font-size: 1.25rem !important;
+    margin: 1rem 0 0.75rem 0 !important;
+    color: var(--text-primary) !important;
+}
+
+.about-card p {
+    font-size: 0.95rem !important;
+    line-height: 1.6 !important;
+    color: var(--text-secondary) !important;
+    margin: 0 !important;
+}
+
+.card-icon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 48px !important;
+    height: 48px !important;
+    margin: 0 !important;
+}
+
+/* 调试：如果还看不到，使用纯色 */
+/*
+.hero-title .title-line:not(.title-en) {
+    background: none !important;
+    -webkit-text-fill-color: #FCD34D !important;
+    color: #FCD34D !important;
+}
+
+.hero-title .title-line.title-en {
+    background: none !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    color: #FFFFFF !important;
+}
+*/

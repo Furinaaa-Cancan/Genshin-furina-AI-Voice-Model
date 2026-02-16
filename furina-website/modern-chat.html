@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>与芙宁娜对话 | 现代化AI聊天界面</title>
+    <link rel="stylesheet" href="css/modern-chat.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(180deg, #f7f9fc 0%, #e8ecf4 100%);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- AI对话区域 -->
+    <section id="chat" class="chat-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">🌊 与芙宁娜对话</h2>
+                <p class="section-description">体验真实的AI对话，听到芙宁娜的声音</p>
+            </div>
+
+            <div class="chat-container-main">
+                <!-- 聊天窗口 -->
+                <div class="chat-box">
+                    <!-- 聊天头部 -->
+                    <div class="chat-box-header">
+                        <div class="chat-avatar">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                <circle cx="16" cy="16" r="14" fill="url(#chatGradient)"/>
+                                <path d="M16 6L19 11H13L16 6Z" fill="white"/>
+                                <circle cx="16" cy="18" r="5" fill="white" opacity="0.9"/>
+                                <defs>
+                                    <linearGradient id="chatGradient">
+                                        <stop offset="0%" stop-color="#667eea"/>
+                                        <stop offset="100%" stop-color="#764ba2"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <div class="chat-info">
+                            <h3>芙宁娜</h3>
+                            <p class="chat-status">
+                                <span class="status-dot"></span>
+                                在线中
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 聊天消息区域 -->
+                    <div class="chat-messages" id="chatMessagesArea">
+                        <!-- 欢迎消息 -->
+                        <div class="welcome-message">
+                            <h4>欢迎来到芙宁娜AI对话</h4>
+                            <p>我是枫丹的水神，很高兴与你交流～</p>
+                        </div>
+
+                        <!-- 初始消息 -->
+                        <div class="message-item furina-message">
+                            <div class="message-avatar">🌊</div>
+                            <div class="message-bubble">
+                                <p>哼哼～你好呐！本神芙宁娜在此恭候多时了！有什么想聊的吗？</p>
+                                <span class="message-time">刚刚</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 快速回复建议 -->
+                    <div class="quick-replies" id="quickReplies">
+                        <button class="quick-reply-btn" data-text="你好，芙宁娜！">👋 打个招呼</button>
+                        <button class="quick-reply-btn" data-text="给我讲讲枫丹吧">🏛️ 聊聊枫丹</button>
+                        <button class="quick-reply-btn" data-text="你最喜欢什么？">💭 兴趣爱好</button>
+                        <button class="quick-reply-btn" data-text="作为水神是什么感觉？">👑 水神生活</button>
+                    </div>
+
+                    <!-- 输入区域 -->
+                    <div class="chat-input-area">
+                        <div class="input-wrapper">
+                            <textarea 
+                                id="chatInput"
+                                name="chatInput" 
+                                placeholder="输入消息..." 
+                                rows="1"
+                                aria-label="输入消息"
+                            ></textarea>
+                            <button id="sendMessageBtn" class="send-button" type="button" aria-label="发送消息">
+                                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M2 10l16-8-8 16-2-8-8-2z"/>
+                                </svg>
+                                发送
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // API配置
+        const API_BASE_URL = 'http://127.0.0.1:8000';
+
+        // DOM元素
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendMessageBtn');
+        const messagesArea = document.getElementById('chatMessagesArea');
+        const quickReplies = document.querySelectorAll('.quick-reply-btn');
+
+        // 自动调整文本框高度
+        chatInput.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+        });
+
+        // 快速回复
+        quickReplies.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const text = btn.dataset.text;
+                chatInput.value = text;
+                sendMessage();
+            });
+        });
+
+        // 发送消息
+        async function sendMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            // 禁用输入
+            chatInput.disabled = true;
+            sendBtn.disabled = true;
+
+            // 显示用户消息
+            addMessage(message, 'user');
+
+            // 清空输入框
+            chatInput.value = '';
+            chatInput.style.height = 'auto';
+
+            // 显示打字指示器
+            const typingId = showTypingIndicator();
+
+            try {
+                // 调用API
+                const response = await fetch(`${API_BASE_URL}/api/chat`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ message: message })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                // 移除打字指示器
+                removeTypingIndicator(typingId);
+
+                // 显示芙宁娜的回复
+                addMessage(data.response, 'furina', data.audio_base64);
+
+            } catch (error) {
+                console.error('发送消息失败:', error);
+                removeTypingIndicator(typingId);
+                addMessage('抱歉，本神现在有点忙...请稍后再试呐～', 'furina');
+            } finally {
+                // 重新启用输入
+                chatInput.disabled = false;
+                sendBtn.disabled = false;
+                chatInput.focus();
+            }
+        }
+
+        // 添加消息到聊天区域
+        function addMessage(text, sender, audioBase64 = null) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message-item ${sender === 'user' ? 'user-message' : 'furina-message'}`;
+
+            const avatar = document.createElement('div');
+            avatar.className = 'message-avatar';
+            avatar.textContent = sender === 'user' ? '👤' : '🌊';
+
+            const bubble = document.createElement('div');
+            bubble.className = 'message-bubble';
+
+            const textP = document.createElement('p');
+            textP.textContent = text;
+            bubble.appendChild(textP);
+
+            const time = document.createElement('span');
+            time.className = 'message-time';
+            time.textContent = getTimeString();
+            bubble.appendChild(time);
+
+            // 如果有音频，添加播放按钮
+            if (audioBase64 && sender === 'furina') {
+                const audioContainer = document.createElement('div');
+                audioContainer.className = 'message-audio';
+                
+                const audio = document.createElement('audio');
+                audio.controls = true;
+                audio.src = `data:audio/wav;base64,${audioBase64}`;
+                audioContainer.appendChild(audio);
+                
+                bubble.appendChild(audioContainer);
+            }
+
+            messageDiv.appendChild(avatar);
+            messageDiv.appendChild(bubble);
+
+            messagesArea.appendChild(messageDiv);
+            scrollToBottom();
+        }
+
+        // 显示打字指示器
+        function showTypingIndicator() {
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message-item furina-message';
+            typingDiv.id = 'typing-indicator';
+
+            const avatar = document.createElement('div');
+            avatar.className = 'message-avatar';
+            avatar.textContent = '🌊';
+
+            const indicator = document.createElement('div');
+            indicator.className = 'typing-indicator';
+            indicator.innerHTML = '<span></span><span></span><span></span>';
+
+            typingDiv.appendChild(avatar);
+            typingDiv.appendChild(indicator);
+
+            messagesArea.appendChild(typingDiv);
+            scrollToBottom();
+
+            return 'typing-indicator';
+        }
+
+        // 移除打字指示器
+        function removeTypingIndicator(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.remove();
+            }
+        }
+
+        // 滚动到底部
+        function scrollToBottom() {
+            messagesArea.scrollTop = messagesArea.scrollHeight;
+        }
+
+        // 获取当前时间字符串
+        function getTimeString() {
+            const now = new Date();
+            const hours = now.getHours().toString().padStart(2, '0');
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            return `${hours}:${minutes}`;
+        }
+
+        // 按Enter发送，Shift+Enter换行
+        chatInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        // 发送按钮点击
+        sendBtn.addEventListener('click', sendMessage);
+
+        // 页面加载完成后聚焦输入框
+        window.addEventListener('load', () => {
+            chatInput.focus();
+        });
+    </script>
+</body>
+</html>

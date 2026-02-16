@@ -1,0 +1,246 @@
+/**
+ * REF Digital Style Animations CSS
+ * 极简但有冲击力的动画效果
+ */
+
+/* ==========================================
+   动画准备状态
+   ========================================== */
+
+[data-animate] {
+  transition: none;
+}
+
+.ref-animate-ready {
+  opacity: 0;
+  transform: translateY(40px);
+  will-change: opacity, transform;
+}
+
+/* ==========================================
+   动画进入状态
+   ========================================== */
+
+.ref-animate-in {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* ==========================================
+   不同动画类型
+   ========================================== */
+
+/* Fade Up - 从下往上淡入 */
+[data-animate="fade-up"].ref-animate-ready {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+/* Fade In - 纯淡入 */
+[data-animate="fade-in"].ref-animate-ready {
+  opacity: 0;
+  transform: translateY(0);
+}
+
+/* Fade Left - 从右往左淡入 */
+[data-animate="fade-left"].ref-animate-ready {
+  opacity: 0;
+  transform: translateX(40px);
+}
+
+/* Fade Right - 从左往右淡入 */
+[data-animate="fade-right"].ref-animate-ready {
+  opacity: 0;
+  transform: translateX(-40px);
+}
+
+/* Scale - 缩放淡入 */
+[data-animate="scale"].ref-animate-ready {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+/* ==========================================
+   优化的缓动函数
+   ========================================== */
+
+/* REF Digital 风格的缓动 - 平滑但有力 */
+.ref-ease-out {
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 快速开始，慢速结束 */
+.ref-ease-in-out {
+  transition-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* 弹性效果 */
+.ref-ease-elastic {
+  transition-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ==========================================
+   悬停效果增强
+   ========================================== */
+
+/* 卡片悬停 */
+.intro-feature-card,
+.chat-card {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.4s ease;
+}
+
+.intro-feature-card:hover,
+.chat-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+/* 按钮悬停 */
+button,
+.btn,
+a.button {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.3s ease,
+              color 0.3s ease;
+}
+
+button:hover,
+.btn:hover,
+a.button:hover {
+  transform: translateY(-2px);
+}
+
+button:active,
+.btn:active,
+a.button:active {
+  transform: translateY(0);
+}
+
+/* ==========================================
+   链接悬停效果
+   ========================================== */
+
+a {
+  transition: color 0.3s ease,
+              opacity 0.3s ease;
+}
+
+a:hover {
+  opacity: 0.7;
+}
+
+/* ==========================================
+   图片加载动画
+   ========================================== */
+
+img {
+  transition: opacity 0.4s ease,
+              transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+img:not([src]),
+img[src=""] {
+  opacity: 0;
+}
+
+img.loaded {
+  opacity: 1;
+}
+
+/* ==========================================
+   视差效果
+   ========================================== */
+
+[data-parallax] {
+  will-change: transform;
+  transition: transform 0.1s linear;
+}
+
+/* ==========================================
+   滚动指示器动画
+   ========================================== */
+
+.scroll-indicator {
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+/* ==========================================
+   性能优化
+   ========================================== */
+
+/* 减少动画复杂度 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .ref-animate-ready {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* GPU加速 */
+.ref-animate-in,
+[data-animate] {
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* ==========================================
+   响应式优化
+   ========================================== */
+
+@media (max-width: 768px) {
+  /* 移动端减少位移距离 */
+  .ref-animate-ready {
+    transform: translateY(20px);
+  }
+  
+  [data-animate="fade-left"].ref-animate-ready,
+  [data-animate="fade-right"].ref-animate-ready {
+    transform: translateX(20px);
+  }
+  
+  /* 减少悬停效果 */
+  .intro-feature-card:hover,
+  .chat-card:hover {
+    transform: translateY(-4px) scale(1.005);
+  }
+}
+
+/* ==========================================
+   调试模式
+   ========================================== */
+
+/* 取消注释以查看所有动画元素的边界 */
+/*
+[data-animate] {
+  outline: 2px dashed rgba(255, 0, 0, 0.3);
+}
+
+.ref-animate-in {
+  outline-color: rgba(0, 255, 0, 0.3);
+}
+*/

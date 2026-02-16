@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试AI对话集成</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .status { 
+            padding: 10px; 
+            border-radius: 5px; 
+            margin: 10px 0;
+        }
+        .ok { background: #48bb78; color: white; }
+        .error { background: #f56565; color: white; }
+        .warning { background: #ed8936; color: white; }
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover { background: #5568d3; }
+        .chat-demo {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        #testInput {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e2e8f0;
+            border-radius: 5px;
+            font-size: 16px;
+            color: #2d3748 !important;
+            background: white !important;
+        }
+    </style>
+</head>
+<body>
+    <h1>🌊 AI对话集成测试</h1>
+
+    <!-- 测试1: 检查文件加载 -->
+    <div class="test-section">
+        <h2>测试1: 检查CSS和JS文件</h2>
+        <button onclick="checkFiles()">检查文件</button>
+        <div id="fileStatus"></div>
+    </div>
+
+    <!-- 测试2: 检查DOM元素 -->
+    <div class="test-section">
+        <h2>测试2: 检查页面元素</h2>
+        <button onclick="checkElements()">检查元素</button>
+        <div id="elementStatus"></div>
+    </div>
+
+    <!-- 测试3: 测试输入框 -->
+    <div class="test-section">
+        <h2>测试3: 测试输入框样式</h2>
+        <input type="text" id="testInput" placeholder="在这里输入测试文字...">
+        <p>如果你能看到输入的文字（黑色），说明样式正常。</p>
+    </div>
+
+    <!-- 测试4: 测试API -->
+    <div class="test-section">
+        <h2>测试4: 测试后端API</h2>
+        <button onclick="testAPI()">测试API</button>
+        <div id="apiStatus"></div>
+    </div>
+
+    <!-- 测试5: 完整对话测试 -->
+    <div class="test-section">
+        <h2>测试5: 完整对话测试</h2>
+        <div class="chat-demo">
+            <input type="text" id="demoInput" placeholder="输入消息测试..." style="width: 70%; padding: 10px; color: #2d3748 !important; background: white !important;">
+            <button onclick="testSend()">发送</button>
+        </div>
+        <div id="chatResult"></div>
+    </div>
+
+    <!-- 快速修复 -->
+    <div class="test-section">
+        <h2>快速修复</h2>
+        <button onclick="applyFix()">应用CSS修复</button>
+        <button onclick="window.location.href='index.html#chat'">前往主页对话</button>
+        <div id="fixStatus"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://127.0.0.1:8000';
+
+        function checkFiles() {
+            const status = document.getElementById('fileStatus');
+            status.innerHTML = '检查中...';
+            
+            let html = '<div style="margin-top: 10px;">';
+            
+            // 检查CSS
+            fetch('/css/chat-section.css')
+                .then(r => {
+                    html += `<div class="status ${r.ok ? 'ok' : 'error'}">
+                        ${r.ok ? '✓' : '✗'} chat-section.css: ${r.ok ? '已加载' : '未找到'}
+                    </div>`;
+                    return fetch('/js/chat-module.js');
+                })
+                .then(r => {
+                    html += `<div class="status ${r.ok ? 'ok' : 'error'}">
+                        ${r.ok ? '✓' : '✗'} chat-module.js: ${r.ok ? '已加载' : '未找到'}
+                    </div>`;
+                    html += '</div>';
+                    status.innerHTML = html;
+                })
+                .catch(e => {
+                    status.innerHTML = `<div class="status error">检查失败: ${e.message}</div>`;
+                });
+        }
+
+        function checkElements() {
+            const status = document.getElementById('elementStatus');
+            
+            // 打开新窗口检查
+            const win = window.open('index.html', '_blank');
+            
+            setTimeout(() => {
+                try {
+                    const chatSection = win.document.getElementById('chatMessagesArea');
+                    const chatInput = win.document.getElementById('chatInput');
+                    const sendBtn = win.document.getElementById('sendMessageBtn');
+                    
+                    let html = '<div style="margin-top: 10px;">';
+                    html += `<div class="status ${chatSection ? 'ok' : 'error'}">
+                        ${chatSection ? '✓' : '✗'} 聊天消息区域: ${chatSection ? '找到' : '未找到'}
+                    </div>`;
+                    html += `<div class="status ${chatInput ? 'ok' : 'error'}">
+                        ${chatInput ? '✓' : '✗'} 输入框: ${chatInput ? '找到' : '未找到'}
+                    </div>`;
+                    html += `<div class="status ${sendBtn ? 'ok' : 'error'}">
+                        ${sendBtn ? '✓' : '✗'} 发送按钮: ${sendBtn ? '找到' : '未找到'}
+                    </div>`;
+                    
+                    if (chatInput) {
+                        const computedStyle = win.getComputedStyle(chatInput);
+                        const color = computedStyle.color;
+                        html += `<div class="status ${color !== 'rgb(255, 255, 255)' ? 'ok' : 'error'}">
+                            输入框文字颜色: ${color}
+                        </div>`;
+                    }
+                    
+                    html += '</div>';
+                    status.innerHTML = html;
+                } catch (e) {
+                    status.innerHTML = `<div class="status error">无法检查元素: ${e.message}</div>`;
+                }
+            }, 2000);
+            
+            status.innerHTML = '<div class="status warning">已打开主页，正在检查...</div>';
+        }
+
+        async function testAPI() {
+            const status = document.getElementById('apiStatus');
+            status.innerHTML = '测试中...';
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/chat`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: '测试' })
+                });
+                
+                const data = await response.json();
+                
+                status.innerHTML = `
+                    <div class="status ok">✓ API连接成功</div>
+                    <div style="margin-top: 10px; padding: 10px; background: #f7fafc; border-radius: 5px;">
+                        <strong>回复:</strong> ${data.response}
+                    </div>
+                `;
+            } catch (error) {
+                status.innerHTML = `<div class="status error">✗ API连接失败: ${error.message}</div>`;
+            }
+        }
+
+        async function testSend() {
+            const input = document.getElementById('demoInput');
+            const result = document.getElementById('chatResult');
+            const message = input.value.trim();
+            
+            if (!message) {
+                alert('请输入消息');
+                return;
+            }
+            
+            result.innerHTML = '发送中...';
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/chat`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message })
+                });
+                
+                const data = await response.json();
+                
+                result.innerHTML = `
+                    <div class="status ok">✓ 发送成功</div>
+                    <div style="margin-top: 10px; padding: 15px; background: white; border-radius: 5px; border-left: 4px solid #667eea;">
+                        <strong>你:</strong> ${message}<br><br>
+                        <strong>芙宁娜:</strong> ${data.response}
+                    </div>
+                `;
+                
+                input.value = '';
+            } catch (error) {
+                result.innerHTML = `<div class="status error">✗ 发送失败: ${error.message}</div>`;
+            }
+        }
+
+        function applyFix() {
+            const status = document.getElementById('fixStatus');
+            
+            const style = document.createElement('style');
+            style.textContent = `
+                #chatInput {
+                    color: #2d3748 !important;
+                    background: white !important;
+                }
+                textarea {
+                    color: #2d3748 !important;
+                    background: white !important;
+                }
+            `;
+            document.head.appendChild(style);
+            
+            status.innerHTML = `
+                <div class="status ok">✓ CSS修复已应用</div>
+                <p>请刷新主页查看效果</p>
+            `;
+        }
+
+        // 页面加载时自动检查
+        window.onload = () => {
+            checkFiles();
+        };
+    </script>
+</body>
+</html>

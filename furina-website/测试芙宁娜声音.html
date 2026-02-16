@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>测试芙宁娜真实声音</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'SF Pro Display', -apple-system, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 50px;
+            max-width: 700px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        .status {
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            font-size: 1.1rem;
+        }
+        .ok { background: linear-gradient(135deg, #48bb78, #38a169); color: white; }
+        .info { background: #e0f2fe; color: #0369a1; }
+        .btn {
+            display: inline-block;
+            padding: 18px 40px;
+            margin: 15px 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        .emoji {
+            font-size: 4rem;
+            margin: 20px 0;
+        }
+        audio {
+            width: 100%;
+            margin: 20px 0;
+        }
+        .test-result {
+            background: #f7fafc;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="emoji">🌊</div>
+        <h1>芙宁娜真实声音测试</h1>
+        
+        <div class="status ok">
+            ✅ GPT-SoVITS已启用<br>
+            🎵 现在使用芙宁娜训练的语音模型
+        </div>
+        
+        <button class="btn" onclick="testVoice()">
+            🎤 测试芙宁娜声音
+        </button>
+        
+        <button class="btn" onclick="testChat()">
+            💬 测试对话（带语音）
+        </button>
+        
+        <div id="result"></div>
+        
+        <div class="status info" style="margin-top: 30px;">
+            <strong>后端状态：</strong><br>
+            🔧 API地址：http://127.0.0.1:8000<br>
+            🎵 TTS：GPT-SoVITS (5001端口)<br>
+            🧠 LLM：Qwen2.5 (14B)
+        </div>
+        
+        <button class="btn" onclick="window.location.href='index.html?t='+Date.now()+'#chat'" style="background: linear-gradient(135deg, #4299e1, #3182ce);">
+            🌊 前往主页对话
+        </button>
+    </div>
+    
+    <script>
+        async function testVoice() {
+            const result = document.getElementById('result');
+            result.innerHTML = '<div class="status info">测试中...</div>';
+            
+            try {
+                // 测试TTS API
+                const response = await fetch('http://127.0.0.1:8000/api/tts', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        text: '哼哼～你好呐！我是芙宁娜，枫丹的水神。能听到本神的声音吗？'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.audio_base64) {
+                    result.innerHTML = `
+                        <div class="status ok">
+                            ✅ 成功生成芙宁娜声音！
+                        </div>
+                        <div class="test-result">
+                            <h3 style="margin-bottom: 15px;">🎵 播放芙宁娜的声音：</h3>
+                            <audio controls autoplay>
+                                <source src="data:audio/wav;base64,${data.audio_base64}" type="audio/wav">
+                            </audio>
+                            <p style="margin-top: 15px; color: #64748b;">
+                                这是使用芙宁娜训练数据生成的真实声音<br>
+                                如果听起来像芙宁娜，说明GPT-SoVITS工作正常！
+                            </p>
+                        </div>
+                    `;
+                } else {
+                    throw new Error('未返回音频数据');
+                }
+            } catch (error) {
+                result.innerHTML = `
+                    <div class="status" style="background: #fee; color: #c00;">
+                        ❌ 测试失败: ${error.message}
+                    </div>
+                `;
+            }
+        }
+        
+        async function testChat() {
+            const result = document.getElementById('result');
+            result.innerHTML = '<div class="status info">发送对话中...</div>';
+            
+            try {
+                const response = await fetch('http://127.0.0.1:8000/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        message: '你好，芙宁娜！请用你最优雅的声音向我问好。'
+                    })
+                });
+                
+                const data = await response.json();
+                
+                result.innerHTML = `
+                    <div class="status ok">
+                        ✅ 对话成功！
+                    </div>
+                    <div class="test-result">
+                        <h3>💬 芙宁娜说：</h3>
+                        <p style="font-size: 1.1rem; margin: 15px 0; line-height: 1.8;">
+                            ${data.response}
+                        </p>
+                        ${data.audio_base64 ? `
+                            <h3 style="margin-top: 20px;">🎵 播放语音：</h3>
+                            <audio controls autoplay>
+                                <source src="data:audio/wav;base64,${data.audio_base64}" type="audio/wav">
+                            </audio>
+                        ` : '<p style="color: #f56565;">⚠️ 未生成语音</p>'}
+                    </div>
+                `;
+            } catch (error) {
+                result.innerHTML = `
+                    <div class="status" style="background: #fee; color: #c00;">
+                        ❌ 测试失败: ${error.message}
+                    </div>
+                `;
+            }
+        }
+        
+        // 页面加载时自动测试
+        window.onload = () => {
+            setTimeout(() => {
+                document.getElementById('result').innerHTML = `
+                    <div class="status info">
+                        💡 点击上方按钮测试芙宁娜的真实声音
+                    </div>
+                `;
+            }, 500);
+        };
+    </script>
+</body>
+</html>

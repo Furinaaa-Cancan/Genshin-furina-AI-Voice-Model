@@ -1,0 +1,486 @@
+/* ==========================================
+   🎨 精美页脚样式 - 奢华精致设计
+   ========================================== */
+
+.footer-elegant {
+    position: relative;
+    background-image: url('../images/Fig2.jpg');
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: scroll;
+    padding: 100px 0 50px;
+    overflow: hidden;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    margin: 0 !important;
+    border-top: none;
+    box-shadow: none;
+}
+
+/* 深色虚化遮罩层 - 蓝色调 */
+.footer-elegant::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+        linear-gradient(180deg, 
+            rgba(6, 8, 15, 0.80) 0%,
+            rgba(10, 12, 20, 0.85) 30%,
+            rgba(8, 10, 18, 0.88) 70%,
+            rgba(5, 6, 12, 0.92) 100%
+        );
+    backdrop-filter: blur(10px) saturate(0.6);
+    -webkit-backdrop-filter: blur(10px) saturate(0.6);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* 光效层 - 已禁用 */
+.footer-elegant::after {
+    display: none;
+}
+
+/* 容器 */
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    position: relative;
+    z-index: 100;
+}
+
+/* 页脚内容布局 */
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.8fr 2.2fr;
+    gap: 100px;
+    margin-bottom: 80px;
+    position: relative;
+    z-index: 10;
+}
+
+/* 品牌区域 */
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 20px 0;
+    position: relative;
+    z-index: 10;
+}
+
+.footer-logo-circle {
+    width: 48px;
+    height: 48px;
+    filter: drop-shadow(0 4px 20px rgba(91, 159, 216, 0.3));
+    animation: pulseGlow 4s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+    0%, 100% { 
+        opacity: 1; 
+        transform: scale(1) rotate(0deg);
+        filter: drop-shadow(0 4px 20px rgba(91, 159, 216, 0.3));
+    }
+    50% { 
+        opacity: 0.9; 
+        transform: scale(1.08) rotate(5deg);
+        filter: drop-shadow(0 8px 30px rgba(91, 159, 216, 0.5));
+    }
+}
+
+.footer-brand h3.footer-brand-name,
+h3.footer-brand-name,
+.footer-brand-name {
+    font-family: 'Playfair Display', 'Noto Serif SC', serif !important;
+    font-size: 2.25rem !important;
+    font-weight: 900 !important;
+    color: #ffffff !important;
+    background: none !important;
+    -webkit-background-clip: unset !important;
+    -webkit-text-fill-color: #ffffff !important;
+    background-clip: unset !important;
+    margin: 0 !important;
+    letter-spacing: 0.02em !important;
+    position: relative !important;
+    z-index: 999 !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8), 0 0 20px rgba(91, 159, 216, 0.6) !important;
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+.footer-brand-name::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, #5B9FD8, transparent);
+    border-radius: 2px;
+}
+
+.footer-brand-tagline {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.95rem;
+    line-height: 1.9;
+    max-width: 340px;
+    margin: 0;
+    font-weight: 300;
+    letter-spacing: 0.4px;
+}
+
+.footer-brand-tagline br {
+    display: block;
+    content: "";
+    margin-top: 4px;
+}
+
+/* 链接区域 */
+.footer-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 50px;
+}
+
+.footer-link-group {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 8px 0;
+}
+
+.footer-link-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.5);
+    margin: 0 0 8px 0;
+    position: relative;
+    padding-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.footer-link-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 32px;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(91, 159, 216, 0.5), transparent);
+}
+
+.footer-link-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.footer-link {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    padding-left: 0;
+    font-weight: 400;
+}
+
+.footer-link::before {
+    content: '→';
+    position: absolute;
+    left: -20px;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    color: #5B9FD8;
+    font-size: 0.85rem;
+}
+
+.footer-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 0;
+    height: 1px;
+    background: linear-gradient(90deg, #5B9FD8 0%, #C9A961 100%);
+    transition: width 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    box-shadow: 0 0 8px rgba(91, 159, 216, 0.5);
+}
+
+.footer-link:hover {
+    color: #ffffff;
+    padding-left: 20px;
+    letter-spacing: 0.5px;
+}
+
+.footer-link:hover::before {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.footer-link:hover::after {
+    width: calc(100% - 20px);
+}
+
+/* 社交媒体图标 */
+.footer-social-links {
+    display: flex;
+    gap: 14px;
+    margin-top: 4px;
+}
+
+.footer-social-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: 
+        linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.65);
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.footer-social-icon::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(91, 159, 216, 0.3), transparent 70%);
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    transform: translate(-50%, -50%);
+}
+
+.footer-social-icon::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 12px;
+    padding: 1px;
+    background: linear-gradient(135deg, rgba(91, 159, 216, 0.4), rgba(201, 169, 97, 0.4));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.footer-social-icon:hover::before {
+    width: 100px;
+    height: 100px;
+}
+
+.footer-social-icon:hover::after {
+    opacity: 1;
+}
+
+.footer-social-icon:hover {
+    transform: translateY(-6px) scale(1.05);
+    background: 
+        linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.06) 100%);
+    border-color: rgba(91, 159, 216, 0.4);
+    color: #ffffff;
+    box-shadow: 
+        0 12px 32px rgba(91, 159, 216, 0.35),
+        0 0 0 1px rgba(91, 159, 216, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.footer-social-icon svg {
+    position: relative;
+    z-index: 1;
+    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.footer-social-icon:hover svg {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* 页脚底部 */
+.footer-bottom {
+    padding-top: 50px;
+    position: relative;
+    z-index: 10;
+}
+
+.footer-divider {
+    height: 1px;
+    position: relative;
+    background: rgba(255, 255, 255, 0.1);
+    margin-bottom: 40px;
+    box-shadow: none;
+}
+
+.footer-divider::before {
+    display: none;
+}
+
+.footer-bottom-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 4px;
+}
+
+.footer-copyright {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9rem;
+    margin: 0;
+    font-weight: 300;
+    letter-spacing: 0.3px;
+}
+
+.footer-badges {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.footer-badge {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.75);
+    letter-spacing: 0.15em;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    cursor: default;
+    position: relative;
+    padding: 4px 0;
+}
+
+.footer-badge::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #5B9FD8, transparent);
+    transition: width 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    box-shadow: 0 0 8px rgba(91, 159, 216, 0.6);
+}
+
+.footer-badge:hover {
+    color: rgba(91, 159, 216, 1);
+    transform: translateY(-2px);
+    text-shadow: 0 0 20px rgba(91, 159, 216, 0.5);
+}
+
+.footer-badge:hover::after {
+    width: 100%;
+}
+
+.footer-badge-dot {
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 0.7rem;
+}
+
+/* 背景光效 - 已禁用 */
+.footer-bg-glow {
+    display: none;
+}
+
+.footer-bg-glow-1 {
+    display: none;
+}
+
+.footer-bg-glow-2 {
+    display: none;
+}
+
+@keyframes floatGlow {
+    0%, 100% { 
+        transform: translate(0, 0) scale(1);
+        opacity: 0.18;
+    }
+    25% { 
+        transform: translate(50px, -50px) scale(1.1);
+        opacity: 0.22;
+    }
+    50% { 
+        transform: translate(30px, 30px) scale(0.95);
+        opacity: 0.15;
+    }
+    75% { 
+        transform: translate(-50px, 50px) scale(1.05);
+        opacity: 0.2;
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 992px) {
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+    
+    .footer-links {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-elegant {
+        padding: 60px 0 30px;
+        background-attachment: scroll;
+        background-position: center center;
+    }
+    
+    .footer-container {
+        padding: 0 24px;
+    }
+    
+    .footer-content {
+        gap: 40px;
+        margin-bottom: 40px;
+    }
+    
+    .footer-links {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .footer-bottom-content {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-brand-name {
+        font-size: 1.75rem;
+    }
+    
+    .footer-social-links {
+        justify-content: flex-start;
+    }
+    
+    .footer-badges {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}

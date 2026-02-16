@@ -1,0 +1,131 @@
+<!-- 语音生成区域 - 精美优雅版 -->
+<section id="voice-elegant" class="voice-section">
+    <!-- 标题区域 -->
+    <div class="voice-elegant-header" data-animate="fade-up">
+        <h2 class="voice-elegant-title">芙宁娜语音生成</h2>
+        <p class="voice-elegant-subtitle">让芙宁娜用她优雅的声音为你朗读任何文字</p>
+    </div>
+
+    <!-- 主容器 -->
+    <div class="voice-elegant-container">
+        <div class="voice-elegant-grid">
+            <!-- 左侧：文本输入卡片 -->
+            <div class="voice-input-card" data-animate="fade-up" data-delay="200">
+                <!-- 输入区域 -->
+                <div class="voice-input-label">
+                    <h3>输入文本</h3>
+                    <span class="voice-char-count">
+                        <span class="current" id="voiceCharCountElegant">0</span>/200
+                    </span>
+                </div>
+                
+                <textarea 
+                    id="voiceTextInputElegant"
+                    class="voice-textarea-elegant" 
+                    placeholder="在这里输入您希望芙宁娜朗读的文本..."
+                    maxlength="200"
+                ></textarea>
+
+                <!-- 预设台词 -->
+                <div class="voice-presets-elegant">
+                    <h4 class="voice-presets-title">预设台词</h4>
+                    <div class="voice-presets-grid">
+                        <button class="voice-preset-btn" data-text="富有的，贫穷的，带着酒杯一无所有的子民们">
+                            <span class="voice-preset-icon">⚖️</span>
+                            <span>审判宣言</span>
+                        </button>
+                        <button class="voice-preset-btn" data-text="欢迎来到枫丹的歌剧院，在这里，正义将得到伸张">
+                            <span class="voice-preset-icon">🎭</span>
+                            <span>欢迎词</span>
+                        </button>
+                        <button class="voice-preset-btn" data-text="作为水神，我将用我的力量守护枫丹的每一个人">
+                            <span class="voice-preset-icon">🌊</span>
+                            <span>神之誓言</span>
+                        </button>
+                        <button class="voice-preset-btn" data-text="让我们一起欣赏这场华丽的演出吧">
+                            <span class="voice-preset-icon">✨</span>
+                            <span>艺术邀请</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：控制卡片 -->
+            <div class="voice-control-card" data-animate="fade-up" data-delay="400">
+                <!-- 角色信息 -->
+                <div class="voice-character-info">
+                    <div class="voice-avatar-elegant">
+                        <img src="assets/images/furina-avatar.jpg" alt="芙宁娜" onerror="this.style.display='none'">
+                    </div>
+                    <h3 class="voice-character-name">芙宁娜</h3>
+                    <p class="voice-character-role">枫丹水神</p>
+                </div>
+
+                <!-- 状态 -->
+                <div class="voice-status-elegant" id="voiceStatusElegant">
+                    <span class="voice-status-dot"></span>
+                    <span>准备就绪</span>
+                </div>
+
+                <!-- 生成按钮 -->
+                <button class="voice-generate-elegant" id="voiceGenerateBtnElegant">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polygon points="10,8 16,12 10,16 10,8" fill="currentColor"/>
+                    </svg>
+                    <span>生成语音</span>
+                </button>
+
+                <div class="voice-divider-elegant"></div>
+
+                <!-- 播放器 -->
+                <div class="voice-player-elegant" id="voicePlayerElegant" style="display: none;">
+                    <h4 class="voice-player-title">播放器</h4>
+                    
+                    <!-- 波形显示 -->
+                    <div class="voice-waveform" id="voiceWaveformElegant">
+                        <div class="voice-wave-bar" style="height: 20px"></div>
+                        <div class="voice-wave-bar" style="height: 35px"></div>
+                        <div class="voice-wave-bar" style="height: 28px"></div>
+                        <div class="voice-wave-bar" style="height: 42px"></div>
+                        <div class="voice-wave-bar" style="height: 30px"></div>
+                        <div class="voice-wave-bar" style="height: 38px"></div>
+                        <div class="voice-wave-bar" style="height: 25px"></div>
+                        <div class="voice-wave-bar" style="height: 45px"></div>
+                        <div class="voice-wave-bar" style="height: 32px"></div>
+                        <div class="voice-wave-bar" style="height: 40px"></div>
+                        <div class="voice-wave-bar" style="height: 28px"></div>
+                        <div class="voice-wave-bar" style="height: 36px"></div>
+                    </div>
+
+                    <!-- 控制条 -->
+                    <div class="voice-player-controls">
+                        <button class="voice-play-btn" id="voicePlayBtnElegant">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <polygon points="6,4 20,12 6,20" />
+                            </svg>
+                        </button>
+                        <div class="voice-progress-bar" id="voiceProgressBarElegant">
+                            <div class="voice-progress-fill" id="voiceProgressFillElegant"></div>
+                        </div>
+                        <span class="voice-time" id="voiceTimeElegant">0:00</span>
+                    </div>
+
+                    <!-- 隐藏的audio元素 -->
+                    <audio id="voiceAudioElegant" style="display: none;"></audio>
+                </div>
+
+                <!-- 加载状态 -->
+                <div class="voice-loading" id="voiceLoadingElegant" style="display: none;">
+                    <div class="voice-loading-spinner"></div>
+                    <span>水神正在轻声吐词...</span>
+                </div>
+
+                <!-- 错误提示 -->
+                <div class="voice-error" id="voiceErrorElegant" style="display: none;">
+                    语音生成失败，请重试
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

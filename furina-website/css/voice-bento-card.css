@@ -1,0 +1,264 @@
+/* ==========================================
+   🎙️ Voice Generation Bento Card
+   集成在聊天区域的语音生成卡片
+   ========================================== */
+
+/* 语音卡片特殊样式 */
+.bento-card--voice {
+    background: linear-gradient(135deg, rgba(132, 0, 255, 0.08), rgba(168, 85, 247, 0.05));
+    border-color: rgba(132, 0, 255, 0.15);
+}
+
+.bento-card--voice:hover {
+    border-color: rgba(132, 0, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(132, 0, 255, 0.2);
+}
+
+.bento-card__desc {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin: 8px 0 16px 0;
+    line-height: 1.5;
+}
+
+/* 文本输入组 */
+.voice-input-group {
+    margin-bottom: 16px;
+}
+
+.voice-input-label-small {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.voice-char-count-small {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.voice-char-count-small span {
+    color: #8b5cf6;
+    font-weight: 600;
+}
+
+.voice-textarea-small {
+    width: 100%;
+    padding: 12px;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    resize: none;
+    transition: all 0.3s ease;
+}
+
+.voice-textarea-small:focus {
+    outline: none;
+    border-color: #8b5cf6;
+    background: rgba(15, 23, 42, 0.8);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+}
+
+.voice-textarea-small::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* 预设按钮 */
+.voice-presets-small {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.voice-preset-btn-small {
+    flex: 1;
+    min-width: 90px;
+    padding: 8px 12px;
+    background: rgba(139, 92, 246, 0.1);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.voice-preset-btn-small:hover {
+    background: rgba(139, 92, 246, 0.2);
+    border-color: rgba(139, 92, 246, 0.4);
+    color: rgba(255, 255, 255, 1);
+    transform: translateY(-2px);
+}
+
+/* 状态指示器 */
+.voice-status-small {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    margin-bottom: 12px;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.voice-status-dot-small {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+    animation: pulse-small 2s ease-in-out infinite;
+}
+
+@keyframes pulse-small {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.6;
+        transform: scale(1.1);
+    }
+}
+
+.voice-status-small.loading .voice-status-dot-small {
+    background: #f59e0b;
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+}
+
+.voice-status-small.error .voice-status-dot-small {
+    background: #ef4444;
+    box-shadow: 0 0 8px rgba(239, 68, 68, 0.5);
+}
+
+/* 语音生成按钮 */
+.bento-btn--voice {
+    width: 100%;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #8b5cf6, #a855f7);
+    border-color: rgba(139, 92, 246, 0.3);
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.bento-btn--voice:hover {
+    background: linear-gradient(135deg, #7c3aed, #9333ea);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(139, 92, 246, 0.4);
+}
+
+.bento-btn--voice:active {
+    transform: translateY(0);
+}
+
+.bento-btn--voice:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 播放器 */
+.voice-player-small {
+    padding: 14px;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+}
+
+.voice-waveform-small {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 4px;
+    height: 40px;
+    margin-bottom: 12px;
+}
+
+.voice-wave-bar-small {
+    flex: 1;
+    background: linear-gradient(180deg, #8b5cf6, #a855f7);
+    border-radius: 3px;
+    height: 20px;
+    transition: height 0.3s ease;
+    animation: wave-small 1.2s ease-in-out infinite;
+}
+
+.voice-wave-bar-small:nth-child(1) { animation-delay: 0s; height: 25%; }
+.voice-wave-bar-small:nth-child(2) { animation-delay: 0.1s; height: 45%; }
+.voice-wave-bar-small:nth-child(3) { animation-delay: 0.2s; height: 60%; }
+.voice-wave-bar-small:nth-child(4) { animation-delay: 0.3s; height: 35%; }
+.voice-wave-bar-small:nth-child(5) { animation-delay: 0.4s; height: 50%; }
+
+@keyframes wave-small {
+    0%, 100% {
+        height: 20%;
+    }
+    50% {
+        height: 80%;
+    }
+}
+
+.voice-waveform-small.playing .voice-wave-bar-small {
+    animation-play-state: running;
+}
+
+.voice-waveform-small.paused .voice-wave-bar-small {
+    animation-play-state: paused;
+}
+
+/* 播放控制 */
+.voice-controls-small {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.voice-control-btn-small {
+    width: 36px;
+    height: 36px;
+    background: rgba(139, 92, 246, 0.15);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.voice-control-btn-small:hover {
+    background: rgba(139, 92, 246, 0.3);
+    border-color: rgba(139, 92, 246, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+}
+
+.voice-control-btn-small:active {
+    transform: translateY(0);
+}
+
+/* 响应式 */
+@media (max-width: 1200px) {
+    .bento-card--voice {
+        order: -1;
+    }
+}

@@ -1,0 +1,39 @@
+# 芙宁娜AI - 依赖清单
+# Python 3.11+
+
+# 核心框架
+torch>=2.5.0
+transformers>=4.40.0
+gradio>=4.19.0
+fastapi>=0.109.0
+uvicorn>=0.27.0
+
+# LLM相关
+ollama>=0.4.0
+
+# 语音相关 - GPT-SoVITS
+# GPT-SoVITS>=0.1.0 # 这是一个本地项目，不通过pip安装
+faster-whisper>=1.0.0
+librosa>=0.10.1
+soundfile>=0.12.1
+audioread>=3.0.0
+pydub>=0.25.1
+
+# 音频处理
+numpy>=1.24.0
+scipy>=1.11.0
+resampy>=0.4.2
+
+# 工具库
+pyyaml>=6.0
+pydantic>=2.5.0
+python-multipart>=0.0.6
+aiofiles>=23.2.1
+requests>=2.31.0
+tqdm>=4.66.0
+
+# 开发工具
+pytest>=7.4.0
+black>=23.12.0
+ipython>=8.18.0
+

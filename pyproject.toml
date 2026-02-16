@@ -1,0 +1,42 @@
+[project]
+name = "furina-ai"
+version = "0.1.0"
+description = "芙宁娜AI语音对话系统 - 基于GPT-SoVITS和Qwen2.5"
+authors = [
+    {name = "Furina AI Team"}
+]
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+
+dependencies = [
+    "torch>=2.5.0",
+    "transformers>=4.40.0",
+    "gradio>=4.19.0",
+    "ollama>=0.4.0",
+    "faster-whisper>=1.0.0",
+    "librosa>=0.10.1",
+    "soundfile>=0.12.1",
+    "pyyaml>=6.0",
+    "numpy>=1.24.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "black>=23.12.0",
+    "ipython>=8.18.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.black]
+line-length = 100
+target-version = ['py311']
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+

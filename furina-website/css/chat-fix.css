@@ -1,0 +1,58 @@
+/* 修复AI对话区域样式问题 */
+
+/* 确保输入框文字可见 */
+#chatInput,
+textarea#chatInput,
+.chat-input-area textarea,
+.chat-input-area input[type="text"] {
+    color: #2d3748 !important;
+    background-color: #ffffff !important;
+    -webkit-text-fill-color: #2d3748 !important;
+}
+
+/* 输入框聚焦状态 */
+#chatInput:focus {
+    color: #2d3748 !important;
+    background-color: #ffffff !important;
+}
+
+/* 占位符文字 */
+#chatInput::placeholder {
+    color: #a0aec0 !important;
+    opacity: 1 !important;
+}
+
+/* 禁用状态 */
+#chatInput:disabled {
+    color: #718096 !important;
+    background-color: #f7fafc !important;
+    opacity: 0.6;
+}
+
+/* 发送按钮确保可见和可点击 */
+#sendMessageBtn,
+.send-button {
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    opacity: 1 !important;
+}
+
+/* 消息气泡文字确保可见 */
+.message-bubble p {
+    color: #2d3748 !important;
+}
+
+.user-message .message-bubble p {
+    color: white !important;
+}
+
+/* 确保整个输入区域可交互 */
+.chat-input-area {
+    z-index: 10 !important;
+    position: relative !important;
+}
+
+/* 消除可能的样式冲突 */
+.chat-section * {
+    box-sizing: border-box;
+}

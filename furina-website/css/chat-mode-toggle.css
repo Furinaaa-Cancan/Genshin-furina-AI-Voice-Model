@@ -1,0 +1,447 @@
+/* ==========================================
+   🔄 Chat/Voice 模式切换
+   ========================================== */
+
+/* 模式切换按钮组 */
+.chat-mode-toggle {
+    display: flex;
+    gap: 8px;
+    background: rgba(15, 23, 42, 0.6);
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mode-toggle-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: transparent;
+    border: none;
+    border-radius: 8px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.mode-toggle-btn:hover {
+    color: rgba(255, 255, 255, 0.9);
+    background: rgba(139, 92, 246, 0.1);
+}
+
+.mode-toggle-btn.active {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(168, 85, 247, 0.15));
+    color: rgba(255, 255, 255, 1);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    box-shadow: 0 2px 8px rgba(139, 92, 246, 0.2);
+}
+
+.mode-toggle-btn svg {
+    flex-shrink: 0;
+}
+
+/* 模式内容容器 */
+.mode-content {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+}
+
+.mode-content.active {
+    display: flex;
+}
+
+/* Voice模式样式 */
+.voice-mode-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 24px;
+    overflow-y: auto;
+}
+
+.voice-mode-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.voice-mode-icon {
+    margin: 0 auto 16px;
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(168, 85, 247, 0.1));
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+.voice-mode-icon svg {
+    color: #a855f7;
+}
+
+.voice-mode-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ffffff, #e0e7ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+}
+
+.voice-mode-subtitle {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.5;
+}
+
+.voice-mode-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* 文本输入（内联） */
+.voice-input-group-inline {
+    display: flex;
+    flex-direction: column;
+}
+
+.voice-input-label-inline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.voice-char-count-inline {
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.voice-char-count-inline span {
+    color: #8b5cf6;
+    font-weight: 700;
+}
+
+.voice-textarea-inline {
+    width: 100%;
+    padding: 16px;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    color: rgba(255, 255, 255, 0.95);
+    font-size: 1rem;
+    line-height: 1.6;
+    resize: none;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.voice-textarea-inline:focus {
+    outline: none;
+    border-color: #8b5cf6;
+    background: rgba(15, 23, 42, 0.8);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+.voice-textarea-inline::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* 预设按钮（内联） */
+.voice-presets-inline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+}
+
+.voice-preset-btn-inline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    background: rgba(139, 92, 246, 0.08);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: 12px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+}
+
+.voice-preset-btn-inline:hover {
+    background: rgba(91, 159, 216, 0.15);
+    border-color: rgba(91, 159, 216, 0.4);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(91, 159, 216, 0.25);
+}
+
+.voice-preset-btn-inline:active {
+    transform: translateY(0);
+}
+
+.voice-preset-icon {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+/* 状态（内联） - 优雅设计 */
+.voice-status-inline {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.5));
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: 14px;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.voice-status-dot-inline {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.8), 0 0 20px rgba(16, 185, 129, 0.4);
+    animation: pulse-inline 2s ease-in-out infinite;
+    position: relative;
+}
+
+.voice-status-dot-inline::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: inherit;
+    opacity: 0.5;
+    animation: ripple-inline 2s ease-out infinite;
+}
+
+@keyframes pulse-inline {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(1.1);
+    }
+}
+
+@keyframes ripple-inline {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.5;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(2.5);
+        opacity: 0;
+    }
+}
+
+.voice-status-inline.loading .voice-status-dot-inline {
+    background: #f59e0b;
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.8), 0 0 20px rgba(245, 158, 11, 0.4);
+}
+
+.voice-status-inline.error .voice-status-dot-inline {
+    background: #ef4444;
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.8), 0 0 20px rgba(239, 68, 68, 0.4);
+}
+
+/* 生成按钮（内联） */
+.voice-generate-btn-inline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, #5B9FD8, #7DB3E8);
+    border: 1px solid rgba(91, 159, 216, 0.3);
+    border-radius: 12px;
+    color: white;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 16px rgba(91, 159, 216, 0.3);
+}
+
+.voice-generate-btn-inline:hover {
+    background: linear-gradient(135deg, #4A8EC7, #6CA4DB);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(91, 159, 216, 0.4);
+}
+
+.voice-generate-btn-inline:active {
+    transform: translateY(0);
+}
+
+.voice-generate-btn-inline:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 播放器（内联） - 优雅设计 */
+.voice-player-inline {
+    padding: 24px;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.05), rgba(168, 85, 247, 0.08));
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: 20px;
+    margin-top: auto;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.voice-waveform-inline {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4px;
+    height: 80px;
+    margin-bottom: 20px;
+    padding: 0 20px;
+}
+
+.voice-wave-bar-inline {
+    width: 6px;
+    background: linear-gradient(180deg, 
+        rgba(139, 92, 246, 0.4) 0%, 
+        rgba(139, 92, 246, 0.8) 50%, 
+        #8b5cf6 100%
+    );
+    border-radius: 8px;
+    height: 20px;
+    transition: all 0.15s ease;
+    animation: wave-inline 1s ease-in-out infinite;
+    box-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+}
+
+.voice-wave-bar-inline:nth-child(1) { animation-delay: 0s; height: 25%; }
+.voice-wave-bar-inline:nth-child(2) { animation-delay: 0.1s; height: 45%; }
+.voice-wave-bar-inline:nth-child(3) { animation-delay: 0.2s; height: 65%; }
+.voice-wave-bar-inline:nth-child(4) { animation-delay: 0.3s; height: 85%; }
+.voice-wave-bar-inline:nth-child(5) { animation-delay: 0.4s; height: 70%; }
+.voice-wave-bar-inline:nth-child(6) { animation-delay: 0.5s; height: 50%; }
+.voice-wave-bar-inline:nth-child(7) { animation-delay: 0.6s; height: 60%; }
+.voice-wave-bar-inline:nth-child(8) { animation-delay: 0.7s; height: 40%; }
+
+@keyframes wave-inline {
+    0%, 100% {
+        height: 20%;
+        opacity: 0.6;
+    }
+    50% {
+        height: 100%;
+        opacity: 1;
+    }
+}
+
+.voice-waveform-inline.playing .voice-wave-bar-inline {
+    animation-play-state: running;
+}
+
+.voice-waveform-inline.paused .voice-wave-bar-inline {
+    animation-play-state: paused;
+    opacity: 0.5;
+}
+
+/* 播放控制（内联） - 优雅设计 */
+.voice-controls-inline {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    align-items: center;
+}
+
+.voice-control-btn-inline {
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(168, 85, 247, 0.15));
+    border: 2px solid rgba(139, 92, 246, 0.4);
+    border-radius: 16px;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.voice-control-btn-inline::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(139, 92, 246, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.4s ease, height 0.4s ease;
+}
+
+.voice-control-btn-inline:hover::before {
+    width: 100px;
+    height: 100px;
+}
+
+.voice-control-btn-inline:hover {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.4), rgba(168, 85, 247, 0.3));
+    border-color: rgba(139, 92, 246, 0.6);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 24px rgba(139, 92, 246, 0.5);
+}
+
+.voice-control-btn-inline:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+.voice-control-btn-inline svg {
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .mode-toggle-btn span {
+        display: none;
+    }
+    
+    .mode-toggle-btn {
+        padding: 8px 12px;
+    }
+    
+    .voice-mode-container {
+        padding: 16px;
+    }
+    
+    .voice-presets-inline {
+        grid-template-columns: 1fr;
+    }
+}

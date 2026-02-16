@@ -1,0 +1,350 @@
+/* ==========================================
+   🧹 简洁样式覆盖 - 修复复杂设计
+   CLEAN & PROFESSIONAL OVERRIDE
+   ========================================== */
+
+/* === 全局简化 === */
+* {
+    animation: none !important;
+}
+
+/* 确保语音按钮可见 */
+.voice-generate-btn {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* 保留导航栏的transform效果 */
+.navbar {
+    transform: translateY(0) !important;
+}
+
+.navbar.hidden {
+    transform: translateY(-100%) !important;
+}
+
+/* === 导航栏透明效果 === */
+.navbar {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    border-bottom: 1px solid transparent !important;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: none !important;
+}
+
+.navbar.scrolled {
+    background: rgba(15, 23, 42, 0.9) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    border-bottom: 1px solid rgba(59, 130, 246, 0.2) !important;
+    box-shadow: 0 4px 32px rgba(0, 0, 0, 0.12), 
+                0 0 40px rgba(59, 130, 246, 0.1) !important;
+}
+
+.nav-brand::before,
+.nav-brand::after,
+.brand-icon::before,
+.brand-icon::after {
+    display: none !important;
+}
+
+.brand-icon svg {
+    filter: drop-shadow(0 2px 8px rgba(255, 255, 255, 0.2)) !important;
+    width: 32px !important;
+    height: 32px !important;
+}
+
+.brand-subtitle {
+    color: rgba(255, 255, 255, 0.7) !important;
+    font-weight: 600 !important;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+.brand-name {
+    font-size: 1.25rem !important;
+    background: linear-gradient(135deg, #FFFFFF 0%, #F59E0B 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    font-weight: 900 !important;
+    position: relative !important;
+    z-index: 100 !important;
+    filter: drop-shadow(0 2px 8px rgba(255, 255, 255, 0.5)) !important;
+}
+
+.nav-link::before,
+.nav-link::after {
+    display: none !important;
+}
+
+.nav-link {
+    color: var(--text-secondary) !important;
+    padding: 0.5rem 1rem !important;
+    border-radius: 6px !important;
+}
+
+.nav-link:hover {
+    color: var(--text-primary) !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+}
+
+.btn-contact {
+    padding: 0.5rem 1.25rem !important;
+    background: transparent !important;
+    border: 1px solid var(--gold) !important;
+    color: var(--gold) !important;
+    border-radius: 20px !important;
+}
+
+.btn-contact:hover {
+    background: var(--gold) !important;
+    color: var(--bg-primary) !important;
+}
+
+/* === 英雄区域 - 芙宁娜立绘背景 === */
+.hero-section {
+    background: #0F172A !important;
+    overflow: hidden !important;
+}
+
+.hero-bg-image {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    opacity: 0.6 !important;
+    filter: blur(1px) brightness(0.8) !important;
+    transition: all 0.8s ease !important;
+    transform: scale(1.02) !important;
+}
+
+.hero-section:hover .hero-bg-image {
+    opacity: 0.8 !important;
+    filter: blur(0px) brightness(1) !important;
+    transform: scale(1.05) !important;
+}
+
+.hero-overlay {
+    background: linear-gradient(135deg, 
+        rgba(15, 23, 42, 0.8) 0%, 
+        rgba(30, 41, 59, 0.6) 30%,
+        rgba(59, 130, 246, 0.3) 50%,
+        rgba(245, 158, 11, 0.2) 70%,
+        rgba(15, 23, 42, 0.8) 100%
+    ) !important;
+}
+
+.hero-background::before,
+.hero-background::after {
+    display: none !important;
+}
+
+.float-element {
+    opacity: 0.08 !important;
+    backdrop-filter: blur(20px) !important;
+}
+
+.hero-title::before {
+    display: none !important;
+}
+
+/* 强制覆盖h1的基础样式 */
+.hero-title,
+h1.hero-title {
+    background: none !important;
+    -webkit-background-clip: initial !important;
+    -webkit-text-fill-color: initial !important;
+    background-clip: initial !important;
+}
+
+/* 芙宁娜中文标题 - 华丽金色渐变效果 */
+.title-line {
+    background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 30%, #FCD34D 60%, #F59E0B 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    filter: drop-shadow(0 4px 20px rgba(245, 158, 11, 0.6)) 
+            drop-shadow(0 2px 10px rgba(251, 191, 36, 0.4)) !important;
+    font-size: clamp(2.5rem, 8vw, 5rem) !important;
+    font-weight: 900 !important;
+    display: block !important;
+    margin-bottom: 1rem !important;
+}
+
+/* 英文标题 Furina - 优雅白色 */
+.title-line.title-en {
+    background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 100%) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    filter: drop-shadow(0 2px 12px rgba(255, 255, 255, 0.5)) !important;
+    font-size: clamp(2rem, 6vw, 4rem) !important;
+    letter-spacing: 0.1em !important;
+}
+
+.hero-subtitle {
+    animation: none !important;
+    opacity: 1 !important;
+}
+
+/* === 对话区域简化 === */
+.chat-section {
+    background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%) !important;
+    padding: 4rem 0 !important;
+}
+
+.chat-background .chat-particles,
+.chat-background .chat-gradient-overlay {
+    display: none !important;
+}
+
+.section-badge {
+    display: none !important;
+}
+
+.section-title {
+    background: none !important;
+    -webkit-text-fill-color: unset !important;
+    color: var(--text-primary) !important;
+}
+
+.chat-box {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 16px !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+.chat-header {
+    background: rgba(255, 255, 255, 0.02) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+}
+
+.chat-avatar .avatar-ring,
+.chat-avatar .avatar-glow {
+    display: none !important;
+}
+
+.chat-avatar svg {
+    filter: none !important;
+}
+
+.status-dot {
+    background: #10B981 !important;
+    animation: none !important;
+}
+
+.message-ai {
+    background: rgba(91, 159, 216, 0.05) !important;
+    border-left: 3px solid var(--primary-blue-400) !important;
+}
+
+.message-bubble .bubble-shine {
+    display: none !important;
+}
+
+.chat-input-wrapper {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 12px !important;
+}
+
+.chat-input {
+    background: transparent !important;
+    border: none !important;
+    color: var(--text-primary) !important;
+}
+
+.chat-send-btn {
+    background: var(--primary-blue-500) !important;
+    border-radius: 8px !important;
+    padding: 0.5rem !important;
+}
+
+.chat-send-btn:hover {
+    background: var(--primary-blue-600) !important;
+}
+
+/* === 特性卡片简化 === */
+.feature-item {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-radius: 12px !important;
+    padding: 1.5rem !important;
+    text-align: center !important;
+}
+
+.feature-icon {
+    font-size: 2rem !important;
+    margin-bottom: 1rem !important;
+}
+
+/* === 语音区域简化 === */
+.voice-section {
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%) !important;
+    padding: 4rem 0 !important;
+}
+
+.voice-background {
+    background: none !important;
+}
+
+.voice-card {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 16px !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+.voice-avatar .avatar-ring {
+    display: none !important;
+}
+
+.voice-generate-btn {
+    background: var(--gradient-primary) !important;
+    border-radius: 12px !important;
+    padding: 0.75rem 2rem !important;
+    font-size: 1rem !important;
+}
+
+.voice-generate-btn::before {
+    display: none !important;
+}
+
+/* === 移除所有复杂动画 === */
+@keyframes none {
+    0%, 100% { transform: none; }
+}
+
+.floating,
+.animate-bounce-in,
+.animate-in,
+.pulse-glow,
+.shimmer {
+    animation: none !important;
+}
+
+/* === 自定义光标简化 === */
+.custom-cursor {
+    display: none !important;
+}
+
+body {
+    cursor: auto !important;
+}
+
+/* === 响应式优化 === */
+@media (max-width: 768px) {
+    .hero-content {
+        padding: 2rem 1rem !important;
+    }
+    
+    .title-line {
+        font-size: clamp(2rem, 8vw, 3.5rem) !important;
+    }
+    
+    .chat-container,
+    .voice-container {
+        margin: 0 1rem !important;
+    }
+}

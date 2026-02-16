@@ -1,0 +1,39 @@
+/* ==========================================
+   ⚡ 终极修复 - 移除所有多余空白
+   必须放在所有CSS的最后加载
+   ========================================== */
+
+/* 强制覆盖所有chat section的高度设置 */
+.chat-section,
+#chat,
+.chat-integrated-with-tech,
+.chat-section.chat-integrated-with-tech,
+#chat.chat-section,
+section#chat,
+section.chat-section {
+    min-height: 0 !important;
+    height: auto !important;
+    position: relative !important;
+    top: auto !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 80px !important;
+}
+
+/* 强制覆盖body和html */
+html {
+    height: 100% !important;
+    min-height: 100% !important;
+    max-height: none !important;
+}
+
+body {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+}
+
+/* 确保不会有额外的滚动空间 */
+body::after,
+html::after {
+    display: none !important;
+}

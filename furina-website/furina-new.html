@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <meta name="description" content="芙宁娜 - 枫丹的水神，正义与优雅的化身">
+    <title>芙宁娜 AI | Furina - 已更新 v2.0</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/voice-studio.css">
+    <link rel="stylesheet" href="css/button-fix.css">
+    <link rel="stylesheet" href="css/clean-override.css?v=8.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Serif+SC:wght@300;400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* 强制隐藏装饰性section - 确保立即生效 */
+        .about-section, .features-section, .gallery-section, .story-section,
+        #about, #features, #gallery, #story {
+            display: none !important;
+            visibility: hidden !important;
+            height: 0 !important;
+            overflow: hidden !important;
+        }
+        .btn-contact, .btn-fab, #fabButton { display: none !important; }
+        .footer-links, .footer-column, .social-links { display: none !important; }
+        
+        /* 确保语音生成按钮可以点击 */
+        .voice-generate-btn, #voiceGenerateBtn {
+            pointer-events: auto !important;
+            cursor: pointer !important;
+            z-index: 100 !important;
+        }
+        .voice-section, .voice-section * {
+            pointer-events: auto !important;
+        }
+        
+        /* 导航栏 - 白色半透明，一直显示 */
+        .navbar {
+            background: rgba(255, 255, 255, 0.1) !important;
+            backdrop-filter: blur(20px) saturate(180%) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2) !important;
+            box-shadow: 0 4px 20px rgba(255, 255, 255, 0.1) !important;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+        
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.15) !important;
+            backdrop-filter: blur(25px) saturate(180%) !important;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.25) !important;
+            box-shadow: 0 4px 20px rgba(255, 255, 255, 0.15) !important;
+        }
+        
+        /* 导航栏容器优化 */
+        .navbar {
+            padding: 0.8rem 0 !important;
+        }
+        
+        .nav-container {
+            max-width: 1400px !important;
+            margin: 0 auto !important;
+            padding: 0 3rem !important;
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+        }
+        
+        .nav-brand {
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+        
+        .brand-icon svg {
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.5)) !important;
+        }
+        
+        /* 导航菜单 */
+        .nav-menu {
+            gap: 2.5rem !important;
+        }
+        
+        /* 导航链接 */
+        .nav-link {
+            font-family: 'Inter', sans-serif !important;
+            font-weight: 300 !important;
+            letter-spacing: 0.1em !important;
+            font-size: 0.8rem !important;
+            color: rgba(255, 255, 255, 0.6) !important;
+            text-transform: uppercase !important;
+            transition: all 0.3s ease !important;
+            position: relative !important;
+            padding-bottom: 0.3rem !important;
+        }
+        
+        /* 导航链接悬停和激活状态 */
+        .nav-link:hover,
+        .nav-link.active {
+            color: rgba(251, 191, 36, 0.95) !important;
+        }
+        
+        /* 导航链接下划线 */
+        .nav-link::after {
+            content: '' !important;
+            position: absolute !important;
+            bottom: 0 !important;
+            left: 0 !important;
+            width: 0 !important;
+            height: 1px !important;
+            background: rgba(251, 191, 36, 0.6) !important;
+            transition: width 0.3s ease !important;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100% !important;
+        }
+        
+        /* Furina - 精致标题 */
+        .title-main {
+            font-family: 'Playfair Display', serif !important;
+            font-size: clamp(3rem, 7vw, 5rem) !important;
+            font-weight: 300 !important;
+            font-style: italic !important;
+            letter-spacing: 0.25em !important;
+            color: #FFFFFF !important;
+            text-shadow: 
+                0 0 80px rgba(251, 191, 36, 0.9),
+                0 0 50px rgba(255, 255, 255, 0.8),
+                0 0 30px rgba(251, 191, 36, 0.7),
+                0 2px 8px rgba(0, 0, 0, 0.4) !important;
+            display: block !important;
+            margin-bottom: 0.5rem !important;
+            filter: brightness(1.4) !important;
+            
+            /* 舞台幕布拉开动画 */
+            animation: curtainReveal 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both,
+                       goldenGlow 3s ease-in-out 2s infinite alternate !important;
+            transform-origin: center !important;
+        }
+        
+        /* 幕布拉开效果 */
+        @keyframes curtainReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(60px) scale(0.8);
+                filter: blur(20px) drop-shadow(0 0 0px rgba(255, 255, 255, 0));
+            }
+            50% {
+                opacity: 0.5;
+                filter: blur(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0) drop-shadow(0 0 20px rgba(255, 255, 255, 0.2));
+            }
+        }
+        
+        /* 金色光晕呼吸 */
+        @keyframes goldenGlow {
+            0% {
+                text-shadow: 
+                    0 0 80px rgba(251, 191, 36, 0.9),
+                    0 0 50px rgba(255, 255, 255, 0.8),
+                    0 0 30px rgba(251, 191, 36, 0.7),
+                    0 2px 8px rgba(0, 0, 0, 0.4);
+            }
+            100% {
+                text-shadow: 
+                    0 0 120px rgba(252, 211, 77, 0.95),
+                    0 0 70px rgba(251, 191, 36, 0.85),
+                    0 0 40px rgba(255, 255, 255, 0.7),
+                    0 2px 10px rgba(0, 0, 0, 0.4);
+            }
+        }
+        
+        /* 芙宁娜 - 精致副标题 */
+        .title-sub {
+            font-family: 'Noto Serif SC', serif !important;
+            font-size: clamp(1.5rem, 4vw, 2.5rem) !important;
+            font-weight: 400 !important;
+            letter-spacing: 0.5em !important;
+            color: rgba(251, 191, 36, 1) !important;
+            text-shadow: 
+                0 0 60px rgba(251, 191, 36, 0.9),
+                0 0 40px rgba(252, 211, 77, 0.8),
+                0 0 25px rgba(251, 191, 36, 0.7),
+                0 2px 6px rgba(0, 0, 0, 0.3) !important;
+            display: block !important;
+            filter: brightness(1.3) !important;
+            
+            /* 水波涟漪扩散动画 */
+            animation: waterRipple 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1.2s both !important;
+            transform-origin: center !important;
+        }
+        
+        /* 标题容器 */
+        .hero-title {
+            margin-bottom: 3rem !important;
+        }
+        
+        /* 水波涟漪效果 */
+        @keyframes waterRipple {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) scale(0.9);
+                letter-spacing: 1em;
+            }
+            60% {
+                opacity: 0.7;
+                transform: translateY(-5px) scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                letter-spacing: 0.5em;
+            }
+        }
+        
+        /* 隐藏描述文字 */
+        .hero-subtitle {
+            display: none !important;
+        }
+        
+        /* 隐藏按钮 */
+        .hero-buttons {
+            display: none !important;
+        }
+        
+        /* 背景动态效果 - Ken Burns缩放 */
+        .hero-background {
+            animation: kenBurnsZoom 30s ease-in-out infinite alternate !important;
+        }
+        
+        @keyframes kenBurnsZoom {
+            0% {
+                transform: scale(1) translateX(0) translateY(0);
+            }
+            100% {
+                transform: scale(1.08) translateX(-2%) translateY(-1%);
+            }
+        }
+        
+        /* 背景光影 - 降低遮罩强度 */
+        .hero-overlay {
+            background: linear-gradient(
+                135deg,
+                rgba(15, 23, 42, 0.45) 0%,
+                rgba(30, 41, 59, 0.35) 50%,
+                rgba(15, 23, 42, 0.45) 100%
+            ) !important;
+            animation: breathingGlow 8s ease-in-out infinite !important;
+        }
+        
+        /* 金色呼吸光晕 */
+        @keyframes breathingGlow {
+            0%, 100% {
+                background: radial-gradient(
+                    ellipse at 50% 40%,
+                    rgba(251, 191, 36, 0.12) 0%,
+                    rgba(245, 158, 11, 0.08) 20%,
+                    rgba(15, 23, 42, 0.4) 45%,
+                    rgba(15, 23, 42, 0.5) 100%
+                );
+            }
+            50% {
+                background: radial-gradient(
+                    ellipse at 50% 40%,
+                    rgba(252, 211, 77, 0.18) 0%,
+                    rgba(251, 191, 36, 0.12) 20%,
+                    rgba(15, 23, 42, 0.35) 45%,
+                    rgba(15, 23, 42, 0.45) 100%
+                );
+            }
+        }
+        
+        /* 装饰元素漂浮 */
+        .float-element {
+            animation: gentleFloat 15s ease-in-out infinite !important;
+        }
+        
+        .float-1 { animation-delay: 0s !important; }
+        .float-2 { animation-delay: 5s !important; }
+        .float-3 { animation-delay: 10s !important; }
+        
+        @keyframes gentleFloat {
+            0%, 100% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-15px) translateX(10px) rotate(5deg);
+            }
+            50% {
+                transform: translateY(-25px) translateX(-5px) rotate(-3deg);
+            }
+            75% {
+                transform: translateY(-10px) translateX(8px) rotate(3deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="brand-icon">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                        <path d="M20 5L25 15H15L20 5Z" fill="url(#gradient1)"/>
+                        <circle cx="20" cy="25" r="10" fill="url(#gradient2)" opacity="0.6"/>
+                        <defs>
+                            <linearGradient id="gradient1" x1="15" y1="5" x2="25" y2="15">
+                                <stop offset="0%" stop-color="#C9A961"/>
+                                <stop offset="100%" stop-color="#D4B583"/>
+                            </linearGradient>
+                            <linearGradient id="gradient2" x1="10" y1="15" x2="30" y2="35">
+                                <stop offset="0%" stop-color="#5B9FD8"/>
+                                <stop offset="100%" stop-color="#4A7FB8"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <!-- 删除文字，只保留图标 -->
+            </div>
+            
+            <!-- 删除菜单和按钮 -->
+        </div>
+    </nav>
+
+    <!-- 主页英雄区域 -->
+    <section id="home" class="hero-section">
+        <div class="hero-background">
+            <img src="assets/images/hero-banner.jpg" alt="芙宁娜" class="hero-bg-image">
+            <div class="hero-overlay"></div>
+            <div class="hero-decoration">
+                <div class="float-element float-1"></div>
+                <div class="float-element float-2"></div>
+                <div class="float-element float-3"></div>
+            </div>
+        </div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="title-main">Furina</span>
+                <span class="title-sub">芙宁娜</span>
+            </h1>
+            <p class="hero-subtitle">
+                枫丹的水神，正义与优雅的化身<br>
+                聆听芙宁娜纯净如诗的声音
+            </p>
+            <div class="hero-buttons">
+                <a href="#voice" class="btn btn-primary btn-large">
+                    <span>开始语音生成</span>
+                </a>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <div class="scroll-mouse">
+                <div class="scroll-wheel"></div>
+            </div>
+            <span>向下滚动探索</span>
+        </div>
+    </section>
+
+
+    <!-- 语音生成区域 -->
+    <section id="voice" class="voice-section">
+        <div class="voice-background">
+            <img src="assets/images/Fig1.jpg" alt="芙宁娜" class="voice-bg-image">
+            <div class="voice-overlay"></div>
+            <div class="voice-particles"></div>
+        </div>
+        <div class="container">
+            <div class="voice-simple-header" data-aos="fade-up">
+                <h2 class="voice-title">芙宁娜语音生成</h2>
+                <p class="voice-description">让芙宁娜用她优雅的声音为你朗读任何文字</p>
+                
+            </div>
+            
+            <div class="voice-studio" data-aos="fade-up" data-aos-delay="200">
+                <!-- 主控制面板 -->
+                <div class="voice-main-panel">
+                    <div class="voice-header-card">
+                        <div class="voice-avatar-section">
+                            <div class="voice-avatar">
+                                <div class="avatar-glow"></div>
+                                <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                                    <circle cx="32" cy="32" r="30" fill="url(#voiceGradient)"/>
+                                    <path d="M32 12L37 22H27L32 12Z" fill="white"/>
+                                    <circle cx="32" cy="36" r="10" fill="white" opacity="0.9"/>
+                                    <defs>
+                                        <linearGradient id="voiceGradient">
+                                            <stop offset="0%" stop-color="#5B9FD8"/>
+                                            <stop offset="100%" stop-color="#C9A961"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </div>
+                            <div class="voice-info">
+                                <h3 class="voice-title">芙宁娜 AI 声音</h3>
+                                <div class="voice-status" id="voiceStatus">
+                                    <div class="status-indicator"></div>
+                                    <span>准备就绪</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="voice-controls">
+                            <button class="control-btn" title="设置">
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="10" cy="10" r="3"/>
+                                    <path d="M10 1v6m0 6v6m9-10h-6m-6 0H1"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- 文本输入区域 -->
+                    <div class="voice-input-panel">
+                        <div class="input-header">
+                            <h4>文本输入</h4>
+                            <div class="char-counter">
+                                <span id="voiceCharCount">0</span><span class="char-limit">/200</span>
+                            </div>
+                        </div>
+                        <div class="text-input-container">
+                            <textarea 
+                                id="voiceTextInput" 
+                                class="voice-textarea" 
+                                placeholder="请输入您希望芙宁娜朗读的文本..."
+                                maxlength="200"
+                                rows="4"
+                            ></textarea>
+                            <div class="input-actions">
+                                <button class="action-btn clear-btn" title="清空">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                                        <line x1="12" y1="4" x2="4" y2="12"/>
+                                        <line x1="4" y1="4" x2="12" y2="12"/>
+                                    </svg>
+                                </button>
+                                <button class="action-btn paste-btn" title="粘贴">
+                                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="4" y="2" width="8" height="12" rx="1"/>
+                                        <path d="M6 2V1a1 1 0 011-1h2a1 1 0 011 1v1"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 预设台词 -->
+                    <div class="voice-presets-panel">
+                        <h4 class="preset-title">预设台词</h4>
+                        <div class="preset-grid">
+                            <button class="preset-btn" data-text="富有的，贫穷的，带着酒杯一无所有的子民们">
+                                <span class="preset-text">审判宣言</span>
+                            </button>
+                            <button class="preset-btn" data-text="欢迎来到枫丹的歌剧院，在这里，正义将得到伸张">
+                                <span class="preset-text">欢迎词</span>
+                            </button>
+                            <button class="preset-btn" data-text="作为水神，我将用我的力量守护枫丹的每一个人">
+                                <span class="preset-text">神之誓言</span>
+                            </button>
+                            <button class="preset-btn" data-text="让我们一起欣赏这场华丽的演出吧">
+                                <span class="preset-text">艺术邀请</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 右侧控制面板 -->
+                <div class="voice-control-panel" style="
+                    display: block !important;
+                    visibility: visible !important;
+                    background: rgba(255,255,255,0.02) !important;
+                    border: 1px solid rgba(255,255,255,0.1) !important;
+                    border-radius: 16px !important;
+                    padding: 24px !important;
+                    margin: 16px 0 !important;
+                ">
+                    <div class="generation-section" style="
+                        display: block !important;
+                        visibility: visible !important;
+                        background: rgba(255,255,255,0.05) !important;
+                        border: 1px solid rgba(255,255,255,0.1) !important;
+                        border-radius: 12px !important;
+                        padding: 20px !important;
+                    ">
+                        <div class="generate-controls">
+                            <button class="voice-generate-btn" id="voiceGenerateBtn" style="
+                                display: block !important;
+                                width: 100% !important;
+                                background: #8B5CF6 !important;
+                                color: white !important;
+                                border: none !important;
+                                border-radius: 8px !important;
+                                padding: 16px 24px !important;
+                                font-size: 16px !important;
+                                font-weight: 600 !important;
+                                cursor: pointer !important;
+                                margin: 16px 0 !important;
+                                min-height: 56px !important;
+                                position: relative !important;
+                                z-index: 9999 !important;
+                                box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4) !important;
+                            ">
+                                <div style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <polygon points="10,8 16,12 10,16 10,8"/>
+                                    </svg>
+                                    <span>🎵 生成芙宁娜语音</span>
+                                </div>
+                            </button>
+                            
+                            <div class="generation-tips">
+                                <div class="tip-item">
+                                    <span class="tip-icon">⚡</span>
+                                    <span>预计生成时间: 3-5秒</span>
+                                </div>
+                                <div class="tip-item">
+                                    <span class="tip-icon">🎵</span>
+                                    <span>音频格式: WAV 48kHz</span>
+                                </div>
+                            </div>
+                            
+                            
+                            
+                        </div>
+
+                        <div class="voice-loading hidden" id="voiceLoading">
+                            <div class="loading-animation">
+                                <div class="sound-wave">
+                                    <div class="wave-bar"></div>
+                                    <div class="wave-bar"></div>
+                                    <div class="wave-bar"></div>
+                                    <div class="wave-bar"></div>
+                                    <div class="wave-bar"></div>
+                                </div>
+                            </div>
+                            <p>水神正在轻声吐词...</p>
+                        </div>
+
+                        <div class="voice-result hidden" id="voiceResult">
+                            <div class="result-success">
+                                <div class="success-icon">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                                        <polyline points="22,4 12,14.01 9,11.01"/>
+                                    </svg>
+                                </div>
+                                <h4>语音生成成功</h4>
+                            </div>
+                            
+                            <div class="audio-player-container">
+                                <audio class="voice-audio-player" id="voiceAudioPlayer" controls>
+                                    <!-- 暂时没有音频文件，等待语音生成 -->
+                                    您的浏览器不支持音频播放。
+                                </audio>
+                                <div class="audio-placeholder">
+                                    <p style="color: #94A3B8; font-size: 0.875rem; margin: 0.5rem 0;">
+                                        🎵 音频播放器已就绪，等待语音生成完成
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="result-actions">
+                                <button class="action-btn download-btn" id="voiceDownloadBtn">
+                                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9 1v12M5 9l4 4 4-4M3 17h12"/>
+                                    </svg>
+                                    下载音频
+                                </button>
+                                <button class="action-btn share-btn">
+                                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="18" cy="5" r="3"/>
+                                        <circle cx="6" cy="12" r="3"/>
+                                        <path d="M13 6l-7 5"/>
+                                    </svg>
+                                    分享
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="voice-error hidden" id="voiceError">
+                            <div class="error-icon">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <line x1="15" y1="9" x2="9" y2="15"/>
+                                    <line x1="9" y1="9" x2="15" y2="15"/>
+                                </svg>
+                            </div>
+                            <h4>生成失败</h4>
+                            <p id="errorMessage">请检查网络连接或稍后重试</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 音频参数设置 -->
+                    <div class="voice-settings">
+                        <h4 class="settings-title">声音设置</h4>
+                        <div class="setting-item">
+                            <label>语速</label>
+                            <input type="range" class="setting-slider" min="0.5" max="2" step="0.1" value="1">
+                            <span class="setting-value">1.0x</span>
+                        </div>
+                        <div class="setting-item">
+                            <label>音调</label>
+                            <input type="range" class="setting-slider" min="-12" max="12" step="1" value="0">
+                            <span class="setting-value">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 简介区域 -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-label">ABOUT</span>
+                <h2 class="section-title">水神的传说</h2>
+                <p class="section-description">在枫丹的华丽舞台上，她以正义之名守护着每一个灵魂</p>
+            </div>
+            
+            <div class="about-grid">
+                <div class="about-image-wrapper" data-aos="fade-right">
+                    <div class="about-image">
+                        <img src="assets/images/hero-banner.jpg" alt="芙宁娜形象">
+                        <div class="image-frame"></div>
+                    </div>
+                    <div class="image-decoration">
+                        <div class="deco-circle"></div>
+                        <div class="deco-ring"></div>
+                    </div>
+                </div>
+                
+                <div class="about-content" data-aos="fade-left">
+                    <div class="about-card">
+                        <div class="card-icon">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                <circle cx="16" cy="16" r="12" stroke="#C9A961" stroke-width="2"/>
+                                <path d="M16 8V16L20 20" stroke="#C9A961" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3>神之使命</h3>
+                        <p>作为枫丹的水神，芙宁娜肩负着审判一切不公的神圣使命。在华丽的歌剧院中，她主持着一场场关乎正义的审判。</p>
+                    </div>
+                    
+                    <div class="about-card">
+                        <div class="card-icon">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                <path d="M16 4L20 12L28 14L22 20L24 28L16 24L8 28L10 20L4 14L12 12L16 4Z" stroke="#5B9FD8" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <h3>优雅气质</h3>
+                        <p>她拥有如水般温柔却又坚定的性格，每一个动作都透露出无与伦比的优雅与高贵，是枫丹人民心中永恒的女神。</p>
+                    </div>
+                    
+                    <div class="about-card">
+                        <div class="card-icon">
+                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                <rect x="6" y="6" width="20" height="20" rx="2" stroke="#4A7FB8" stroke-width="2"/>
+                                <path d="M12 16L15 19L20 13" stroke="#4A7FB8" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h3>正义之心</h3>
+                        <p>她的审判公正而严明，不受任何偏见影响。在她的守护下，枫丹成为了提瓦特大陆上最公正的国度。</p>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-number">500+</span>
+                            <span class="stat-label">年历史</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">∞</span>
+                            <span class="stat-label">神之力量</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">正义审判</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 特性区域 -->
+    <section id="features" class="features-section">
+        <div class="features-background"></div>
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-label">FEATURES</span>
+                <h2 class="section-title">神之特质</h2>
+                <p class="section-description">水神芙宁娜的独特魅力与非凡能力</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="feature-number">01</div>
+                    <div class="feature-icon">💧</div>
+                    <h3>水元素掌控</h3>
+                    <p>完美掌控水元素的力量，如同指挥一场优雅的水之芭蕾</p>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-number">02</div>
+                    <div class="feature-icon">⚖️</div>
+                    <h3>公正审判</h3>
+                    <p>明察秋毫的洞察力，每一次审判都是对真理的追求</p>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-number">03</div>
+                    <div class="feature-icon">👑</div>
+                    <h3>高贵气质</h3>
+                    <p>与生俱来的高贵气质，举手投足间尽显神明风范</p>
+                </div>
+                
+                <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-number">04</div>
+                    <div class="feature-icon">🎭</div>
+                    <h3>戏剧天赋</h3>
+                    <p>在歌剧院的舞台上，她是最耀眼的明星</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 画廊区域 -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-label">GALLERY</span>
+                <h2 class="section-title">精彩瞬间</h2>
+                <p class="section-description">捕捉芙宁娜最动人的时刻</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="0">
+                    <div class="gallery-image">
+                        <div class="image-placeholder">
+                            <span>图片 1</span>
+                        </div>
+                    </div>
+                    <div class="gallery-overlay">
+                        <button class="gallery-btn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="white" stroke-width="2"/>
+                                <path d="M12 8V12L15 15" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="gallery-image">
+                        <div class="image-placeholder">
+                            <span>图片 2</span>
+                        </div>
+                    </div>
+                    <div class="gallery-overlay">
+                        <button class="gallery-btn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="white" stroke-width="2"/>
+                                <path d="M12 8V12L15 15" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="gallery-image">
+                        <div class="image-placeholder">
+                            <span>图片 3</span>
+                        </div>
+                    </div>
+                    <div class="gallery-overlay">
+                        <button class="gallery-btn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="white" stroke-width="2"/>
+                                <path d="M12 8V12L15 15" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="gallery-item gallery-item-large" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="gallery-image">
+                        <div class="image-placeholder">
+                            <span>图片 4</span>
+                        </div>
+                    </div>
+                    <div class="gallery-overlay">
+                        <button class="gallery-btn">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="white" stroke-width="2"/>
+                                <path d="M12 8V12L15 15" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 故事时间轴 -->
+    <section id="story" class="story-section">
+        <div class="story-background"></div>
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <span class="section-label">STORY</span>
+                <h2 class="section-title">传奇之路</h2>
+                <p class="section-description">芙宁娜的神话故事</p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">起源篇章</div>
+                        <h3>神之诞生</h3>
+                        <p>在水元素的漩涡中诞生，承载着枫丹人民的希望与信仰，注定成为正义的象征。</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item" data-aos="fade-left">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">审判篇章</div>
+                        <h3>正义之路</h3>
+                        <p>在歌剧院的舞台上，主持无数场审判，用智慧与公正守护着枫丹的法律与秩序。</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item" data-aos="fade-right">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">守护篇章</div>
+                        <h3>永恒誓言</h3>
+                        <p>无论时光如何流转，她始终守护着枫丹，成为人民心中永不熄灭的希望之光。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-waves">
+            <svg viewBox="0 0 1200 100" preserveAspectRatio="none">
+                <path d="M0,50 Q300,0 600,50 T1200,50 L1200,100 L0,100 Z" fill="url(#footerGradient)"/>
+                <defs>
+                    <linearGradient id="footerGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#4A7FB8"/>
+                        <stop offset="50%" stop-color="#5B9FD8"/>
+                        <stop offset="100%" stop-color="#4A7FB8"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+        
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-main">
+                    <div class="footer-brand">
+                        <h3>芙宁娜</h3>
+                        <p>枫丹的水神，正义与优雅的永恒象征</p>
+                    </div>
+                    
+                    <div class="footer-links">
+                        <div class="footer-column">
+                            <h4>快速链接</h4>
+                            <ul>
+                                <li><a href="#home">主页</a></li>
+                                <li><a href="#about">简介</a></li>
+                                <li><a href="#features">特性</a></li>
+                                <li><a href="#gallery">画廊</a></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="footer-column">
+                            <h4>关注我们</h4>
+                            <div class="social-links">
+                                <a href="#" class="social-link">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.879V14.89h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.989C18.343 21.129 22 16.99 22 12c0-5.523-4.477-10-10-10z"/>
+                                    </svg>
+                                </a>
+                                <a href="#" class="social-link">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/>
+                                    </svg>
+                                </a>
+                                <a href="#" class="social-link">
+                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                                        <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" fill="none" stroke="#0A1128" stroke-width="2"/>
+                                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" stroke="#0A1128" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="footer-bottom">
+                    <p>&copy; 2025 芙宁娜官方网站. All Rights Reserved.</p>
+                    <p class="footer-motto">正义、优雅、永恒</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 图片模态框 -->
+    <div class="modal" id="imageModal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <img src="" alt="Gallery Image" class="modal-image">
+        </div>
+    </div>
+
+    <!-- 悬浮操作按钮 -->
+    <button class="btn-fab floating" id="fabButton" title="快速操作">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M8 2v4l-6 6v8h12v-8l-6-6V2z"/>
+            <path d="M8 2h4"/>
+        </svg>
+    </button>
+
+    <!-- 通知容器会通过JS动态创建 -->
+
+    <script src="js/script.js"></script>
+    <script src="js/interactions.js"></script>
+    <script src="js/demo.js"></script>
+    <script src="js/navbar-scroll.js"></script>
+    <script src="js/voice-studio.js"></script>
+</body>
+</html>

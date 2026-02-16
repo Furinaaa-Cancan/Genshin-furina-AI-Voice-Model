@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Layout Test</title>
+    <style>
+        body {
+            background: #1a1a2e;
+            color: white;
+            font-family: sans-serif;
+            padding: 40px;
+        }
+        
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(15, 23, 42, 0.75);
+            padding: 20px;
+            border-radius: 20px;
+        }
+        
+        /* 基础消息样式 */
+        .chat-bento-message {
+            display: flex !important;
+            gap: 12px !important;
+            align-items: flex-start !important;
+            margin-bottom: 16px !important;
+            width: 100% !important;
+        }
+        
+        /* AI消息 - 左对齐 */
+        .chat-bento-message.ai-message {
+            justify-content: flex-start !important;
+            flex-direction: row !important;
+        }
+        
+        /* 用户消息 - 右对齐 */
+        .chat-bento-message.user-message {
+            justify-content: flex-end !important;
+            flex-direction: row-reverse !important;
+        }
+        
+        .chat-bento-message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        
+        .chat-bento-message.ai-message .chat-bento-message-avatar {
+            background: linear-gradient(135deg, #8b5cf6, #a855f7);
+        }
+        
+        .chat-bento-message.user-message .chat-bento-message-avatar {
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+        }
+        
+        .chat-bento-message-content {
+            max-width: 70%;
+        }
+        
+        .chat-bento-message-bubble {
+            padding: 12px 16px;
+            border-radius: 12px;
+        }
+        
+        .chat-bento-message.ai-message .chat-bento-message-bubble {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            border-radius: 12px 12px 12px 4px;
+        }
+        
+        .chat-bento-message.user-message .chat-bento-message-bubble {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            border-radius: 12px 12px 4px 12px;
+        }
+        
+        .info {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>Chat Layout Test</h1>
+        <div class="info">AI消息应该在左边（紫色），用户消息应该在右边（蓝色）</div>
+        
+        <!-- AI消息 -->
+        <div class="chat-bento-message ai-message">
+            <div class="chat-bento-message-avatar">F</div>
+            <div class="chat-bento-message-content">
+                <div class="chat-bento-message-bubble">
+                    Hello! I'm Furina~ (应该在左边，紫色边框)
+                </div>
+            </div>
+        </div>
+        
+        <!-- 用户消息 -->
+        <div class="chat-bento-message user-message">
+            <div class="chat-bento-message-avatar">Y</div>
+            <div class="chat-bento-message-content">
+                <div class="chat-bento-message-bubble">
+                    Hi Furina! (应该在右边，蓝色背景)
+                </div>
+            </div>
+        </div>
+        
+        <!-- AI消息 -->
+        <div class="chat-bento-message ai-message">
+            <div class="chat-bento-message-avatar">F</div>
+            <div class="chat-bento-message-content">
+                <div class="chat-bento-message-bubble">
+                    Nice to meet you! (应该在左边，紫色边框)
+                </div>
+            </div>
+        </div>
+        
+        <!-- 用户消息 -->
+        <div class="chat-bento-message user-message">
+            <div class="chat-bento-message-avatar">Y</div>
+            <div class="chat-bento-message-content">
+                <div class="chat-bento-message-bubble">
+                    You too! (应该在右边，蓝色背景)
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

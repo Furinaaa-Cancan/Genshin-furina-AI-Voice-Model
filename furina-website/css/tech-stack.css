@@ -1,0 +1,240 @@
+/* ==========================================
+   🛠️ 技术栈展示区域
+   参考品牌展示风格
+   ========================================== */
+
+.tech-stack-section {
+    position: relative;
+    padding: 120px 0;
+    background: transparent;
+    border-top: none;
+    border-bottom: none;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+/* 背景图层 */
+.tech-stack-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.tech-bg-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.tech-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        rgba(15, 23, 42, 0.95) 0%,
+        rgba(30, 41, 59, 0.92) 50%,
+        rgba(15, 23, 42, 0.95) 100%
+    );
+    backdrop-filter: blur(8px);
+}
+
+.tech-stack-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    text-align: center;
+}
+
+.tech-stack-title {
+    font-size: 3rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0 0 16px 0;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+.tech-stack-subtitle {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: 400;
+    letter-spacing: 1px;
+    margin: 0 0 60px 0;
+    text-transform: uppercase;
+}
+
+.tech-stack-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 48px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.tech-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 32px 24px;
+    text-align: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+}
+
+.tech-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-8px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.tech-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tech-icon svg {
+    width: 100%;
+    height: 100%;
+    color: rgba(255, 255, 255, 0.8);
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.2));
+    transition: all 0.3s ease;
+}
+
+.tech-card:hover .tech-icon svg {
+    color: #FFFFFF;
+    transform: scale(1.1);
+}
+
+.tech-name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    margin: 0 0 12px 0;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.tech-desc {
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.8;
+    margin: 0;
+    text-align: left;
+    flex: 1;
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+    .tech-stack-section {
+        padding: 80px 0;
+    }
+    
+    .tech-stack-title {
+        font-size: 2.5rem;
+    }
+    
+    .tech-stack-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+    }
+    
+    .tech-card {
+        padding: 28px 20px;
+    }
+    
+    .tech-icon {
+        width: 56px;
+        height: 56px;
+    }
+}
+
+@media (max-width: 768px) {
+    .tech-stack-section {
+        padding: 60px 0;
+        min-height: auto;
+    }
+    
+    .tech-stack-container {
+        padding: 0 24px;
+    }
+    
+    .tech-stack-title {
+        font-size: 2rem;
+    }
+    
+    .tech-stack-subtitle {
+        font-size: 0.875rem;
+        margin-bottom: 40px;
+    }
+    
+    .tech-stack-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+    
+    .tech-card {
+        padding: 24px 16px;
+    }
+    
+    .tech-icon {
+        width: 48px;
+        height: 48px;
+    }
+    
+    .tech-name {
+        font-size: 1.125rem;
+    }
+    
+    .tech-desc {
+        font-size: 0.813rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .tech-stack-section {
+        padding: 40px 0;
+    }
+    
+    .tech-stack-title {
+        font-size: 1.75rem;
+    }
+    
+    .tech-stack-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .tech-card {
+        padding: 20px 16px;
+    }
+    
+    .tech-icon {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .tech-name {
+        font-size: 1rem;
+    }
+    
+    .tech-desc {
+        font-size: 0.75rem;
+    }
+}

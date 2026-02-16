@@ -1,0 +1,73 @@
+/**
+ * Curved Loop CSS - React Bits Style
+ */
+
+.tech-curved-loop {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  visibility: hidden;
+}
+
+.curved-loop-svg {
+  user-select: none;
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  width: 100%;
+  max-width: 1400px;
+  height: auto;
+  overflow: visible;
+  display: block;
+  touch-action: none;
+}
+
+.curved-loop-measure {
+  font-size: 3rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.05em;
+}
+
+.curved-loop-text {
+  font-size: 3rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.05em;
+  fill: rgba(255, 255, 255, 0.15);
+  transition: fill 0.3s ease;
+}
+
+.tech-curved-text {
+  fill: rgba(255, 255, 255, 0.12);
+}
+
+/* Hover效果 */
+.tech-curved-loop:hover .curved-loop-text {
+  fill: rgba(255, 255, 255, 0.2);
+}
+
+/* 响应式 */
+@media (max-width: 1024px) {
+  .curved-loop-measure,
+  .curved-loop-text {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .curved-loop-measure,
+  .curved-loop-text {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .curved-loop-measure,
+  .curved-loop-text {
+    font-size: 1.5rem;
+  }
+}

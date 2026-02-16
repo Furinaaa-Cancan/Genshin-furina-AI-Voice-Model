@@ -1,0 +1,39 @@
+# LLM配置 - Ollama + Qwen2.5
+
+llm:
+  provider: "ollama"
+  base_url: "http://localhost:11434"
+  
+  # 模型配置
+  model:
+    name: "qwen2.5:14b"
+    full_name: "Llama-3.2-3B-Instruct"
+    context_length: 8192
+    
+  # 推理参数
+  generation:
+    temperature: 0.8
+    top_p: 0.9
+    top_k: 40
+    repeat_penalty: 1.1
+    num_predict: 256
+    num_ctx: 4096
+    
+  # 对话历史管理
+  conversation:
+    max_history: 20  # 保留最近20轮对话
+    max_tokens_per_message: 500
+    
+  # 性能优化
+  performance:
+    num_thread: 12  # M4 Pro有12个核心
+    use_mmap: true
+    use_mlock: false
+    num_gpu: 0  # Ollama自动管理MPS
+    
+  # LoRA微调（可选）
+  lora:
+    enabled: false
+    path: "models/llm/furina-lora"
+    adapter_name: "furina-adapter"
+

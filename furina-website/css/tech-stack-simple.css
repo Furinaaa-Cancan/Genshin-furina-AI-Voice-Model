@@ -1,0 +1,169 @@
+/* ==========================================
+   🛠️ 简单技术栈展示 - Curved Loop Style
+   ========================================== */
+
+/* 移除voice-section的padding */
+#tech-stack.voice-section {
+    padding: 0 !important;
+}
+
+.tech-stack-simple {
+    min-height: 50vh;
+    padding: 60px 0 20px;
+    text-align: center;
+    background: url('../images/Fig1.jpg') center/cover no-repeat;
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.tech-stack-simple::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(10, 17, 40, 0.78);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.tech-stack-simple > * {
+    position: relative;
+    z-index: 1;
+}
+
+.tech-label {
+    font-size: 4rem;
+    color: rgba(255, 255, 255, 0.95);
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    margin: 0 auto 40px auto;
+    text-transform: none;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 1400px;
+    background: linear-gradient(
+        135deg,
+        #ffffff 0%,
+        #e0e7ff 30%,
+        #ffd6e8 60%,
+        #c7d2fe 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-align: center;
+    padding: 0 40px;
+    white-space: nowrap;
+    overflow: visible;
+}
+
+.tech-label::before {
+    content: '✨';
+    position: absolute;
+    left: -60px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2rem;
+    opacity: 0.8;
+    animation: sparkleLeft 3s ease-in-out infinite;
+}
+
+.tech-label::after {
+    content: '✨';
+    position: absolute;
+    right: -60px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 2rem;
+    opacity: 0.8;
+    animation: sparkleRight 3s ease-in-out infinite;
+}
+
+@keyframes sparkleLeft {
+    0%, 100% {
+        opacity: 0.5;
+        transform: translateY(-50%) scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-50%) scale(1.2);
+    }
+}
+
+@keyframes sparkleRight {
+    0%, 100% {
+        opacity: 0.5;
+        transform: translateY(-50%) scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-50%) scale(1.2);
+    }
+}
+
+.tech-logos {
+    display: none;
+}
+
+/* 响应式 */
+@media (max-width: 1024px) {
+    .tech-label {
+        font-size: 2.5rem;
+        margin-bottom: 50px;
+        padding: 0 30px;
+    }
+    
+    .tech-label::before {
+        left: -40px;
+        font-size: 1.5rem;
+    }
+    
+    .tech-label::after {
+        right: -40px;
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .tech-stack-simple {
+        padding: 40px 0 0;
+        min-height: 50vh;
+        background-attachment: scroll;  /* 移动端使用scroll，性能更好 */
+    }
+    
+    .tech-label {
+        font-size: 1.8rem;
+        margin-bottom: 40px;
+        padding: 0 20px;
+        letter-spacing: 0;
+    }
+    
+    .tech-label::before,
+    .tech-label::after {
+        display: none;  /* 小屏幕隐藏装饰星星 */
+    }
+}
+
+@media (max-width: 480px) {
+    .tech-stack-simple {
+        padding: 30px 0 0;
+        min-height: 40vh;
+        background-attachment: scroll;
+    }
+    
+    .tech-label {
+        font-size: 1.3rem;
+        margin-bottom: 30px;
+        padding: 0 15px;
+    }
+}

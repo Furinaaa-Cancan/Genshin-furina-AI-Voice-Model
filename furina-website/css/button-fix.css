@@ -1,0 +1,42 @@
+/* 临时修复按钮可见性 */
+.voice-generate-btn {
+    background: #8B5CF6 !important;
+    color: white !important;
+    border: 2px solid #A78BFA !important;
+    padding: 12px 24px !important;
+    border-radius: 8px !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+    display: block !important;
+    width: 100% !important;
+    min-height: 50px !important;
+    position: relative !important;
+    z-index: 9999 !important;
+    box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3) !important;
+}
+
+.voice-generate-btn:hover {
+    background: #7C3AED !important;
+    transform: scale(1.02) !important;
+}
+
+.btn-content {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+}
+
+.generation-section {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 12px !important;
+    padding: 24px !important;
+    margin: 16px 0 !important;
+}
+
+.voice-control-panel {
+    display: block !important;
+    visibility: visible !important;
+}

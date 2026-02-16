@@ -1,0 +1,74 @@
+# 应用配置
+
+app:
+  name: "芙宁娜AI语音对话系统"
+  version: "0.1.0"
+  debug: true
+  
+  # 服务器配置
+  server:
+    host: "0.0.0.0"
+    port: 7860
+    reload: false
+    
+  # Gradio界面配置
+  ui:
+    theme: "soft"  # default, soft, monochrome, glass
+    title: "🌊 芙宁娜 AI 语音对话系统"
+    description: "与枫丹水神芙宁娜对话 - 基于GPT-SoVITS和Qwen2.5"
+    
+    # 界面元素
+    enable_text_chat: true
+    enable_voice_chat: true
+    enable_history_download: true
+    enable_settings: true
+    
+    # 样式
+    custom_css: |
+      .gradio-container {
+        font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      }
+      .chatbot {
+        height: 500px;
+      }
+    
+  # 功能开关
+  features:
+    save_history: true
+    history_path: "logs/conversations"
+    max_history_files: 100
+    
+    enable_tts: true
+    enable_asr: true
+    
+    enable_emotion_detection: false  # 未来功能
+    enable_context_memory: true
+    
+  # 性能监控
+  monitoring:
+    enable: true
+    log_level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+    log_path: "logs/app.log"
+    
+    # 性能指标
+    track_latency: true
+    track_memory: true
+    track_token_usage: true
+
+# 系统优化
+system:
+  # PyTorch配置
+  pytorch:
+    threads: 12
+    interop_threads: 4
+    
+  # 内存管理
+  memory:
+    max_cache_size: 8192  # MB
+    gc_threshold: 0.8  # 80%使用率时触发GC
+    
+  # MPS加速
+  mps:
+    enabled: true
+    fallback_to_cpu: true
+

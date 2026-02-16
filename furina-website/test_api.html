@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API连接测试</title>
+</head>
+<body>
+    <h1>芙宁娜语音API测试</h1>
+    <button onclick="testAPI()">测试API连接</button>
+    <div id="result"></div>
+    
+    <script>
+        async function testAPI() {
+            const result = document.getElementById('result');
+            result.innerHTML = '测试中...';
+            
+            try {
+                console.log('测试API连接...');
+                const response = await fetch('http://localhost:5001/api/health');
+                console.log('响应:', response);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const data = await response.json();
+                console.log('数据:', data);
+                
+                result.innerHTML = `
+                    <h3 style="color: green;">✅ API连接成功!</h3>
+                    <p>状态: ${data.status}</p>
+                    <p>模型加载: ${data.model_loaded ? '是' : '否'}</p>
+                    <p>时间戳: ${data.timestamp}</p>
+                `;
+            } catch (err) {
+                console.error('API测试失败:', err);
+                result.innerHTML = `
+                    <h3 style="color: red;">❌ API连接失败!</h3>
+                    <p>错误: ${err.message}</p>
+                    <p>请检查后端服务是否运行在 http://localhost:5001</p>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+# 芙宁娜网站 - Git忽略文件
+
+# 操作系统文件
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# 编辑器和IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# 临时文件
+*.tmp
+*.temp
+*.log
+*.cache
+
+# 备份文件
+*.bak
+*.backup
+*.old
+
+# 不上传原始未压缩的图片（太大）
+assets/images/original/
+assets/images/raw/
+*.psd
+*.ai
+*.sketch
+*.fig
+
+# 但保留这些示例文件
+!assets/images/.gitkeep
+
+# Node modules（如果将来使用构建工具）
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+
+# 构建输出（如果将来使用构建工具）
+dist/
+build/
+*.map
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# 测试文件
+coverage/
+.nyc_output/
+

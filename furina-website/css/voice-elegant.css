@@ -1,0 +1,565 @@
+/**
+ * 语音模块 - 精美优雅设计
+ * REF Digital 风格
+ */
+
+/* ==========================================
+   语音区域容器
+   ========================================== */
+
+.voice-section {
+  padding: 120px 0;
+  background: #000;
+  position: relative;
+  overflow: hidden;
+}
+
+.voice-section::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(
+    circle at center,
+    rgba(139, 92, 246, 0.08) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.voice-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================
+   标题区域
+   ========================================== */
+
+.voice-elegant-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 80px;
+}
+
+.voice-elegant-title {
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: #fff;
+  margin: 0 0 24px;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+}
+
+.voice-elegant-subtitle {
+  font-size: 1.25rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+  font-weight: 400;
+  letter-spacing: 0.3px;
+}
+
+/* ==========================================
+   主容器 - 卡片式布局
+   ========================================== */
+
+.voice-elegant-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.voice-elegant-grid {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 32px;
+  align-items: start;
+}
+
+/* ==========================================
+   左侧：输入区域
+   ========================================== */
+
+.voice-input-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 40px;
+  backdrop-filter: blur(20px);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.voice-input-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.voice-input-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.voice-input-label h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+.voice-char-count {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-variant-numeric: tabular-nums;
+}
+
+.voice-char-count .current {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+}
+
+.voice-textarea-elegant {
+  width: 100%;
+  min-height: 200px;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  color: #fff;
+  font-size: 1rem;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+  resize: vertical;
+  transition: all 0.3s ease;
+}
+
+.voice-textarea-elegant::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.voice-textarea-elegant:focus {
+  outline: none;
+  background: rgba(0, 0, 0, 0.4);
+  border-color: rgba(139, 92, 246, 0.5);
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+}
+
+/* 预设台词 */
+.voice-presets-elegant {
+  margin-top: 24px;
+}
+
+.voice-presets-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.voice-presets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.voice-preset-btn {
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.voice-preset-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(139, 92, 246, 0.4);
+  transform: translateY(-2px);
+}
+
+.voice-preset-btn:active {
+  transform: translateY(0);
+}
+
+.voice-preset-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.voice-preset-text {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ==========================================
+   右侧：控制面板
+   ========================================== */
+
+.voice-control-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 32px;
+  backdrop-filter: blur(20px);
+  position: sticky;
+  top: 100px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.voice-control-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+/* 角色信息 */
+.voice-character-info {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.voice-avatar-elegant {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 16px;
+  position: relative;
+}
+
+.voice-avatar-elegant::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  background: linear-gradient(135deg, #8B5CF6, #5B9FD8);
+  border-radius: 50%;
+  opacity: 0.2;
+  filter: blur(20px);
+  animation: pulse 3s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.1); }
+}
+
+.voice-avatar-elegant svg {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.voice-avatar-elegant img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  position: relative;
+  z-index: 1;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.voice-character-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 8px;
+}
+
+.voice-character-role {
+  font-size: 0.9375rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0;
+}
+
+/* 状态指示 */
+.voice-status-elegant {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 0;
+  padding: 12px 20px;
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  border-radius: 100px;
+  font-size: 0.875rem;
+  color: rgba(34, 197, 94, 1);
+  font-weight: 500;
+}
+
+.voice-status-dot {
+  width: 8px;
+  height: 8px;
+  background: rgba(34, 197, 94, 1);
+  border-radius: 50%;
+  animation: blink 2s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* 生成按钮 */
+.voice-generate-elegant {
+  width: 100%;
+  padding: 20px 32px;
+  background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+  border: none;
+  border-radius: 16px;
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.4);
+}
+
+.voice-generate-elegant:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(139, 92, 246, 0.5);
+  background: linear-gradient(135deg, #9333EA 0%, #8B5CF6 100%);
+}
+
+.voice-generate-elegant:active {
+  transform: translateY(0);
+}
+
+.voice-generate-elegant:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.voice-generate-elegant svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* 分隔线 */
+.voice-divider-elegant {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+  margin: 24px 0;
+}
+
+/* 播放器 */
+.voice-player-elegant {
+  margin-top: 24px;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+}
+
+.voice-player-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+}
+
+.voice-waveform {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 60px;
+  margin-bottom: 16px;
+}
+
+.voice-wave-bar {
+  width: 4px;
+  background: linear-gradient(180deg, #8B5CF6, #5B9FD8);
+  border-radius: 2px;
+  transition: height 0.15s ease;
+}
+
+.voice-player-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.voice-play-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8B5CF6, #7C3AED);
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  flex-shrink: 0;
+}
+
+.voice-play-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.5);
+}
+
+.voice-play-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.voice-progress-bar {
+  flex: 1;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.voice-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #8B5CF6, #5B9FD8);
+  width: 0%;
+  transition: width 0.1s linear;
+  border-radius: 3px;
+}
+
+.voice-time {
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-variant-numeric: tabular-nums;
+  min-width: 45px;
+  text-align: right;
+}
+
+/* ==========================================
+   响应式设计
+   ========================================== */
+
+@media (max-width: 1024px) {
+  .voice-elegant-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  
+  .voice-control-card {
+    position: static;
+  }
+  
+  .voice-elegant-title {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .voice-section {
+    padding: 80px 0;
+  }
+  
+  .voice-elegant-title {
+    font-size: 2rem;
+  }
+  
+  .voice-elegant-subtitle {
+    font-size: 1rem;
+  }
+  
+  .voice-input-card,
+  .voice-control-card {
+    padding: 24px;
+    border-radius: 16px;
+  }
+  
+  .voice-presets-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .voice-textarea-elegant {
+    min-height: 150px;
+  }
+}
+
+@media (max-width: 480px) {
+  .voice-section {
+    padding: 60px 0;
+  }
+  
+  .voice-elegant-title {
+    font-size: 1.75rem;
+  }
+  
+  .voice-input-card,
+  .voice-control-card {
+    padding: 20px;
+  }
+  
+  .voice-generate-elegant {
+    padding: 16px 24px;
+    font-size: 1rem;
+  }
+}
+
+/* ==========================================
+   加载状态
+   ========================================== */
+
+.voice-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.voice-loading-spinner {
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  border-top-color: #8B5CF6;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ==========================================
+   错误提示
+   ========================================== */
+
+.voice-error {
+  padding: 16px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 12px;
+  color: rgba(239, 68, 68, 1);
+  font-size: 0.875rem;
+  margin-top: 16px;
+}

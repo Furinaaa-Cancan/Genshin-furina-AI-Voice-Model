@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>芙宁娜语音生成器 | Furina Voice Studio</title>
+    <link rel="stylesheet" href="css/modern-style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 动态背景 -->
+    <div class="animated-background">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- 主容器 -->
+    <div class="main-container">
+        <!-- 顶部导航 -->
+        <nav class="navbar-modern" id="navbar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <circle cx="16" cy="16" r="14" stroke="url(#logoGradient)" stroke-width="2"/>
+                        <path d="M16 8L18 12L22 14L18 16L16 20L14 16L10 14L14 12Z" fill="url(#logoGradient)"/>
+                        <defs>
+                            <linearGradient id="logoGradient" x1="0" y1="0" x2="32" y2="32">
+                                <stop offset="0%" stop-color="#60A5FA"/>
+                                <stop offset="100%" stop-color="#FCD34D"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="logo-text">芙宁娜 AI</span>
+            </div>
+            <div class="nav-status">
+                <div class="status-dot"></div>
+                <span id="statusText">服务检测中...</span>
+            </div>
+        </nav>
+
+        <!-- 主内容区域 -->
+        <main class="content-area">
+            <!-- 标题区域 -->
+            <header class="hero-header">
+                <h1 class="hero-title">
+                    <span class="title-gradient">Furina</span>
+                    <span class="title-subtitle">芙宁娜</span>
+                </h1>
+                <p class="hero-description">体验芙宁娜优雅而动听的声音，让AI为你的文字赋予生命</p>
+            </header>
+
+            <!-- 语音生成卡片 -->
+            <div class="voice-card glass-card">
+                <div class="card-header">
+                    <div class="avatar-section">
+                        <div class="avatar-ring">
+                            <div class="avatar-inner">
+                                <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                                    <circle cx="24" cy="24" r="20" fill="url(#avatarGrad)"/>
+                                    <path d="M24 12L26 18L32 20L26 22L24 28L22 22L16 20L22 18Z" fill="white"/>
+                                    <defs>
+                                        <linearGradient id="avatarGrad">
+                                            <stop offset="0%" stop-color="#3B82F6"/>
+                                            <stop offset="100%" stop-color="#FCD34D"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="avatar-info">
+                            <h3>芙宁娜 AI 语音</h3>
+                            <p class="voice-type">高品质神经网络语音合成</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 输入区域 -->
+                <div class="input-section">
+                    <div class="input-header">
+                        <label for="textInput">输入文本</label>
+                        <span class="char-counter">
+                            <span id="charCount">0</span>
+                            <span class="char-limit">/200</span>
+                        </span>
+                    </div>
+                    <div class="textarea-wrapper">
+                        <textarea 
+                            id="textInput" 
+                            class="modern-textarea" 
+                            placeholder="在此输入您希望芙宁娜朗读的文字..." 
+                            maxlength="200"
+                            rows="4"
+                        ></textarea>
+                        <div class="input-actions">
+                            <button class="icon-btn" id="clearBtn" title="清空">
+                                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="14" y1="4" x2="4" y2="14"/>
+                                    <line x1="4" y1="4" x2="14" y2="14"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 预设台词 -->
+                <div class="presets-section">
+                    <h4 class="section-title">快速选择</h4>
+                    <div class="presets-grid">
+                        <button class="preset-chip" data-text="富有的，贫穷的，带着酒杯一无所有的子民们">
+                            <span class="chip-icon">⚖️</span>
+                            <span>审判宣言</span>
+                        </button>
+                        <button class="preset-chip" data-text="欢迎来到枫丹的歌剧院，在这里，正义将得到伸张">
+                            <span class="chip-icon">🎭</span>
+                            <span>欢迎词</span>
+                        </button>
+                        <button class="preset-chip" data-text="作为水神，我将用我的力量守护枫丹的每一个人">
+                            <span class="chip-icon">💧</span>
+                            <span>神之誓言</span>
+                        </button>
+                        <button class="preset-chip" data-text="让我们一起欣赏这场华丽的演出吧">
+                            <span class="chip-icon">✨</span>
+                            <span>艺术邀请</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 生成按钮 -->
+                <button class="generate-btn" id="generateBtn">
+                    <span class="btn-icon">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="5,3 19,10 5,17 5,3"/>
+                        </svg>
+                    </span>
+                    <span class="btn-text">生成语音</span>
+                    <div class="btn-shine"></div>
+                </button>
+
+                <!-- 加载状态 -->
+                <div class="loading-state hidden" id="loadingState">
+                    <div class="wave-animation">
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                        <div class="wave-bar"></div>
+                    </div>
+                    <p class="loading-text">芙宁娜正在为您生成语音...</p>
+                </div>
+
+                <!-- 结果区域 -->
+                <div class="result-section hidden" id="resultSection">
+                    <div class="success-badge">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="10" cy="10" r="8"/>
+                            <path d="M6 10l2 2 5-5"/>
+                        </svg>
+                        <span>生成成功</span>
+                    </div>
+                    
+                    <div class="audio-player-modern">
+                        <audio id="audioPlayer" controls>
+                            您的浏览器不支持音频播放
+                        </audio>
+                    </div>
+
+                    <div class="result-actions">
+                        <button class="action-btn primary-action" id="downloadBtn">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 2v10m-4-4l4 4 4-4M3 16h12"/>
+                            </svg>
+                            <span>下载音频</span>
+                        </button>
+                        <button class="action-btn secondary-action" id="shareBtn">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="14" cy="4" r="2"/>
+                                <circle cx="4" cy="9" r="2"/>
+                                <circle cx="14" cy="14" r="2"/>
+                                <path d="M6 10l6-4m-6 6l6-4"/>
+                            </svg>
+                            <span>分享</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 错误提示 -->
+                <div class="error-alert hidden" id="errorAlert">
+                    <div class="error-icon">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="10" cy="10" r="8"/>
+                            <line x1="10" y1="6" x2="10" y2="10"/>
+                            <circle cx="10" cy="14" r="0.5" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div class="error-message" id="errorMessage">发生错误</div>
+                </div>
+            </div>
+
+            <!-- 功能特点 -->
+            <div class="features-grid">
+                <div class="feature-item glass-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>快速生成</h3>
+                    <p>3-5秒即可生成高质量语音</p>
+                </div>
+                <div class="feature-item glass-card">
+                    <div class="feature-icon">🎵</div>
+                    <h3>高品质音频</h3>
+                    <p>48kHz采样率，CD级音质</p>
+                </div>
+                <div class="feature-item glass-card">
+                    <div class="feature-icon">💫</div>
+                    <h3>自然流畅</h3>
+                    <p>AI神经网络训练，还原真实声音</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- 底部 -->
+        <footer class="modern-footer">
+            <p>芙宁娜 AI 语音生成器 · 由 GPT-SoVITS 驱动</p>
+        </footer>
+    </div>
+
+    <script src="js/modern-app.js"></script>
+</body>
+</html>

@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="芙宁娜 - 枫丹的水神，正义与优雅的化身">
+    <title>芙宁娜 | Furina - 水神的优雅诗篇</title>
+    <link rel="stylesheet" href="css/style.css?v=202511161722">
+    <link rel="stylesheet" href="css/components.css?v=202511161720">
+    <link rel="stylesheet" href="css/voice-studio.css?v=202511161720">
+    <!-- 禁用导致min-height: 100vh问题的CSS -->
+    <!-- <link rel="stylesheet" href="css/modern-chat.css?v=202511161720"> -->
+    <!-- <link rel="stylesheet" href="css/chat-section.css?v=202511151520"> -->
+    <link rel="stylesheet" href="css/clean-override.css?v=202511161720">
+    <link rel="stylesheet" href="css/button-fix.css?v=202511161720">
+    <link rel="stylesheet" href="css/title-fix.css?v=202511161720">
+    <link rel="stylesheet" href="css/voice-redesign.css?v=202511161720">
+    <link rel="stylesheet" href="css/chat-fix.css?v=202511151520">
+    <link rel="stylesheet" href="css/integrated-chat.css?v=202511151557">
+    <!-- ✨ 精美聊天UI重设计 - WCAG 2.2优化版 -->
+    <!-- 禁用：设置了min-height: 90vh -->
+    <!-- <link rel="stylesheet" href="css/chat-elegant-redesign.css?v=202511160117"> -->
+    <link rel="stylesheet" href="css/hero-modern.css?v=202511151854">
+    <link rel="stylesheet" href="css/navbar-modern.css?v=202511161145">
+    <link rel="stylesheet" href="css/tech-stack-simple.css?v=202511161319">
+    <!-- 💬 Chat与Tech-stack视觉整合 -->
+    <link rel="stylesheet" href="css/chat-tech-integration.css?v=202511161326">
+    <!-- 🎴 Chat Bento Panel -->
+    <link rel="stylesheet" href="css/chat-bento-panel.css?v=202511161132">
+    <!-- 💬 Chat Bento Layout -->
+    <link rel="stylesheet" href="css/chat-bento-layout.css?v=202511161324">
+    <!-- 🎙️ Voice Bento Card -->
+    <link rel="stylesheet" href="css/voice-bento-card.css?v=202511161332">
+    <!-- 🔄 Chat Mode Toggle -->
+    <link rel="stylesheet" href="css/chat-mode-toggle.css?v=202511161349">
+    <!-- 🎴 About Bento Section -->
+    <link rel="stylesheet" href="css/about-bento.css?v=202511161425">
+    <!-- 🎨 Premium Footer -->
+    <link rel="stylesheet" href="css/footer-premium.css?v=202511161745">
+    <link rel="stylesheet" href="css/curved-loop.css?v=202511152133">
+    <link rel="stylesheet" href="css/intro-section.css?v=202511152103">
+    <link rel="stylesheet" href="css/ref-animations.css?v=202511152140">
+    <!-- 禁用层叠滚动效果（导致多余空白） -->
+    <!-- <link rel="stylesheet" href="css/snap-scroll.css?v=202511161706"> -->
+    <!-- <link rel="stylesheet" href="css/stacking-scroll-override.css?v=202511161706"> -->
+    <link rel="stylesheet" href="css/disable-all-effects.css?v=202511161714">
+    <!-- 🔧 修复页脚底部空间 -->
+    <link rel="stylesheet" href="css/fix-footer-space.css?v=202511161802">
+    <!-- 🔧 Chat Section结束修复 - 最高优先级 -->
+    <link rel="stylesheet" href="css/chat-section-end.css?v=202511161800">
+    <!-- ⚡ 终极修复 - 必须最后加载 -->
+    <link rel="stylesheet" href="css/ultimate-fix.css?v=202511161755">
+    <!-- 🎨 精美页脚样式 -->
+    <link rel="stylesheet" href="css/footer-elegant.css?v=20251116192200">
+    <!-- 🔗 Social Modal -->
+    <link rel="stylesheet" href="css/social-modal.css?v=202511161140">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Serif+SC:wght@300;400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body style="height: auto !important; min-height: 0 !important; overflow-y: auto !important;">
+    <!-- 导航栏 - 现代极简风格 -->
+    <nav class="navbar-modern" id="navbar">
+        <div class="nav-container-modern">
+            <!-- 左侧: Logo + 菜单按钮 -->
+            <div class="nav-left">
+                <div class="nav-logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <path d="M16 4L20 12H12L16 4Z" fill="currentColor"/>
+                        <circle cx="16" cy="20" r="8" fill="currentColor" opacity="0.6"/>
+                    </svg>
+                </div>
+                <button class="nav-menu-btn" id="navMenuBtn">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="6" x2="17" y2="6"/>
+                        <line x1="3" y1="10" x2="17" y2="10"/>
+                        <line x1="3" y1="14" x2="17" y2="14"/>
+                    </svg>
+                    <span>MENU</span>
+                </button>
+            </div>
+            
+            <!-- 右侧: 社交媒体 + 按钮 -->
+            <div class="nav-right">
+                <span class="nav-social-label">Follow Furina</span>
+                <div class="nav-social-divider"></div>
+                <div class="nav-social-icons">
+                    <a href="javascript:void(0)" class="social-icon" data-social="bilibili" aria-label="Bilibili">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"/>
+                        </svg>
+                    </a>
+                    <a href="javascript:void(0)" class="social-icon" data-social="github" aria-label="GitHub">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                    </a>
+                    <a href="javascript:void(0)" class="social-icon" data-social="x" aria-label="X (Twitter)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                        </svg>
+                    </a>
+                </div>
+                <div class="nav-divider"></div>
+                <a href="#chat" class="nav-cta-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    </svg>
+                    <span>开始对话</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主页英雄区域 -->
+    <section id="home" class="hero-section">
+        <div class="hero-background">
+            <img src="assets/images/hero-banner.jpg" alt="芙宁娜" class="hero-bg-image">
+            <div class="hero-overlay"></div>
+        </div>
+        
+        <div class="hero-content-modern">
+            <div class="hero-label" data-aos="fade-up">
+                <span class="label-tag">GENSHIN IMPACT</span>
+                <span class="label-divider"></span>
+                <span class="label-region">枫丹 / FONTAINE</span>
+            </div>
+            
+            <h1 class="hero-title-modern" data-aos="fade-up" data-aos-delay="100" style="background: none !important; background-clip: initial !important; -webkit-background-clip: initial !important; -webkit-text-fill-color: #FFFFFF !important; color: #FFFFFF !important;">
+                <span class="title-main" style="background: none !important; background-clip: initial !important; -webkit-background-clip: initial !important; -webkit-text-fill-color: #FFFFFF !important; color: #FFFFFF !important; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3) !important;">Furina</span>
+            </h1>
+            
+            <p class="hero-description" data-aos="fade-up" data-aos-delay="200">
+                枫丹的水神，正义与优雅的化身。<br>
+                体验真实的 AI 语音交互和智能对话。
+            </p>
+            
+            <div class="hero-cta" data-aos="fade-up" data-aos-delay="300">
+                <a href="#voice" class="btn-modern">
+                    <span>体验语音生成</span>
+                </a>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <div class="scroll-arrow">↓</div>
+            <span>滚动探索</span>
+        </div>
+    </section>
+
+    <!-- 技术栈展示区域 -->
+    <section id="tech-stack" class="voice-section">
+        <!-- 技术栈 - Curved Loop 展示 -->
+        <div class="tech-stack-simple">
+            <p class="tech-label" data-animate="fade-up">Built with modern AI technologies</p>
+            <div class="tech-curved-loop" data-animate="fade-up" data-delay="200"></div>
+            <div class="tech-logos" style="display: none;">
+                <div class="tech-logos-track">
+                    <!-- 第一组 -->
+                    <div class="tech-logo-item">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 10.11c1.03 0 1.87.84 1.87 1.89 0 1-.84 1.85-1.87 1.85S10.13 13 10.13 12c0-1.05.84-1.89 1.87-1.89M7.37 20c.63.38 2.01-.2 3.6-1.7-.52-.59-1.03-1.23-1.51-1.9a22.7 22.7 0 0 1-2.4-.36c-.51 2.14-.32 3.61.31 3.96m.71-5.74l-.29-.51c-.11.29-.22.58-.29.86.27.06.57.11.88.16l-.3-.51m6.54-.76l.81-1.5-.81-1.5c-.3-.53-.62-1-.91-1.47C13.17 9 12.6 9 12 9c-.6 0-1.17 0-1.71.03-.29.47-.61.94-.91 1.47L8.57 12l.81 1.5c.3.53.62 1 .91 1.47.54.03 1.11.03 1.71.03.6 0 1.17 0 1.71-.03.29-.47.61-.94.91-1.47M12 6.78c-.19.22-.39.45-.59.72h1.18c-.2-.27-.4-.5-.59-.72m0 10.44c.19-.22.39-.45.59-.72h-1.18c.2.27.4.5.59.72M16.62 4c-.62-.38-2 .2-3.59 1.7.52.59 1.03 1.23 1.51 1.9.82.08 1.63.2 2.4.36.51-2.14.32-3.61-.32-3.96m-.7 5.74l.29.51c.11-.29.22-.58.29-.86-.27-.06-.57-.11-.88-.16l.3.51m1.45-7.05c1.47.84 1.63 3.05 1.01 5.63 2.54.75 4.37 1.99 4.37 3.68s-1.83 2.93-4.37 3.68c.62 2.58.46 4.79-1.01 5.63-1.46.84-3.45-.12-5.37-1.95-1.92 1.83-3.91 2.79-5.38 1.95-1.46-.84-1.62-3.05-1-5.63-2.54-.75-4.37-1.99-4.37-3.68s1.83-2.93 4.37-3.68c-.62-2.58-.46-4.79 1-5.63 1.47-.84 3.46.12 5.38 1.95 1.92-1.83 3.91-2.79 5.37-1.95M17.08 12c.34.75.64 1.5.89 2.26 2.1-.63 3.28-1.53 3.28-2.26 0-.73-1.18-1.63-3.28-2.26-.25.76-.55 1.51-.89 2.26M6.92 12c-.34-.75-.64-1.5-.89-2.26-2.1.63-3.28 1.53-3.28 2.26 0 .73 1.18 1.63 3.28 2.26.25-.76.55-1.51.89-2.26m9.25 0l-1.07-1.89c-.3-.53-.62-1-.91-1.47C13.17 9 12.6 9 12 9c-.6 0-1.17 0-1.71.03-.29.47-.61.94-.91 1.47L8.57 12l.81 1.5c.3.53.62 1 .91 1.47.54.03 1.11.03 1.71.03.6 0 1.17 0 1.71-.03.29-.47.61-.94.91-1.47l.81-1.5z"/>
+                        </svg>
+                        <span>React</span>
+                    </div>
+                <div class="tech-logo-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M9.585 11.692h4.328s2.432.039 2.432-2.35V5.391S16.714 3 11.936 3C7.362 3 7.647 4.983 7.647 4.983l.006 2.055h4.363v.617H5.92s-2.927-.332-2.927 5.282 2.555 5.45 2.555 5.45h1.524v-2.141s-.083-2.554 2.513-2.554zm-.056-5.74a.784.784 0 1 1 0-1.57.784.784 0 0 1 0 1.57z"/>
+                        <path d="M18.452 7.532h-1.524v2.141s.083 2.554-2.513 2.554h-4.328s-2.432-.04-2.432 2.35v3.951s-.369 2.391 4.409 2.391c4.574 0 4.289-1.983 4.289-1.983l-.006-2.054h-4.363v-.617h6.097s2.927.332 2.927-5.282-2.556-5.451-2.556-5.451zm-3.981 10.436a.784.784 0 1 1 0 1.57.784.784 0 0 1 0-1.57z"/>
+                    </svg>
+                    <span>Python</span>
+                </div>
+                <div class="tech-logo-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 1.5L1.5 7.5v9L12 22.5l10.5-6v-9L12 1.5zm0 2.5l8 4.5v7.5l-8 4.5-8-4.5v-7.5l8-4.5zM12 8l-4 2.5v5l4 2.5 4-2.5v-5L12 8z"/>
+                    </svg>
+                    <span>FastAPI</span>
+                </div>
+                <div class="tech-logo-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <circle cx="12" cy="12" r="10" opacity="0.2"/>
+                        <circle cx="12" cy="12" r="7" opacity="0.4"/>
+                        <circle cx="12" cy="12" r="4"/>
+                        <circle cx="12" cy="12" r="1.5" fill="white"/>
+                    </svg>
+                    <span>Ollama</span>
+                </div>
+                <div class="tech-logo-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M3 3h18v18H3V3zm2 2v14h14V5H5zm2 2h10v2H7V7zm0 4h10v2H7v-2zm0 4h6v2H7v-2z"/>
+                        <path d="M15 15h2v2h-2v-2z" opacity="0.6"/>
+                    </svg>
+                    <span>Qwen2.5</span>
+                </div>
+                <div class="tech-logo-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L2 7v10l10 5 10-5V7l-10-5zm0 2.5l7 3.5v7l-7 3.5-7-3.5v-7l7-3.5z" opacity="0.3"/>
+                        <path d="M12 8l-3 2v4l3 2 3-2v-4l-3-2z"/>
+                        <circle cx="12" cy="4" r="1.5"/>
+                        <circle cx="12" cy="20" r="1.5" opacity="0.5"/>
+                    </svg>
+                    <span>GPT-SoVITS</span>
+                </div>
+                
+                <!-- 第二组（复制） -->
+                <div class="tech-logo-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 10.11c1.03 0 1.87.84 1.87 1.89 0 1-.84 1.85-1.87 1.85S10.13 13 10.13 12c0-1.05.84-1.89 1.87-1.89M7.37 20c.63.38 2.01-.2 3.6-1.7-.52-.59-1.03-1.23-1.51-1.9a22.7 22.7 0 0 1-2.4-.36c-.51 2.14-.32 3.61.31 3.96m.71-5.74l-.29-.51c-.11.29-.22.58-.29.86.27.06.57.11.88.16l-.3-.51m6.54-.76l.81-1.5-.81-1.5c-.3-.53-.62-1-.91-1.47C13.17 9 12.6 9 12 9c-.6 0-1.17 0-1.71.03-.29.47-.61.94-.91 1.47L8.57 12l.81 1.5c.3.53.62 1 .91 1.47.54.03 1.11.03 1.71.03.6 0 1.17 0 1.71-.03.29-.47.61-.94.91-1.47M12 6.78c-.19.22-.39.45-.59.72h1.18c-.2-.27-.4-.5-.59-.72m0 10.44c.19-.22.39-.45.59-.72h-1.18c.2.27.4.5.59.72M16.62 4c-.62-.38-2 .2-3.59 1.7.52.59 1.03 1.23 1.51 1.9.82.08 1.63.2 2.4.36.51-2.14.32-3.61-.32-3.96m-.7 5.74l.29.51c.11-.29.22-.58.29-.86-.27-.06-.57-.11-.88-.16l.3.51m1.45-7.05c1.47.84 1.63 3.05 1.01 5.63 2.54.75 4.37 1.99 4.37 3.68s-1.83 2.93-4.37 3.68c.62 2.58.46 4.79-1.01 5.63-1.46.84-3.45-.12-5.37-1.95-1.92 1.83-3.91 2.79-5.38 1.95-1.46-.84-1.62-3.05-1-5.63-2.54-.75-4.37-1.99-4.37-3.68s1.83-2.93 4.37-3.68c-.62-2.58-.46-4.79 1-5.63 1.47-.84 3.46.12 5.38 1.95 1.92-1.83 3.91-2.79 5.37-1.95M17.08 12c.34.75.64 1.5.89 2.26 2.1-.63 3.28-1.53 3.28-2.26 0-.73-1.18-1.63-3.28-2.26-.25.76-.55 1.51-.89 2.26M6.92 12c-.34-.75-.64-1.5-.89-2.26-2.1.63-3.28 1.53-3.28 2.26 0 .73 1.18 1.63 3.28 2.26.25-.76.55-1.51.89-2.26m9.25 0l-1.07-1.89c-.3-.53-.62-1-.91-1.47C13.17 9 12.6 9 12 9c-.6 0-1.17 0-1.71.03-.29.47-.61.94-.91 1.47L8.57 12l.81 1.5c.3.53.62 1 .91 1.47.54.03 1.11.03 1.71.03.6 0 1.17 0 1.71-.03.29-.47.61-.94.91-1.47l.81-1.5z"/>
+                    </svg>
+                    <span>React</span>
+                </div>
+                <div class="tech-logo-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M9.585 11.692h4.328s2.432.039 2.432-2.35V5.391S16.714 3 11.936 3C7.362 3 7.647 4.983 7.647 4.983l.006 2.055h4.363v.617H5.92s-2.927-.332-2.927 5.282 2.555 5.45 2.555 5.45h1.524v-2.141s-.083-2.554 2.513-2.554zm-.056-5.74a.784.784 0 1 1 0-1.57.784.784 0 0 1 0 1.57z"/>
+                        <path d="M18.452 7.532h-1.524v2.141s.083 2.554-2.513 2.554h-4.328s-2.432-.04-2.432 2.35v3.951s-.369 2.391 4.409 2.391c4.574 0 4.289-1.983 4.289-1.983l-.006-2.054h-4.363v-.617h6.097s2.927.332 2.927-5.282-2.556-5.451-2.556-5.451zm-3.981 10.436a.784.784 0 1 1 0 1.57.784.784 0 0 1 0-1.57z"/>
+                    </svg>
+                    <span>Python</span>
+                </div>
+                <div class="tech-logo-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 1.5L1.5 7.5v9L12 22.5l10.5-6v-9L12 1.5zm0 2.5l8 4.5v7.5l-8 4.5-8-4.5v-7.5l8-4.5zM12 8l-4 2.5v5l4 2.5 4-2.5v-5L12 8z"/>
+                    </svg>
+                    <span>FastAPI</span>
+                </div>
+                <div class="tech-logo-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <circle cx="12" cy="12" r="10" opacity="0.2"/>
+                        <circle cx="12" cy="12" r="7" opacity="0.4"/>
+                        <circle cx="12" cy="12" r="4"/>
+                        <circle cx="12" cy="12" r="1.5" fill="white"/>
+                    </svg>
+                    <span>Ollama</span>
+                </div>
+                <div class="tech-logo-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M3 3h18v18H3V3zm2 2v14h14V5H5zm2 2h10v2H7V7zm0 4h10v2H7v-2zm0 4h6v2H7v-2z"/>
+                        <path d="M15 15h2v2h-2v-2z" opacity="0.6"/>
+                    </svg>
+                    <span>Qwen2.5</span>
+                </div>
+                <div class="tech-logo-item">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L2 7v10l10 5 10-5V7l-10-5zm0 2.5l7 3.5v7l-7 3.5-7-3.5v-7l7-3.5z" opacity="0.3"/>
+                        <path d="M12 8l-3 2v4l3 2 3-2v-4l-3-2z"/>
+                        <circle cx="12" cy="4" r="1.5"/>
+                        <circle cx="12" cy="20" r="1.5" opacity="0.5"/>
+                    </svg>
+                    <span>GPT-SoVITS</span>
+                </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI对话区域 - 与tech-stack视觉整合 -->
+    <section id="chat" class="chat-section chat-integrated-with-tech">
+        <div class="container">
+            <div class="section-header" data-aos="fade-up">
+                <h2 class="section-title chat-title-english">Chat with Furina</h2>
+                <p class="section-description">Experience AI conversation with her voice</p>
+            </div>
+
+            <!-- Magic Bento聊天布局 -->
+            <div class="chat-bento-container">
+                <!-- 左侧聊天区域 -->
+                <div class="chat-bento-main">
+                    <div class="chat-bento-box">
+                        <!-- 聊天头部 -->
+                        <div class="chat-bento-header">
+                            <div class="chat-bento-user">
+                                <div class="chat-bento-avatar">F</div>
+                                <div class="chat-bento-user-info">
+                                    <h3>Furina</h3>
+                                    <div class="chat-bento-status">
+                                        <span class="chat-bento-status-dot"></span>
+                                        Online
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 模式切换按钮 -->
+                            <div class="chat-mode-toggle">
+                                <button class="mode-toggle-btn active" data-mode="chat">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                    </svg>
+                                    <span>Chat</span>
+                                </button>
+                                <button class="mode-toggle-btn" data-mode="voice">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                    </svg>
+                                    <span>Voice</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Chat模式内容 -->
+                        <div class="mode-content active" data-mode-content="chat">
+                            <!-- 消息区域 -->
+                            <div class="chat-bento-messages" id="chatMessagesArea">
+                                <!-- 欢迎消息 -->
+                                <div class="chat-bento-welcome">
+                                    <h4>Welcome to Furina AI Chat</h4>
+                                    <p>I'm the Hydro Archon of Fontaine. Let's have a wonderful conversation!</p>
+                                </div>
+
+                                <!-- 示例消息 -->
+                                <div class="chat-bento-message">
+                                    <div class="chat-bento-message-avatar">F</div>
+                                    <div class="chat-bento-message-content">
+                                        <div class="chat-bento-message-bubble">
+                                            Hehe~ Hello there! I, Furina, have been waiting for you! What would you like to chat about?
+                                        </div>
+                                        <span class="chat-bento-message-time">Just now</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 快速回复 -->
+                            <div class="chat-bento-quick-replies" id="quickReplies">
+                                <button class="chat-bento-quick-btn" data-text="Hello, Furina!">Say Hello</button>
+                                <button class="chat-bento-quick-btn" data-text="Tell me about Fontaine">About Fontaine</button>
+                                <button class="chat-bento-quick-btn" data-text="What do you like?">Interests</button>
+                                <button class="chat-bento-quick-btn" data-text="How does it feel to be a god?">Divine Life</button>
+                            </div>
+
+                            <!-- 输入区域 -->
+                            <div class="chat-bento-input-area">
+                                <div class="chat-bento-input-wrapper">
+                                    <textarea 
+                                        id="chatInput"
+                                        name="chatInput"
+                                        class="chat-bento-input"
+                                        placeholder="Type your message... (Enter to send)" 
+                                        rows="1"
+                                        autocomplete="off"
+                                        aria-label="Type message"
+                                    ></textarea>
+                                    <button id="sendMessageBtn" class="chat-bento-send-btn" type="button" aria-label="Send">
+                                        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M2 10l16-8-8 16-2-8-8-2z"/>
+                                        </svg>
+                                        Send
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Voice模式内容 -->
+                        <div class="mode-content" data-mode-content="voice" style="display: none;">
+                            <div class="voice-mode-container">
+                                <div class="voice-mode-header">
+                                    <div class="voice-mode-icon">
+                                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                                            <line x1="12" y1="19" x2="12" y2="23"/>
+                                            <line x1="8" y1="23" x2="16" y2="23"/>
+                                        </svg>
+                                    </div>
+                                    <h3 class="voice-mode-title">Furina Voice Generation</h3>
+                                    <p class="voice-mode-subtitle">Let Furina read any text with her elegant voice</p>
+                                </div>
+
+                                <div class="voice-mode-content">
+                                    <!-- 文本输入 -->
+                                    <div class="voice-input-group-inline">
+                                        <label class="voice-input-label-inline">
+                                            <span>Input Text</span>
+                                            <span class="voice-char-count-inline">
+                                                <span id="voiceCharCountInline">0</span>/200
+                                            </span>
+                                        </label>
+                                        <textarea 
+                                            id="voiceTextInputInline"
+                                            name="voiceTextInputInline"
+                                            class="voice-textarea-inline" 
+                                            placeholder="Enter the text you want Furina to read..."
+                                            maxlength="200"
+                                            rows="4"
+                                            autocomplete="off"
+                                            aria-label="Voice text input"
+                                        ></textarea>
+                                    </div>
+
+                                    <!-- Preset Lines -->
+                                    <div class="voice-presets-inline">
+                                        <button class="voice-preset-btn-inline" data-text="富有的，贫穷的，带着酒杯一无所有的子民们">
+                                            <span>Judgment Declaration</span>
+                                        </button>
+                                        <button class="voice-preset-btn-inline" data-text="欢迎来到枫丹的歌剧院，在这里，正义将得到伸张">
+                                            <span>Welcome Speech</span>
+                                        </button>
+                                        <button class="voice-preset-btn-inline" data-text="作为水神，我将用我的力量守护枫丹的每一个人">
+                                            <span>Divine Oath</span>
+                                        </button>
+                                    </div>
+
+                                    <!-- Status -->
+                                    <div class="voice-status-inline" id="voiceStatusInline">
+                                        <span class="voice-status-dot-inline"></span>
+                                        <span id="voiceStatusTextInline">Furina Voice Service Ready</span>
+                                    </div>
+
+                                    <!-- Generate Button -->
+                                    <button class="voice-generate-btn-inline" id="voiceGenerateBtnInline">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <circle cx="12" cy="12" r="10"/>
+                                            <polygon points="10,8 16,12 10,16 10,8" fill="currentColor"/>
+                                        </svg>
+                                        <span>Generate Voice</span>
+                                    </button>
+
+                                    <!-- 播放器 -->
+                                    <div class="voice-player-inline" id="voicePlayerInline" style="display: none;">
+                                        <div class="voice-waveform-inline" id="voiceWaveformInline">
+                                            <div class="voice-wave-bar-inline"></div>
+                                            <div class="voice-wave-bar-inline"></div>
+                                            <div class="voice-wave-bar-inline"></div>
+                                            <div class="voice-wave-bar-inline"></div>
+                                            <div class="voice-wave-bar-inline"></div>
+                                            <div class="voice-wave-bar-inline"></div>
+                                            <div class="voice-wave-bar-inline"></div>
+                                            <div class="voice-wave-bar-inline"></div>
+                                        </div>
+                                        <div class="voice-controls-inline">
+                                            <button class="voice-control-btn-inline" id="voicePlayBtnInline">
+                                                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                                    <polygon points="5,3 19,12 5,21"/>
+                                                </svg>
+                                            </button>
+                                            <button class="voice-control-btn-inline" id="voiceDownloadBtnInline">
+                                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <path d="M12 5v14M5 12l7 7 7-7"/>
+                                                </svg>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右侧参数面板 -->
+                <div class="chat-bento-sidebar">
+                    <!-- Magic Bento参数面板 -->
+                    <div class="chat-bento-panel">
+                        <!-- Model Selection Card -->
+                        <div class="bento-card bento-card--model">
+                            <div class="bento-card__content">
+                                <div class="bento-card__label">AI MODEL</div>
+                                <h3 class="bento-card__title">Model Selection</h3>
+                                <select class="bento-model-select" id="modelSelect" name="modelSelect" autocomplete="off">
+                                    <option value="qwen2.5:3b" selected>Qwen 2.5 (3B)</option>
+                                    <option value="qwen2.5:7b">Qwen 2.5 (7B)</option>
+                                    <option value="qwen2.5:14b">Qwen 2.5 (14B)</option>
+                                    <option value="llama3.2:3b">Llama 3.2 (3B)</option>
+                                    <option value="gemma2:2b">Gemma 2 (2B)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Parameters Card (Merged) -->
+                        <div class="bento-card">
+                            <div class="bento-card__content">
+                                <div class="bento-card__label">PARAMETERS</div>
+                                <h3 class="bento-card__title">Generation Settings</h3>
+                                
+                                <div class="bento-param">
+                                    <div class="bento-param__label">
+                                        <span class="bento-param__name">Temperature</span>
+                                        <span class="bento-param__value" id="bentoTempValue">0.8</span>
+                                    </div>
+                                    <input type="range" class="bento-slider" id="bentoTemperature" name="bentoTemperature" min="0" max="2" step="0.1" value="0.8" autocomplete="off">
+                                </div>
+
+                                <div class="bento-param">
+                                    <div class="bento-param__label">
+                                        <span class="bento-param__name">Top P</span>
+                                        <span class="bento-param__value" id="bentoTopPValue">0.9</span>
+                                    </div>
+                                    <input type="range" class="bento-slider" id="bentoTopP" name="bentoTopP" min="0" max="1" step="0.05" value="0.9" autocomplete="off">
+                                </div>
+
+                                <div class="bento-param">
+                                    <div class="bento-param__label">
+                                        <span class="bento-param__name">Top K</span>
+                                        <span class="bento-param__value" id="bentoTopKValue">40</span>
+                                    </div>
+                                    <input type="range" class="bento-slider" id="bentoTopK" name="bentoTopK" min="1" max="100" step="1" value="40" autocomplete="off">
+                                </div>
+
+                                <div class="bento-param">
+                                    <div class="bento-param__label">
+                                        <span class="bento-param__name">Max Tokens</span>
+                                        <span class="bento-param__value" id="bentoMaxTokensValue">120</span>
+                                    </div>
+                                    <input type="range" class="bento-slider" id="bentoMaxTokens" name="bentoMaxTokens" min="50" max="200" step="10" value="120" autocomplete="off">
+                                </div>
+
+                                <div class="bento-param">
+                                    <div class="bento-param__label">
+                                        <span class="bento-param__name">Repeat Penalty</span>
+                                        <span class="bento-param__value" id="bentoRepeatPenaltyValue">1.1</span>
+                                    </div>
+                                    <input type="range" class="bento-slider" id="bentoRepeatPenalty" name="bentoRepeatPenalty" min="1" max="2" step="0.05" value="1.1" autocomplete="off">
+                                </div>
+
+                                <div class="bento-param">
+                                    <div class="bento-param__label">
+                                        <span class="bento-param__name">Context Length</span>
+                                        <span class="bento-param__value" id="bentoContextLenValue">2048</span>
+                                    </div>
+                                    <input type="range" class="bento-slider" id="bentoContextLen" name="bentoContextLen" min="512" max="8192" step="512" value="2048" autocomplete="off">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Presets Card -->
+                        <div class="bento-card">
+                            <div class="bento-card__content">
+                                <div class="bento-card__label">PRESETS</div>
+                                <h3 class="bento-card__title">Quick Settings</h3>
+                                <div class="bento-presets">
+                                    <button class="bento-preset-btn" data-preset="creative">Creative</button>
+                                    <button class="bento-preset-btn" data-preset="balanced">Balanced</button>
+                                    <button class="bento-preset-btn" data-preset="precise">Precise</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Actions & Stats Card (Merged) -->
+                        <div class="bento-card">
+                            <div class="bento-card__content">
+                                <div class="bento-card__label">CONTROLS</div>
+                                <h3 class="bento-card__title">Actions & Stats</h3>
+                                
+                                <div class="bento-actions">
+                                    <button class="bento-btn" id="bentoRegenerateBtn">
+                                        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+                                            <path d="M8 3a5 5 0 104.546 2.914.5.5 0 01.908-.417A6 6 0 118 2v1z"/>
+                                        </svg>
+                                        Regenerate
+                                    </button>
+                                    <button class="bento-btn" id="bentoExportBtn">
+                                        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+                                            <path d="M8 1v8M5 6l3 3 3-3M3 12h10v2H3z"/>
+                                        </svg>
+                                        Export
+                                    </button>
+                                    <button class="bento-btn bento-btn--danger" id="bentoClearBtn">
+                                        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+                                            <path d="M5.5 5.5A.5.5 0 016 6v6a.5.5 0 01-1 0V6a.5.5 0 01.5-.5z"/>
+                                        </svg>
+                                        Clear
+                                    </button>
+                                </div>
+
+                                <div class="bento-stats">
+                                    <div class="bento-stat">
+                                        <div class="bento-stat__label">Messages</div>
+                                        <div class="bento-stat__value" id="statMessages">1</div>
+                                    </div>
+                                    <div class="bento-stat">
+                                        <div class="bento-stat__label">Avg Response</div>
+                                        <div class="bento-stat__value" id="statResponseTime">--</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+            
+            <!-- 旧面板已删除，现在只使用Magic Bento面板 -->
+        </div>
+    </section>
+
+    <!-- 🎨 精美页脚 -->
+    <footer class="footer-elegant">
+        <div class="footer-container">
+            <!-- 页脚主要内容 -->
+            <div class="footer-content">
+                <!-- 品牌区域 -->
+                <div class="footer-brand">
+                    <div class="footer-logo-circle">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                            <circle cx="24" cy="24" r="22" stroke="url(#footerGrad)" stroke-width="2"/>
+                            <path d="M24 8L28 18H20L24 8Z" fill="url(#footerGrad)"/>
+                            <circle cx="24" cy="28" r="10" fill="url(#footerGrad)" opacity="0.6"/>
+                            <defs>
+                                <linearGradient id="footerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#5B9FD8"/>
+                                    <stop offset="100%" stop-color="#C9A961"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h3 class="footer-brand-name">Furina</h3>
+                    <p class="footer-brand-tagline">Hydro Archon of Fontaine<br>Embodiment of Justice & Elegance</p>
+                </div>
+
+                <!-- 快速链接 -->
+                <div class="footer-links">
+                    <div class="footer-link-group">
+                        <h4 class="footer-link-title">Navigation</h4>
+                        <ul class="footer-link-list">
+                            <li><a href="#home" class="footer-link">Home</a></li>
+                            <li><a href="#chat" class="footer-link">AI Chat</a></li>
+                            <li><a href="#voice" class="footer-link">Voice Generation</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-link-group">
+                        <h4 class="footer-link-title">Resources</h4>
+                        <ul class="footer-link-list">
+                            <li><a href="#" class="footer-link">About Project</a></li>
+                            <li><a href="#" class="footer-link">Tech Stack</a></li>
+                            <li><a href="#" class="footer-link">Documentation</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-link-group">
+                        <h4 class="footer-link-title">Connect</h4>
+                        <div class="footer-social-links">
+                            <a href="javascript:void(0)" class="footer-social-icon" aria-label="Bilibili" data-social="bilibili">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"/>
+                                </svg>
+                            </a>
+                            <a href="javascript:void(0)" class="footer-social-icon" aria-label="GitHub" data-social="github">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                                </svg>
+                            </a>
+                            <a href="javascript:void(0)" class="footer-social-icon" aria-label="X" data-social="x">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 页脚底部 -->
+            <div class="footer-bottom">
+                <div class="footer-divider"></div>
+                <div class="footer-bottom-content">
+                    <p class="footer-copyright">© 2025 Furina AI Project · All rights reserved</p>
+                    <div class="footer-badges">
+                        <span class="footer-badge">Justice</span>
+                        <span class="footer-badge-dot">·</span>
+                        <span class="footer-badge">Elegance</span>
+                        <span class="footer-badge-dot">·</span>
+                        <span class="footer-badge">Eternity</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 背景装饰 -->
+        <div class="footer-bg-glow footer-bg-glow-1"></div>
+        <div class="footer-bg-glow footer-bg-glow-2"></div>
+    </footer>
+
+    <!-- 基础脚本 -->
+    <!-- 强制修复页面高度 -->
+    <script>
+    (function() {
+        // 立即执行的修复函数
+        function forceFixHeight() {
+            // 修复html和body
+            document.documentElement.style.setProperty('height', 'auto', 'important');
+            document.documentElement.style.setProperty('min-height', '0', 'important');
+            document.body.style.setProperty('height', 'auto', 'important');
+            document.body.style.setProperty('min-height', '0', 'important');
+            
+            // 修复chat section
+            const chatSections = document.querySelectorAll('.chat-section, #chat');
+            chatSections.forEach(function(section) {
+                section.style.setProperty('min-height', '0', 'important');
+                section.style.setProperty('height', 'auto', 'important');
+                section.style.setProperty('position', 'relative', 'important');
+                section.style.setProperty('margin-bottom', '0', 'important');
+            });
+        }
+        
+        // 立即执行
+        forceFixHeight();
+        
+        // DOM加载完成后执行
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', forceFixHeight);
+        }
+        
+        // 页面完全加载后执行
+        window.addEventListener('load', forceFixHeight);
+        
+        // 使用MutationObserver持续监控和修复
+        const observer = new MutationObserver(forceFixHeight);
+        observer.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ['style', 'class'],
+            subtree: true
+        });
+        
+        // 每秒强制修复一次（前5秒）
+        let count = 0;
+        const interval = setInterval(function() {
+            forceFixHeight();
+            count++;
+            if (count >= 5) clearInterval(interval);
+        }, 1000);
+    })();
+    </script>
+    <script src="js/script.js?v=202511161125"></script>
+    <script src="js/navbar-fix.js"></script>
+    <script src="js/chat-bento-module.js?v=202511161235"></script>
+    <script src="js/voice-bento-module.js?v=202511161346"></script>
+    <script src="js/chat-mode-toggle.js?v=202511161352"></script>
+    <script src="js/curved-loop.js?v=202511152133"></script>
+    <script src="js/chat-bento-panel.js?v=202511161013"></script>
+</body>
+</html>

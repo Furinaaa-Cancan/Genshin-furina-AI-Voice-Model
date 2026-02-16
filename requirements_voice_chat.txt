@@ -1,0 +1,37 @@
+# 芙宁娜语音对话系统依赖
+
+# 核心框架
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+gradio==4.7.1
+
+# LLM
+ollama==0.1.6
+
+# ASR (选择其一)
+openai-whisper==20231117  # 标准Whisper
+# faster-whisper==0.10.0  # 更快的Whisper实现（推荐）
+
+# TTS
+edge-tts==6.1.9  # 备用TTS
+requests==2.31.0
+
+# 音频处理
+soundfile==0.12.1
+librosa==0.10.1
+scipy==1.11.4
+
+# 工具
+pydantic==2.5.0
+python-multipart==0.0.6
+pyyaml==6.0.1
+
+# PyTorch (根据平台选择)
+torch==2.1.0  # CPU版本
+# torch==2.1.0+cpu  # 明确的CPU版本
+# torch==2.1.0+cu118  # CUDA 11.8版本（如果有NVIDIA GPU）
+
+# 其他
+flask==3.0.0
+flask-cors==4.0.0
+numpy<2.0.0  # 兼容性

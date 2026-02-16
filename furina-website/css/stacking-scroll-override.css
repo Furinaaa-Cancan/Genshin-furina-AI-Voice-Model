@@ -1,0 +1,31 @@
+/* ==========================================
+   🎯 层叠滚动最终覆盖 - 最高优先级
+   必须放在所有CSS之后加载
+   ========================================== */
+
+/* 强制应用sticky定位 - 用于层叠滚动效果 */
+#chat {
+    position: sticky !important;
+    top: 0 !important;
+    min-height: 100vh !important;
+    overflow: visible !important;
+    z-index: 100 !important;
+}
+
+/* 确保section有背景，不透明 */
+#chat.chat-section {
+    background-clip: padding-box !important;
+}
+
+/* 移除可能干扰sticky的样式 */
+.chat-section {
+    overflow: visible !important;
+}
+
+/* 移动端禁用sticky */
+@media (max-width: 768px) {
+    #chat {
+        position: relative !important;
+        min-height: auto !important;
+    }
+}

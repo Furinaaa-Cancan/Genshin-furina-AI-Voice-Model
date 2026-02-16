@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API测试 - 芙宁娜AI</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #0A1128 0%, #1E3A5F 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #4A90E2;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .status {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .status.success { background: #d4edda; color: #155724; }
+        .status.error { background: #f8d7da; color: #721c24; }
+        .status.info { background: #d1ecf1; color: #0c5460; }
+        .chat-box {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .message {
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            border-radius: 8px;
+        }
+        .user-message {
+            background: #4A90E2;
+            color: white;
+            margin-left: 20%;
+        }
+        .ai-message {
+            background: white;
+            border: 2px solid #4A90E2;
+            margin-right: 20%;
+        }
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+        input {
+            flex: 1;
+            padding: 15px;
+            border: 2px solid #4A90E2;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+        button {
+            padding: 15px 30px;
+            background: #4A90E2;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        button:hover {
+            background: #357ABD;
+            transform: translateY(-2px);
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .loading {
+            text-align: center;
+            color: #4A90E2;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌊 芙宁娜AI - API测试</h1>
+        
+        <div id="status" class="status info">
+            正在检测后端连接...
+        </div>
+
+        <div class="chat-box" id="chatBox"></div>
+
+        <div class="input-group">
+            <input 
+                type="text" 
+                id="userInput" 
+                placeholder="输入消息，测试AI对话..."
+                onkeypress="if(event.key==='Enter') sendMessage()"
+            />
+            <button onclick="sendMessage()" id="sendBtn">发送</button>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8000/api/chat';
+        const statusDiv = document.getElementById('status');
+        const chatBox = document.getElementById('chatBox');
+        const userInput = document.getElementById('userInput');
+        const sendBtn = document.getElementById('sendBtn');
+
+        // 测试后端连接
+        async function testConnection() {
+            try {
+                const response = await fetch('http://localhost:8000/');
+                const data = await response.json();
+                statusDiv.className = 'status success';
+                statusDiv.textContent = `✅ 后端连接成功！${data.message}`;
+                return true;
+            } catch (error) {
+                statusDiv.className = 'status error';
+                statusDiv.textContent = `❌ 后端连接失败：${error.message}`;
+                return false;
+            }
+        }
+
+        // 添加消息到聊天框
+        function addMessage(text, isUser) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user-message' : 'ai-message'}`;
+            messageDiv.textContent = text;
+            chatBox.appendChild(messageDiv);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        // 发送消息
+        async function sendMessage() {
+            const message = userInput.value.trim();
+            if (!message) return;
+
+            // 显示用户消息
+            addMessage(message, true);
+            userInput.value = '';
+            sendBtn.disabled = true;
+
+            // 显示加载状态
+            const loadingDiv = document.createElement('div');
+            loadingDiv.className = 'loading';
+            loadingDiv.textContent = '芙宁娜正在思考...';
+            loadingDiv.id = 'loading';
+            chatBox.appendChild(loadingDiv);
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        history: []
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                const data = await response.json();
+                
+                // 移除加载状态
+                document.getElementById('loading')?.remove();
+                
+                // 显示AI回复
+                addMessage(data.response, false);
+                
+                statusDiv.className = 'status success';
+                statusDiv.textContent = '✅ AI响应成功！';
+            } catch (error) {
+                document.getElementById('loading')?.remove();
+                addMessage(`错误：${error.message}`, false);
+                statusDiv.className = 'status error';
+                statusDiv.textContent = `❌ 请求失败：${error.message}`;
+            } finally {
+                sendBtn.disabled = false;
+            }
+        }
+
+        // 页面加载时测试连接
+        window.onload = () => {
+            testConnection();
+            addMessage('你好！我是芙宁娜，枫丹的水神。试着和我聊聊天吧！', false);
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>🎉 声音修复完成</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 50px;
+            max-width: 700px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            animation: slideUp 0.6s ease-out;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1 {
+            color: #48bb78;
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        .success-icon {
+            font-size: 6rem;
+            margin: 30px 0;
+            animation: bounce 1s ease-in-out infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        .info-box {
+            background: #d1fae5;
+            padding: 25px;
+            border-radius: 16px;
+            margin: 25px 0;
+            text-align: left;
+        }
+        .info-box h3 {
+            color: #276749;
+            margin-bottom: 15px;
+        }
+        .info-box ul {
+            margin: 15px 0 15px 25px;
+        }
+        .info-box li {
+            margin: 10px 0;
+            color: #2f855a;
+            line-height: 1.6;
+        }
+        .btn {
+            display: inline-block;
+            padding: 20px 50px;
+            margin: 20px 10px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.4);
+        }
+        .test-result {
+            margin: 30px 0;
+            padding: 20px;
+            background: #e0f2fe;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="success-icon">✅</div>
+        <h1>声音修复完成！</h1>
+        <p style="font-size: 1.2rem; color: #64748b; margin: 20px 0;">
+            后端API已修复并重启，现在使用正确的GPT-SoVITS API
+        </p>
+        
+        <div class="info-box">
+            <h3>🎵 修复内容</h3>
+            <ul>
+                <li>✅ 修复API端点为 <code>/api/generate_voice</code></li>
+                <li>✅ 使用POST请求发送数据</li>
+                <li>✅ 正确解析JSON响应中的base64音频</li>
+                <li>✅ 后端服务已重启并加载新配置</li>
+                <li>✅ 前端音频播放器优化（支持WAV格式）</li>
+            </ul>
+        </div>
+        
+        <div class="info-box">
+            <h3>🧪 立即测试</h3>
+            <p style="color: #2f855a; margin-bottom: 15px;">点击下方按钮测试声音：</p>
+            <button class="btn" onclick="testSound()" style="width: 80%;">
+                🎵 测试芙宁娜声音
+            </button>
+            <div id="testResult" class="test-result" style="display: none;"></div>
+        </div>
+        
+        <div style="margin-top: 40px; padding-top: 30px; border-top: 2px solid #e2e8f0;">
+            <p style="color: #64748b; margin-bottom: 20px; font-size: 1.1rem;">
+                准备好了吗？
+            </p>
+            <a href="index.html?t=202511151510#chat" class="btn" style="font-size: 1.3rem;">
+                🌊 开始与芙宁娜对话
+            </a>
+            <p style="color: #9ca3af; margin-top: 15px; font-size: 0.9rem;">
+                打开后请按 Cmd+Shift+R 刷新
+            </p>
+        </div>
+    </div>
+    
+    <script>
+        async function testSound() {
+            const resultDiv = document.getElementById('testResult');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '<p style="text-align: center; color: #0369a1;">🔊 生成测试音频...</p>';
+            
+            try {
+                const response = await fetch('http://127.0.0.1:8000/api/tts', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        text: '哼哼～你好呐！我是芙宁娜，枫丹的水神。' 
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.audio_base64) {
+                    resultDiv.innerHTML = `
+                        <div style="background: #d1fae5; padding: 20px; border-radius: 12px;">
+                            <p style="color: #276749; font-weight: 600; font-size: 1.1rem; margin-bottom: 15px;">
+                                ✅ 成功生成芙宁娜的声音！
+                            </p>
+                            <audio controls autoplay style="width: 100%; margin: 15px 0;">
+                                <source src="data:audio/wav;base64,${data.audio_base64}" type="audio/wav">
+                            </audio>
+                            <p style="color: #2f855a; margin-top: 15px;">
+                                🎉 如果听到了芙宁娜的声音，说明修复成功！
+                            </p>
+                        </div>
+                    `;
+                } else {
+                    throw new Error('未返回音频数据');
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <div style="background: #fee; padding: 20px; border-radius: 12px;">
+                        <p style="color: #c53030; font-weight: 600;">❌ 测试失败</p>
+                        <p style="color: #64748b; margin-top: 10px;">错误: ${error.message}</p>
+                    </div>
+                `;
+            }
+        }
+        
+        // 页面加载时自动测试
+        window.onload = () => {
+            setTimeout(() => {
+                testSound();
+            }, 1000);
+        };
+    </script>
+</body>
+</html>

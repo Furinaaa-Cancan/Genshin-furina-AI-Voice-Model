@@ -1,0 +1,116 @@
+/* ==========================================
+   💬 Chat与Tech-stack视觉整合
+   让聊天section使用tech-stack的背景
+   ========================================== */
+
+/* Chat section使用与tech-stack相同的背景 */
+.chat-integrated-with-tech.chat-section {
+    /* 使用与tech-stack相同的背景图片 */
+    background: url('../images/Fig1.jpg') center/cover no-repeat fixed !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-attachment: fixed !important;
+    position: relative !important;
+    padding: 60px 0 !important;
+    margin-top: -40px !important;
+}
+
+/* 添加深色遮罩，确保文字可读 - 与tech-stack完全一致 */
+.chat-integrated-with-tech.chat-section::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    background: rgba(10, 17, 40, 0.78) !important;
+    animation: none !important;
+    transform: none !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+}
+
+/* 确保内容在遮罩上方 */
+.chat-integrated-with-tech .container {
+    position: relative;
+    z-index: 1;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/* 减少section-header的间距 */
+.chat-integrated-with-tech .section-header {
+    margin-bottom: 30px !important;
+    margin-top: 0 !important;
+    padding: 0 24px !important;
+}
+
+/* 标题样式优化，与tech-stack完全一致 */
+.chat-integrated-with-tech .section-title.chat-title-english {
+    font-size: 4rem !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.02em !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    background: linear-gradient(
+        135deg,
+        #ffffff 0%,
+        #e0e7ff 30%,
+        #ffd6e8 60%,
+        #c7d2fe 100%
+    ) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+    text-align: center !important;
+    margin-bottom: 10px !important;
+    margin-top: 0 !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+}
+
+/* 描述文字 */
+.chat-integrated-with-tech .section-description {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-size: 1.1rem !important;
+    text-align: center !important;
+    margin-bottom: 10px !important;
+    margin-top: 0 !important;
+}
+
+/* 移动端优化 */
+@media (max-width: 1024px) {
+    .chat-integrated-with-tech .section-title.chat-title-english {
+        font-size: 2.5rem !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .chat-integrated-with-tech.chat-section {
+        background-attachment: scroll !important;
+        padding: 40px 0 !important;
+        margin-top: -50px !important;
+    }
+    
+    .chat-integrated-with-tech .section-header {
+        padding: 0 20px !important;
+    }
+    
+    .chat-integrated-with-tech .section-title.chat-title-english {
+        font-size: 1.8rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .chat-integrated-with-tech.chat-section {
+        padding: 30px 0 !important;
+        margin-top: -40px !important;
+    }
+    
+    .chat-integrated-with-tech .section-header {
+        padding: 0 15px !important;
+    }
+    
+    .chat-integrated-with-tech .section-title.chat-title-english {
+        font-size: 1.3rem !important;
+    }
+}

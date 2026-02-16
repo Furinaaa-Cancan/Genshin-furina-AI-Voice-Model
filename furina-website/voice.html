@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>芙宁娜语音生成器 | Furina Voice Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #4a5568;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            color: #718096;
+            font-size: 1.1em;
+        }
+
+        .furina-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            color: white;
+        }
+
+        .input-section {
+            margin-bottom: 25px;
+        }
+
+        .input-section label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .text-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .text-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .presets {
+            margin-bottom: 20px;
+        }
+
+        .preset-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .preset-btn {
+            background: #f7fafc;
+            border: 1px solid #e2e8f0;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+            font-size: 14px;
+            color: #4a5568;
+        }
+
+        .preset-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .generate-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .generate-btn:disabled {
+            background: #a0aec0;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+            color: #667eea;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .result {
+            display: none;
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .audio-player {
+            width: 100%;
+            margin: 15px 0;
+        }
+
+        .result-info {
+            color: #4a5568;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .download-btn {
+            background: #48bb78;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .download-btn:hover {
+            background: #38a169;
+            transform: translateY(-1px);
+        }
+
+        .error {
+            background: #fed7d7;
+            color: #c53030;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .error.show {
+            display: block;
+        }
+
+        .status {
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .status.online {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .status.offline {
+            background: #fed7d7;
+            color: #c53030;
+        }
+
+        .char-count {
+            text-align: right;
+            font-size: 12px;
+            color: #a0aec0;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="furina-avatar">🎭</div>
+            <h1>芙宁娜语音生成器</h1>
+            <p>输入文本，生成芙宁娜的声音</p>
+        </div>
+
+        <div class="input-section">
+            <label for="textInput">输入要生成的文本 (最多200字):</label>
+            <textarea 
+                id="textInput" 
+                class="text-input" 
+                placeholder="请输入你想让芙宁娜说的话..."
+                maxlength="200"
+            ></textarea>
+            <div class="char-count">
+                <span id="charCount">0</span>/200 字
+            </div>
+        </div>
+
+        <div class="presets">
+            <label>快速选择预设台词:</label>
+            <div class="preset-buttons" id="presetButtons">
+                <!-- 预设按钮将通过JavaScript动态加载 -->
+            </div>
+        </div>
+
+        <button class="generate-btn" id="generateBtn">
+            🎵 生成芙宁娜语音
+        </button>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>芙宁娜正在录制中，请稍候...</p>
+        </div>
+
+        <div class="result" id="result">
+            <h3>🎉 语音生成成功！</h3>
+            <div class="result-info" id="resultInfo">
+                <!-- 结果信息 -->
+            </div>
+            <audio class="audio-player" id="audioPlayer" controls>
+                您的浏览器不支持音频播放。
+            </audio>
+            <button class="download-btn" id="downloadBtn">
+                📥 下载音频文件
+            </button>
+        </div>
+
+        <div class="error" id="error">
+            <!-- 错误信息 -->
+        </div>
+
+        <div class="status" id="status">
+            正在检查服务状态...
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5001/api';
+        
+        // DOM 元素
+        const textInput = document.getElementById('textInput');
+        const charCount = document.getElementById('charCount');
+        const generateBtn = document.getElementById('generateBtn');
+        const loading = document.getElementById('loading');
+        const result = document.getElementById('result');
+        const error = document.getElementById('error');
+        const status = document.getElementById('status');
+        const audioPlayer = document.getElementById('audioPlayer');
+        const resultInfo = document.getElementById('resultInfo');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const presetButtons = document.getElementById('presetButtons');
+
+        let currentAudioBlob = null;
+
+        // 字符计数
+        textInput.addEventListener('input', function() {
+            const count = this.value.length;
+            charCount.textContent = count;
+            
+            if (count > 200) {
+                charCount.style.color = '#e53e3e';
+            } else {
+                charCount.style.color = '#a0aec0';
+            }
+        });
+
+        // 检查服务状态
+        async function checkHealth() {
+            try {
+                const response = await fetch(`${API_BASE}/health`);
+                const data = await response.json();
+                
+                if (data.status === 'ok' && data.model_loaded) {
+                    status.textContent = '🟢 芙宁娜语音服务已就绪';
+                    status.className = 'status online';
+                    generateBtn.disabled = false;
+                } else {
+                    status.textContent = '🟡 服务正在启动中...';
+                    status.className = 'status offline';
+                    generateBtn.disabled = true;
+                }
+            } catch (err) {
+                status.textContent = '🔴 语音服务离线';
+                status.className = 'status offline';
+                generateBtn.disabled = true;
+            }
+        }
+
+        // 加载预设台词
+        async function loadPresets() {
+            try {
+                const response = await fetch(`${API_BASE}/presets`);
+                const data = await response.json();
+                
+                presetButtons.innerHTML = '';
+                data.presets.forEach(preset => {
+                    const btn = document.createElement('button');
+                    btn.className = 'preset-btn';
+                    btn.textContent = preset;
+                    btn.addEventListener('click', () => {
+                        textInput.value = preset;
+                        textInput.dispatchEvent(new Event('input'));
+                    });
+                    presetButtons.appendChild(btn);
+                });
+            } catch (err) {
+                console.error('加载预设失败:', err);
+            }
+        }
+
+        // 生成语音
+        async function generateVoice() {
+            const text = textInput.value.trim();
+            
+            if (!text) {
+                showError('请输入要生成的文本');
+                return;
+            }
+
+            if (text.length > 200) {
+                showError('文本长度超过200字，请缩短后重试');
+                return;
+            }
+
+            // 显示加载状态
+            generateBtn.disabled = true;
+            loading.classList.add('show');
+            result.classList.remove('show');
+            error.classList.remove('show');
+
+            try {
+                const response = await fetch(`${API_BASE}/generate_voice`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ text })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    // 显示结果
+                    const audioBlob = base64ToBlob(data.audio_base64, 'audio/wav');
+                    const audioUrl = URL.createObjectURL(audioBlob);
+                    
+                    audioPlayer.src = audioUrl;
+                    currentAudioBlob = audioBlob;
+                    
+                    resultInfo.innerHTML = `
+                        <strong>生成内容:</strong> ${data.text}<br>
+                        <strong>音频时长:</strong> ${data.duration.toFixed(2)} 秒<br>
+                        <strong>采样率:</strong> ${data.sample_rate} Hz<br>
+                        <strong>生成时间:</strong> ${new Date(data.timestamp).toLocaleString()}
+                    `;
+                    
+                    result.classList.add('show');
+                } else {
+                    showError(data.error || '生成失败');
+                }
+            } catch (err) {
+                showError('网络错误: ' + err.message);
+            } finally {
+                loading.classList.remove('show');
+                generateBtn.disabled = false;
+            }
+        }
+
+        // 下载音频
+        function downloadAudio() {
+            if (currentAudioBlob) {
+                const url = URL.createObjectURL(currentAudioBlob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `furina_voice_${Date.now()}.wav`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+        }
+
+        // 显示错误
+        function showError(message) {
+            error.textContent = message;
+            error.classList.add('show');
+        }
+
+        // Base64转Blob
+        function base64ToBlob(base64, type) {
+            const byteCharacters = atob(base64);
+            const byteNumbers = new Array(byteCharacters.length);
+            for (let i = 0; i < byteCharacters.length; i++) {
+                byteNumbers[i] = byteCharacters.charCodeAt(i);
+            }
+            const byteArray = new Uint8Array(byteNumbers);
+            return new Blob([byteArray], {type});
+        }
+
+        // 事件监听
+        generateBtn.addEventListener('click', generateVoice);
+        downloadBtn.addEventListener('click', downloadAudio);
+
+        // 回车键生成
+        textInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                generateVoice();
+            }
+        });
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            checkHealth();
+            loadPresets();
+            
+            // 定期检查服务状态
+            setInterval(checkHealth, 30000);
+        });
+    </script>
+</body>
+</html>

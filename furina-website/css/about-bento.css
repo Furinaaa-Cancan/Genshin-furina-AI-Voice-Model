@@ -1,0 +1,567 @@
+/* ==========================================
+   🎴 ABOUT SECTION - 顶级Glassmorphism设计
+   ========================================== */
+
+.about-section-bento {
+    min-height: 100vh;
+    padding: 100px 0;
+    background: 
+        radial-gradient(ellipse at top, rgba(139, 92, 246, 0.15), transparent 50%),
+        radial-gradient(ellipse at bottom, rgba(91, 159, 216, 0.1), transparent 50%),
+        linear-gradient(180deg, #0a1128 0%, #0f1736 50%, #0a1128 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* 动态背景光效 */
+.about-section-bento::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: 
+        radial-gradient(circle at 30% 40%, rgba(139, 92, 246, 0.15) 0%, transparent 30%),
+        radial-gradient(circle at 70% 60%, rgba(168, 85, 247, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 50% 80%, rgba(91, 159, 216, 0.1) 0%, transparent 35%);
+    animation: floatingGlow 20s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes floatingGlow {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(5%, -5%) rotate(120deg); }
+    66% { transform: translate(-5%, 5%) rotate(240deg); }
+}
+
+/* 网格背景 */
+.about-section-bento::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        linear-gradient(rgba(139, 92, 246, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 92, 246, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    opacity: 0.3;
+}
+
+.container-wide {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 40px;
+    position: relative;
+    z-index: 1;
+}
+
+/* 标题区域 - 顶级排版 */
+.about-bento-header {
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+}
+
+.about-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: #fff;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    padding: 12px 28px;
+    background: rgba(139, 92, 246, 0.15);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 30px;
+    border: 1px solid rgba(139, 92, 246, 0.4);
+    box-shadow: 
+        0 8px 32px rgba(139, 92, 246, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.about-label::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+    0% { left: -100%; }
+    50%, 100% { left: 100%; }
+}
+
+.about-main-title {
+    font-size: 3.8rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, 
+        #ffffff 0%, 
+        #e0e7ff 30%,
+        #c7d2fe 60%,
+        #a5b4fc 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 20px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-shadow: 0 0 80px rgba(139, 92, 246, 0.5);
+    animation: titleGlow 4s ease-in-out infinite;
+}
+
+@keyframes titleGlow {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.2); }
+}
+
+.about-subtitle {
+    font-size: 1.35rem;
+    color: rgba(255, 255, 255, 0.8);
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.8;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+}
+
+/* Bento Grid布局 - 更紧凑 */
+.about-bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+    margin-top: 50px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* 基础卡片样式 - 顶级Glassmorphism */
+.about-bento-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 28px;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* 卡片内部光泽效果 */
+.about-bento-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: all 0.6s ease;
+    pointer-events: none;
+}
+
+/* 顶部渐变线 */
+.about-bento-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(139, 92, 246, 0.8) 50%, 
+        transparent 100%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.about-bento-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    border-color: rgba(139, 92, 246, 0.5);
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 
+        0 24px 64px rgba(139, 92, 246, 0.3),
+        0 0 0 1px rgba(139, 92, 246, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.about-bento-card:hover::before {
+    opacity: 1;
+    transform: translate(25%, 25%);
+}
+
+.about-bento-card:hover::after {
+    opacity: 1;
+}
+
+/* 大图卡片 - 缩小尺寸 */
+.about-bento-hero {
+    grid-column: span 5;
+    grid-row: span 2;
+    padding: 0;
+    overflow: hidden;
+}
+
+.about-hero-image {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 380px;
+}
+
+.about-hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.about-bento-hero:hover .about-hero-image img {
+    transform: scale(1.05);
+}
+
+.about-hero-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60%;
+    background: linear-gradient(to top, 
+        rgba(10, 17, 40, 0.95) 0%, 
+        transparent 100%
+    );
+}
+
+.about-hero-content {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 28px;
+    z-index: 1;
+}
+
+.about-hero-content h3 {
+    font-size: 2.2rem;
+    font-weight: 900;
+    color: #ffffff;
+    margin-bottom: 8px;
+    text-shadow: 
+        0 0 40px rgba(139, 92, 246, 0.5),
+        0 4px 20px rgba(0, 0, 0, 0.5);
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+
+.about-hero-content p {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+/* 数据统计卡片 - 缩小 */
+.about-bento-stats {
+    grid-column: span 7;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: linear-gradient(135deg, 
+        rgba(139, 92, 246, 0.15), 
+        rgba(168, 85, 247, 0.08)
+    );
+    border: 1px solid rgba(139, 92, 246, 0.3);
+}
+
+.about-stat-item {
+    flex: 1;
+    text-align: center;
+    padding: 16px;
+    position: relative;
+}
+
+.about-stat-number {
+    display: block;
+    font-size: 3rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #a78bfa, #c4b5fd, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.3));
+}
+
+.about-stat-label {
+    display: block;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 600;
+    margin-bottom: 20px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.about-stat-bar {
+    height: 4px;
+    background: rgba(139, 92, 246, 0.2);
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+}
+
+.about-stat-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 80%;
+    background: linear-gradient(90deg, #8b5cf6, #a855f7);
+    border-radius: 2px;
+    animation: statProgress 2s ease-out;
+}
+
+@keyframes statProgress {
+    from {
+        width: 0%;
+    }
+}
+
+.about-stat-item:nth-child(2) .about-stat-bar::after {
+    width: 100%;
+}
+
+.about-stat-item:nth-child(3) .about-stat-bar::after {
+    width: 100%;
+}
+
+/* 特质卡片 - 调整尺寸 */
+.about-bento-feature {
+    grid-column: span 4;
+}
+
+.about-feature-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: all 0.4s ease;
+    box-shadow: 
+        0 4px 16px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.about-bento-feature:hover .about-feature-icon {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 
+        0 8px 24px rgba(0, 0, 0, 0.3),
+        0 0 20px rgba(139, 92, 246, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.about-feature-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+}
+
+.about-feature-text {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.8;
+    letter-spacing: 0.01em;
+}
+
+/* 引用卡片 - 高端设计 */
+.about-bento-quote {
+    grid-column: span 12;
+    background: linear-gradient(135deg, 
+        rgba(139, 92, 246, 0.2), 
+        rgba(168, 85, 247, 0.12)
+    );
+    border: 2px solid rgba(139, 92, 246, 0.4);
+    text-align: center;
+    padding: 50px 40px;
+    position: relative;
+    overflow: hidden;
+}
+
+.about-bento-quote::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.15), transparent 50%),
+        radial-gradient(circle at 80% 50%, rgba(168, 85, 247, 0.15), transparent 50%);
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.about-quote-icon {
+    color: rgba(139, 92, 246, 0.5);
+    margin-bottom: 32px;
+    filter: drop-shadow(0 4px 12px rgba(139, 92, 246, 0.3));
+    position: relative;
+    z-index: 1;
+}
+
+.about-quote-text {
+    font-size: 1.8rem;
+    font-weight: 700;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.98);
+    line-height: 1.5;
+    margin-bottom: 28px;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    letter-spacing: -0.01em;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+}
+
+.about-quote-author {
+    display: block;
+    font-size: 1.25rem;
+    color: rgba(139, 92, 246, 1);
+    font-weight: 700;
+    font-style: normal;
+    letter-spacing: 0.05em;
+    position: relative;
+    z-index: 1;
+    text-shadow: 0 2px 10px rgba(139, 92, 246, 0.5);
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+    .about-main-title {
+        font-size: 3.5rem;
+    }
+    
+    .about-bento-hero {
+        grid-column: span 12;
+        grid-row: span 1;
+    }
+    
+    .about-hero-image {
+        min-height: 300px;
+    }
+    
+    .about-bento-stats {
+        grid-column: span 12;
+    }
+    
+    .about-bento-feature {
+        grid-column: span 4;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-section-bento {
+        padding: 80px 0;
+    }
+    
+    .container-wide {
+        padding: 0 24px;
+    }
+    
+    .about-main-title {
+        font-size: 2.8rem;
+    }
+    
+    .about-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .about-bento-grid {
+        gap: 20px;
+        margin-top: 50px;
+    }
+    
+    .about-bento-card {
+        padding: 32px;
+    }
+    
+    .about-bento-hero,
+    .about-bento-stats,
+    .about-bento-feature,
+    .about-bento-quote {
+        grid-column: span 12;
+    }
+    
+    .about-hero-image {
+        min-height: 350px;
+    }
+    
+    .about-hero-content h3 {
+        font-size: 2.5rem;
+    }
+    
+    .about-hero-content p {
+        font-size: 1.1rem;
+    }
+    
+    .about-stat-number {
+        font-size: 3.5rem;
+    }
+    
+    .about-stat-label {
+        font-size: 0.95rem;
+    }
+    
+    .about-feature-icon {
+        width: 72px;
+        height: 72px;
+    }
+    
+    .about-feature-title {
+        font-size: 1.5rem;
+    }
+    
+    .about-quote-text {
+        font-size: 1.75rem;
+    }
+    
+    .about-bento-quote {
+        padding: 50px 32px;
+    }
+}

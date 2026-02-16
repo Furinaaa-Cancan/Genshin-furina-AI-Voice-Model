@@ -1,0 +1,559 @@
+/* ==========================================
+   🎨 顶级商业版组件库 - MASTER LEVEL COMPONENTS
+   参考 Apple Design System + Material Design 3.0
+   ========================================== */
+
+/* === 🔘 高端按钮系统 === */
+.btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all var(--duration-300) var(--ease-bounce);
+    overflow: hidden;
+    white-space: nowrap;
+    user-select: none;
+    -webkit-user-select: none;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: all var(--duration-300) var(--ease-out);
+    z-index: -1;
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: all var(--duration-500) var(--ease-out);
+    z-index: -1;
+}
+
+.btn:hover::after {
+    width: 300px;
+    height: 300px;
+}
+
+.btn:active {
+    transform: scale(0.98) translateZ(0);
+}
+
+.btn:focus {
+    outline: none;
+    box-shadow: var(--state-focus);
+}
+
+/* === Primary Button - 主要按钮 === */
+.btn-primary {
+    padding: var(--space-4) var(--space-8);
+    background: var(--gradient-primary);
+    color: white;
+    border-radius: var(--radius-xl);
+    font-size: 1rem;
+    letter-spacing: 0.025em;
+    box-shadow: var(--shadow-lg), var(--shadow-glow-blue);
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: var(--shadow-2xl), var(--shadow-glow-blue);
+}
+
+.btn-primary::before {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(30, 64, 175, 0.2) 100%);
+}
+
+.btn-primary:hover::before {
+    opacity: 1;
+}
+
+/* === Large Button - 大按钮 === */
+.btn-large {
+    padding: var(--space-5) var(--space-12);
+    font-size: 1.125rem;
+    border-radius: var(--radius-2xl);
+    min-width: 200px;
+}
+
+/* === Secondary Button - 次要按钮 === */
+.btn-secondary {
+    padding: var(--space-3) var(--space-6);
+    background: var(--bg-glass);
+    color: var(--text-primary);
+    border: var(--glass-border);
+    border-radius: var(--radius-lg);
+    backdrop-filter: var(--glass-backdrop);
+}
+
+.btn-secondary:hover {
+    background: var(--bg-glass-hover);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* === Ghost Button - 透明按钮 === */
+.btn-ghost {
+    padding: var(--space-3) var(--space-6);
+    background: transparent;
+    color: var(--text-secondary);
+    border: 2px solid var(--text-muted);
+    border-radius: var(--radius-lg);
+}
+
+.btn-ghost:hover {
+    color: var(--text-primary);
+    border-color: var(--primary-blue-400);
+    background: var(--state-hover);
+    transform: translateY(-2px);
+}
+
+/* === Icon Button - 图标按钮 === */
+.btn-icon {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: var(--radius-lg);
+    background: var(--bg-glass);
+    color: var(--text-secondary);
+    border: var(--glass-border);
+    backdrop-filter: var(--glass-backdrop);
+}
+
+.btn-icon:hover {
+    background: var(--bg-glass-hover);
+    color: var(--text-primary);
+    transform: scale(1.1);
+}
+
+.btn-icon svg {
+    width: 20px;
+    height: 20px;
+    transition: transform var(--duration-200);
+}
+
+.btn-icon:hover svg {
+    transform: scale(1.1);
+}
+
+/* === Floating Action Button - 悬浮按钮 === */
+.btn-fab {
+    position: fixed;
+    bottom: var(--space-8);
+    right: var(--space-8);
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--gradient-secondary);
+    color: white;
+    box-shadow: var(--shadow-xl), var(--shadow-glow-gold);
+    z-index: 1000;
+}
+
+.btn-fab:hover {
+    transform: scale(1.1) translateY(-4px);
+    box-shadow: var(--shadow-2xl), var(--shadow-glow-gold);
+}
+
+/* === Loading State - 加载状态 === */
+.btn-loading {
+    pointer-events: none;
+    position: relative;
+    color: transparent !important;
+}
+
+.btn-loading::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid transparent;
+    border-top: 2px solid currentColor;
+    border-radius: 50%;
+    animation: rotate var(--duration-1000) linear infinite;
+    color: white;
+}
+
+/* === 💳 高端卡片系统 === */
+.card {
+    position: relative;
+    background: var(--bg-glass);
+    backdrop-filter: var(--glass-backdrop);
+    border: var(--glass-border);
+    border-radius: var(--radius-2xl);
+    padding: var(--space-8);
+    transition: all var(--duration-300) var(--ease-out);
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-glass);
+    opacity: 0;
+    transition: opacity var(--duration-300);
+    z-index: -1;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-2xl);
+    border-color: rgba(59, 130, 246, 0.3);
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+/* === Interactive Card - 交互卡片 === */
+.card-interactive {
+    cursor: pointer;
+    user-select: none;
+}
+
+.card-interactive:hover {
+    transform: translateY(-12px) scale(1.02);
+}
+
+.card-interactive:active {
+    transform: translateY(-4px) scale(1.01);
+}
+
+/* === 📝 表单组件系统 === */
+.form-group {
+    position: relative;
+    margin-bottom: var(--space-6);
+}
+
+.form-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: var(--space-2);
+    letter-spacing: 0.025em;
+}
+
+.form-input {
+    width: 100%;
+    padding: var(--space-4);
+    background: var(--bg-glass);
+    border: var(--glass-border);
+    border-radius: var(--radius-lg);
+    color: var(--text-primary);
+    font-size: 1rem;
+    transition: all var(--duration-200) var(--ease-out);
+    backdrop-filter: var(--glass-backdrop);
+}
+
+.form-input::placeholder {
+    color: var(--text-muted);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--primary-blue-400);
+    background: var(--bg-glass-hover);
+    box-shadow: var(--state-focus);
+}
+
+/* === Floating Label - 浮动标签 === */
+.form-floating {
+    position: relative;
+}
+
+.form-floating .form-input {
+    padding-top: var(--space-6);
+}
+
+.form-floating .form-label {
+    position: absolute;
+    top: var(--space-4);
+    left: var(--space-4);
+    transition: all var(--duration-200) var(--ease-out);
+    pointer-events: none;
+    margin: 0;
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+.form-floating .form-input:focus ~ .form-label,
+.form-floating .form-input:not(:placeholder-shown) ~ .form-label {
+    transform: translateY(-12px) scale(0.85);
+    color: var(--primary-blue-400);
+}
+
+/* === 🔔 通知系统 === */
+.notification {
+    position: fixed;
+    top: var(--space-8);
+    right: var(--space-8);
+    max-width: 400px;
+    background: var(--bg-glass);
+    backdrop-filter: var(--glass-backdrop);
+    border: var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-6);
+    box-shadow: var(--shadow-xl);
+    transform: translateX(100%);
+    opacity: 0;
+    transition: all var(--duration-300) var(--ease-bounce);
+    z-index: 10000;
+}
+
+.notification.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+.notification-success {
+    border-left: 4px solid var(--state-success);
+}
+
+.notification-warning {
+    border-left: 4px solid var(--state-warning);
+}
+
+.notification-error {
+    border-left: 4px solid var(--state-error);
+}
+
+.notification-info {
+    border-left: 4px solid var(--state-info);
+}
+
+/* === 📊 进度条系统 === */
+.progress {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-bar {
+    height: 100%;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-full);
+    transition: width var(--duration-300) var(--ease-out);
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-bar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+    transform: translateX(-100%);
+    animation: shimmer 2s infinite;
+}
+
+/* === 🎭 模态框系统 === */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--bg-modal);
+    backdrop-filter: blur(8px);
+    z-index: 9998;
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--duration-300) var(--ease-out);
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.8);
+    background: var(--bg-glass);
+    backdrop-filter: var(--glass-backdrop);
+    border: var(--glass-border);
+    border-radius: var(--radius-2xl);
+    padding: var(--space-8);
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow: auto;
+    z-index: 9999;
+    transition: all var(--duration-300) var(--ease-bounce);
+}
+
+.modal-overlay.active .modal {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* === 🎨 特殊效果类 === */
+.shimmer {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(90deg, 
+        rgba(255,255,255,0.05) 25%, 
+        rgba(255,255,255,0.1) 50%, 
+        rgba(255,255,255,0.05) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+}
+
+.pulse-glow {
+    animation: pulse 2s infinite;
+    filter: drop-shadow(0 0 20px currentColor);
+}
+
+.bounce-gentle {
+    animation: float 3s ease-in-out infinite;
+}
+
+.rotate-slow {
+    animation: rotate 20s linear infinite;
+}
+
+/* === 📱 响应式组件适配 === */
+@media (max-width: 768px) {
+    .btn-large {
+        padding: var(--space-4) var(--space-8);
+        font-size: 1rem;
+        min-width: 160px;
+    }
+    
+    .card {
+        padding: var(--space-6);
+        border-radius: var(--radius-xl);
+    }
+    
+    .btn-fab {
+        bottom: var(--space-6);
+        right: var(--space-6);
+        width: 56px;
+        height: 56px;
+    }
+    
+    .notification {
+        top: var(--space-4);
+        right: var(--space-4);
+        left: var(--space-4);
+        max-width: none;
+    }
+    
+    .modal {
+        margin: var(--space-4);
+        padding: var(--space-6);
+        max-width: none;
+        width: calc(100% - var(--space-8));
+    }
+}
+
+/* === 🎪 高级动画效果 === */
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes zoomIn {
+    from {
+        transform: scale(0.3);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        transform: scale(0.3);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.animate-slide-in-right {
+    animation: slideInRight var(--duration-500) var(--ease-bounce);
+}
+
+.animate-slide-in-left {
+    animation: slideInLeft var(--duration-500) var(--ease-bounce);
+}
+
+.animate-zoom-in {
+    animation: zoomIn var(--duration-300) var(--ease-out);
+}
+
+.animate-bounce-in {
+    animation: bounceIn var(--duration-700) var(--ease-bounce);
+}
+
+/* === 🌟 Glassmorphism 特效 === */
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px) saturate(200%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.glass-button {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    transition: all var(--duration-200) var(--ease-out);
+}
+
+.glass-button:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}

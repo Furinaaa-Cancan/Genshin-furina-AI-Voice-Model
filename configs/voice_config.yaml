@@ -1,0 +1,62 @@
+# 芙宁娜语音配置
+# GPT-SoVITS模型配置
+
+voice:
+  # 模型路径
+  models:
+    gpt_model: "models/furina_voice/gpt.ckpt"
+    sovits_model: "models/furina_voice/sovits.pth"
+  
+  # 参考音频配置
+  reference:
+    audio_path: "models/furina_voice/reference.wav"
+    text: "哼哼～你好呐！"
+    language: "zh"  # zh=中文, en=英文, ja=日文
+  
+  # 推理参数
+  inference:
+    top_k: 10
+      # 控制采样多样性
+      # 推荐范围: 8-12
+      # 值越小越保守，越像训练数据
+    
+    top_p: 0.9
+      # 核采样参数
+      # 推荐范围: 0.85-0.95
+      # 控制采样的概率阈值
+    
+    temperature: 0.8
+      # 控制随机性
+      # 推荐范围: 0.7-1.0
+      # 值越低越稳定，越高越多样
+    
+    speed: 1.0
+      # 语速控制
+      # 推荐范围: 0.95-1.05
+      # 1.0=正常速度
+  
+  # 设备配置
+  device: "mps"
+    # mps = Mac M系列芯片
+    # cuda = NVIDIA GPU
+    # cpu = CPU（最慢）
+  
+  # 输出配置
+  output:
+    sample_rate: 32000  # 采样率
+    format: "wav"       # 输出格式
+    quality: "high"     # 质量: low, medium, high
+
+# 高级配置（一般不需要修改）
+advanced:
+  # 批处理大小（用于批量生成）
+  batch_size: 1
+  
+  # 最大音频长度（秒）
+  max_audio_length: 60
+  
+  # 缓存设置
+  cache:
+    enabled: true
+    max_size: 100  # 最多缓存100个音频
+    ttl: 3600      # 缓存1小时

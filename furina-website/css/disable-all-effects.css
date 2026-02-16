@@ -1,0 +1,318 @@
+/* ==========================================
+   🚫 禁用所有动画和特效
+   彻底移除鼠标跟随、浮动、动画等效果
+   ========================================== */
+
+/* === 禁用所有动画 === */
+*,
+*::before,
+*::after {
+    animation: none !important;
+    transition: none !important;
+}
+
+/* 只保留必要的过渡效果（悬停、点击） */
+a:hover,
+button:hover,
+.btn:hover,
+.nav-link:hover,
+.preset-btn:hover,
+.action-btn:hover {
+    transition: all 0.2s ease !important;
+}
+
+/* === 禁用自定义鼠标 === */
+.custom-cursor,
+#cursorGlow {
+    display: none !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+body,
+body * {
+    cursor: auto !important;
+}
+
+a, button, .btn, [role="button"] {
+    cursor: pointer !important;
+}
+
+/* === 禁用浮动动画 === */
+.floating,
+.btn-fab.floating {
+    animation: none !important;
+    transform: none !important;
+}
+
+/* === 禁用所有自定义动画类 === */
+.animate-in,
+.animate-bounce-in,
+.animate-slide-in-right,
+.animate-slide-in-left,
+.animate-zoom-in,
+.pulse-glow,
+.shimmer {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* === 禁用AOS动画库 === */
+[data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+}
+
+[data-aos].aos-animate {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* === 禁用磁性按钮效果 === */
+.btn,
+.card,
+button,
+a {
+    transform: none !important;
+}
+
+/* === 禁用视差效果 === */
+.float-element,
+.brand-icon svg,
+.parallax {
+    transform: none !important;
+}
+
+/* === 移除按钮的transform效果 === */
+.hero-buttons a {
+    transform: none !important;
+}
+
+/* === 禁用卡片悬停动画 === */
+.about-card,
+.feature-item,
+.gallery-item,
+.card {
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.about-card:hover,
+.feature-item:hover,
+.gallery-item:hover,
+.card:hover {
+    transform: none !important;
+}
+
+/* === 禁用所有keyframes动画 === */
+@keyframes float { 0%, 100% { transform: none; } }
+@keyframes pulse { 0%, 100% { opacity: 1; } }
+@keyframes fadeInUp { 0%, 100% { opacity: 1; transform: none; } }
+@keyframes fadeInDown { 0%, 100% { opacity: 1; transform: none; } }
+@keyframes slideInRight { 0%, 100% { transform: none; } }
+@keyframes slideInLeft { 0%, 100% { transform: none; } }
+@keyframes zoomIn { 0%, 100% { transform: none; } }
+@keyframes bounceIn { 0%, 100% { transform: none; } }
+@keyframes shimmer { 0%, 100% { background-position: 0; } }
+
+/* === 确保必要元素可见 === */
+.hero-title,
+.title-line,
+.voice-generate-btn,
+.nav-brand,
+.navbar {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* === 移除背景动画 === */
+.animated-background,
+.hero-background,
+.voice-background {
+    animation: none !important;
+}
+
+.hero-background::before,
+.hero-background::after,
+.voice-background::before,
+.voice-background::after {
+    animation: none !important;
+    opacity: 0.5 !important;
+}
+
+/* === 禁用粒子效果 === */
+.chat-particles,
+.voice-particles,
+.particles {
+    display: none !important;
+}
+
+/* === 禁用渐变动画 === */
+.chat-gradient-overlay,
+.gradient-overlay {
+    animation: none !important;
+}
+
+/* === 保留技术栈动画（由 JS 控制）=== */
+.tech-logos-track {
+    will-change: transform !important;
+    /* 不再使用 CSS animation，由 Web Animations API 控制 */
+}
+
+/* === 保留介绍模块所有动画 === */
+.intro-section *,
+.intro-section::before,
+.intro-section::after,
+.intro-header,
+.intro-title,
+.intro-subtitle,
+.intro-feature-card,
+.intro-feature-card::before,
+.intro-feature-card::after,
+.intro-feature-icon,
+.intro-feature-icon::before,
+.intro-divider,
+.scroll-float,
+.scroll-float *,
+.typing-text,
+.typing-cursor {
+    animation: initial !important;
+}
+
+/* 允许背景动画 */
+.intro-section::before {
+    animation: gridMove 20s linear infinite !important;
+}
+
+.intro-section::after {
+    animation: pulse 4s ease-in-out infinite !important;
+}
+
+/* 允许标题动画 */
+.intro-title {
+    animation: gradientShift 8s ease infinite !important;
+}
+
+.intro-subtitle {
+    animation: fadeIn 1s ease 0.3s forwards !important;
+}
+
+/* 允许卡片悬停动画 */
+.intro-feature-card:hover::before {
+    animation: rotate 10s linear infinite !important;
+}
+
+.intro-feature-card:hover::after {
+    animation: shimmer 2s linear infinite !important;
+}
+
+/* 允许打字机光标闪烁 */
+.typing-cursor {
+    animation: blink 0.5s infinite !important;
+}
+
+@keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+/* 允许REF动画 */
+[data-animate],
+.ref-animate-ready,
+.ref-animate-in {
+    animation: initial !important;
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* === 波浪动画保留（加载时需要） === */
+.wave-bar {
+    animation: wave 1s ease-in-out infinite !important;
+}
+
+@keyframes wave {
+    0%, 100% { height: 24px; opacity: 0.5; }
+    50% { height: 40px; opacity: 1; }
+}
+
+/* === 输入框保留基本过渡 === */
+.voice-textarea,
+.chat-input,
+input,
+textarea {
+    transition: border-color 0.2s ease, background 0.2s ease !important;
+}
+
+/* === 按钮保留悬停过渡 === */
+.voice-generate-btn,
+.preset-btn,
+.action-btn,
+.btn {
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.voice-generate-btn:hover:not(:disabled) {
+    transform: translateY(-2px) !important;
+}
+
+.preset-btn:hover {
+    transform: translateY(-2px) !important;
+}
+
+/* === 导航栏保留必要过渡 === */
+.navbar {
+    transition: all 0.3s ease !important;
+}
+
+/* === 移除图片缩放效果 === */
+img {
+    transform: none !important;
+    transition: none !important;
+}
+
+.hero-bg-image,
+.voice-bg-image {
+    transform: scale(1) !important;
+    filter: blur(1px) brightness(0.8) !important;
+}
+
+/* === 移除光效 === */
+.avatar-glow,
+.glow-effect,
+[class*="glow"] {
+    opacity: 0 !important;
+    display: none !important;
+}
+
+/* === 移除阴影动画 === */
+[class*="shadow-anim"] {
+    animation: none !important;
+}
+
+/* === 确保布局稳定 === */
+* {
+    will-change: auto !important;
+}
+
+/* === 保留平滑滚动，但不使用snap（改用sticky层叠效果） === */
+html {
+    scroll-behavior: smooth !important;
+    scroll-snap-type: none !important;
+}
+
+/* 允许sticky定位（用于层叠滚动效果） */
+#chat {
+    position: sticky !important;
+}
+
+/* === 禁用loading spinner的多余动画（保留旋转） === */
+.loading-spinner {
+    animation: spin 1s linear infinite !important;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}

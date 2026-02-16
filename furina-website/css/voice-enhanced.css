@@ -1,0 +1,376 @@
+/* ==========================================
+   🎵 语音生成页面 - 顶级商业版样式
+   MASTER-LEVEL VOICE INTERFACE
+   ========================================== */
+
+/* === 🌊 语音区域背景 === */
+.voice-section {
+    position: relative;
+    padding: var(--space-24) 0;
+    background: linear-gradient(135deg, #1E293B 0%, #0F172A 50%, #1E293B 100%);
+    overflow: hidden;
+}
+
+.voice-background {
+    position: absolute;
+    inset: 0;
+    background: 
+        radial-gradient(circle at 30% 20%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 70% 80%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+    animation: voiceBackgroundShift 15s ease-in-out infinite;
+}
+
+@keyframes voiceBackgroundShift {
+    0%, 100% { opacity: 0.3; transform: rotate(0deg); }
+    50% { opacity: 0.6; transform: rotate(180deg); }
+}
+
+/* === 🎯 语音容器 === */
+.voice-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.voice-card {
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-backdrop);
+    border: var(--glass-border);
+    border-radius: var(--radius-3xl);
+    padding: var(--space-8);
+    box-shadow: var(--shadow-2xl);
+    position: relative;
+    overflow: hidden;
+}
+
+.voice-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, 
+        rgba(139, 92, 246, 0.05) 0%, 
+        rgba(59, 130, 246, 0.05) 50%, 
+        rgba(245, 158, 11, 0.05) 100%
+    );
+    opacity: 0;
+    transition: opacity var(--duration-300);
+}
+
+.voice-card:hover::before {
+    opacity: 1;
+}
+
+/* === 🎤 语音头部 === */
+.voice-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: var(--space-8);
+}
+
+.voice-avatar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.voice-avatar .avatar-ring {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border: 3px solid transparent;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #8B5CF6, #3B82F6, #F59E0B) border-box;
+    mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    mask-composite: xor;
+    animation: rotate 8s linear infinite;
+}
+
+.voice-avatar svg {
+    filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.6));
+    z-index: 1;
+}
+
+.voice-title h3 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0 0 var(--space-2);
+}
+
+.voice-status {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.9375rem;
+    color: var(--text-secondary);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: #10B981;
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+    box-shadow: 0 0 10px #10B981;
+}
+
+/* === 📝 语音内容区域 === */
+.voice-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+    align-items: start;
+}
+
+.voice-left {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.voice-input-section {
+    position: relative;
+}
+
+.voice-label {
+    display: block;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: var(--space-3);
+}
+
+.voice-textarea {
+    width: 100%;
+    min-height: 120px;
+    background: var(--glass-bg);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: var(--radius-xl);
+    padding: var(--space-4);
+    color: var(--text-primary);
+    font-size: 1rem;
+    line-height: 1.6;
+    resize: vertical;
+    transition: all var(--duration-200) var(--ease-out);
+}
+
+.voice-textarea:focus {
+    outline: none;
+    border-color: rgba(139, 92, 246, 0.5);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+    background: var(--glass-bg-hover);
+}
+
+.voice-textarea::placeholder {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.voice-char-count {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: var(--space-2);
+    font-size: 0.8125rem;
+    color: var(--text-muted);
+}
+
+/* === 🚀 预设按钮 === */
+.voice-presets {
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: var(--radius-xl);
+    padding: var(--space-5);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.preset-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+}
+
+.preset-btn {
+    padding: var(--space-3) var(--space-4);
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    transition: all var(--duration-200) var(--ease-out);
+    text-align: left;
+}
+
+.preset-btn:hover {
+    background: var(--glass-bg);
+    color: var(--text-primary);
+    border-color: rgba(139, 92, 246, 0.3);
+    transform: translateY(-1px);
+}
+
+/* === 🎵 语音右侧控制 === */
+.voice-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-6);
+    padding: var(--space-6);
+    background: linear-gradient(135deg, 
+        rgba(139, 92, 246, 0.05) 0%, 
+        rgba(59, 130, 246, 0.05) 100%
+    );
+    border-radius: var(--radius-2xl);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.voice-generate-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-8);
+    background: var(--gradient-primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-xl);
+    font-size: 1.125rem;
+    font-weight: 600;
+    transition: all var(--duration-300) var(--ease-bounce);
+    position: relative;
+    overflow: hidden;
+}
+
+.voice-generate-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: all var(--duration-500) var(--ease-out);
+}
+
+.voice-generate-btn:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: var(--shadow-glow-blue);
+}
+
+.voice-generate-btn:hover::before {
+    width: 200px;
+    height: 200px;
+}
+
+.voice-generate-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* === ⚡ 加载状态 === */
+.voice-loading {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(139, 92, 246, 0.3);
+    border-top: 3px solid #8B5CF6;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.voice-loading p {
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+}
+
+/* === 🎉 结果展示 === */
+.voice-result {
+    display: none;
+    width: 100%;
+    text-align: center;
+}
+
+.result-header h4 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: var(--space-4);
+}
+
+.voice-audio-player {
+    width: 100%;
+    margin: var(--space-4) 0;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.voice-download-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-6);
+    background: var(--gradient-secondary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-lg);
+    font-weight: 600;
+    transition: all var(--duration-200) var(--ease-out);
+    margin-top: var(--space-4);
+}
+
+.voice-download-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow-gold);
+}
+
+/* === ❌ 错误状态 === */
+.voice-error {
+    display: none;
+    padding: var(--space-4);
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: var(--radius-lg);
+    color: #EF4444;
+    text-align: center;
+}
+
+/* === 📱 响应式适配 === */
+@media (max-width: 768px) {
+    .voice-content {
+        grid-template-columns: 1fr;
+        gap: var(--space-6);
+    }
+    
+    .voice-header {
+        flex-direction: column;
+        text-align: center;
+        gap: var(--space-4);
+    }
+    
+    .preset-buttons {
+        grid-template-columns: 1fr;
+    }
+    
+    .voice-generate-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}

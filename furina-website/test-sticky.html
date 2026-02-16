@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试Sticky层叠滚动</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: sans-serif;
+        }
+        
+        /* Hero - 正常滚动 */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Tech-stack - 正常滚动 */
+        .tech {
+            height: 100vh;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Sticky sections - 层叠效果 */
+        .sticky-section {
+            min-height: 100vh;
+            position: sticky;
+            top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+        
+        .section1 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            z-index: 3;
+        }
+        
+        .section2 {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            z-index: 4;
+        }
+        
+        .section3 {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            z-index: 5;
+        }
+        
+        .section4 {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+            z-index: 6;
+        }
+        
+        .info {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 14px;
+            z-index: 9999;
+            max-width: 300px;
+        }
+    </style>
+</head>
+<body>
+    <div class="info">
+        <strong>测试说明：</strong><br>
+        1. 向下滚动<br>
+        2. Hero和Tech正常滚走<br>
+        3. Section1应该固定在顶部<br>
+        4. 继续滚动，Section2从底部往上覆盖Section1<br>
+        5. 依此类推...
+    </div>
+    
+    <div class="hero">Hero Section (正常滚动)</div>
+    <div class="tech">Tech-stack (正常滚动)</div>
+    
+    <div class="sticky-section section1">Section 1 (Sticky z-index:3)</div>
+    <div class="sticky-section section2">Section 2 (Sticky z-index:4)</div>
+    <div class="sticky-section section3">Section 3 (Sticky z-index:5)</div>
+    <div class="sticky-section section4">Section 4 (Sticky z-index:6)</div>
+    
+    <script>
+        // 调试：监听滚动，显示当前position状态
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.sticky-section');
+            sections.forEach(section => {
+                const computed = window.getComputedStyle(section);
+                console.log(`${section.className}: position=${computed.position}, z-index=${computed.zIndex}`);
+            });
+        });
+    </script>
+</body>
+</html>

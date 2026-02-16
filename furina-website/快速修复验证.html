@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>快速验证修复</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        h1 {
+            color: #667eea;
+            text-align: center;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        .status {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .ok { background: #48bb78; color: white; }
+        .info { background: #4299e1; color: white; }
+        .warning { background: #ed8936; color: white; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>🌊 芙宁娜AI对话修复</h1>
+        
+        <div class="status info">
+            ✅ JavaScript已修复<br>
+            ✅ CSS已修复<br>
+            ✅ 事件绑定已优化
+        </div>
+        
+        <button class="btn" onclick="window.location.href='index.html#chat'">
+            🎯 打开主页对话（记得刷新缓存）
+        </button>
+        
+        <button class="btn" onclick="testAPI()">
+            🧪 测试后端API
+        </button>
+        
+        <button class="btn" onclick="openWithRefresh()">
+            🔄 强制刷新并打开主页
+        </button>
+        
+        <div id="result"></div>
+        
+        <div class="status warning" style="margin-top: 30px;">
+            <strong>⚠️ 重要提示</strong><br><br>
+            打开主页后必须：<br>
+            <strong>按 Cmd+Shift+R (Mac)</strong><br>
+            或<br>
+            <strong>按 Ctrl+Shift+R (Windows)</strong><br>
+            清除缓存并刷新！
+        </div>
+    </div>
+    
+    <script>
+        async function testAPI() {
+            const result = document.getElementById('result');
+            result.innerHTML = '<div class="status info">测试中...</div>';
+            
+            try {
+                const response = await fetch('http://127.0.0.1:8000/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: '测试修复' })
+                });
+                
+                const data = await response.json();
+                
+                result.innerHTML = `
+                    <div class="status ok">
+                        ✓ API测试成功！<br><br>
+                        芙宁娜说: ${data.response}
+                    </div>
+                `;
+            } catch (error) {
+                result.innerHTML = `
+                    <div class="status warning">
+                        ✗ API连接失败<br><br>
+                        请确保后端运行：<br>
+                        cd /Volumes/Seagate/Furinaaa/furina-ai/src<br>
+                        python3 app.py
+                    </div>
+                `;
+            }
+        }
+        
+        function openWithRefresh() {
+            const win = window.open('index.html#chat', '_blank');
+            setTimeout(() => {
+                alert('页面已打开！\n\n现在请按：\n\nMac: Cmd + Shift + R\nWindows: Ctrl + Shift + R\n\n清除缓存并刷新页面！');
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
