@@ -23,7 +23,7 @@
 <div align="center">
 
 ### 🏠 主页界面
-<img src="assets/screenshots/2e95730cd42f89a4814c397d3bc402de.jpg" alt="主页" width="90%"/>
+<img src="assets/screenshots/9a9b1dceb3f1a8d6f44e6f58e5f7cd13.jpg" alt="主页" width="90%"/>
 
 *优雅的主页设计,展示项目核心功能和导航*
 
