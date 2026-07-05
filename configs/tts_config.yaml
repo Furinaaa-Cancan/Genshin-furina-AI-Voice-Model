@@ -6,8 +6,8 @@ tts:
   # GPT-SoVITS模型路径（使用实际可用的模型）
   models:
     # 使用实际存在的模型（完整路径）
-    gpt_model: "/Volumes/Seagate/Furinaaa/GPT-SoVITS/GPT_SoVITS/pretrained_models/s1bert25hz-2kh-longer-epoch=68e-step=50232.ckpt"
-    sovits_model: "/Volumes/Seagate/Furinaaa/GPT-SoVITS/logs/furina-voice/logs_s2_v2Pro/G_950.pth"
+    gpt_model: "/Volumes/Seagate/GitHub项目/Furinaaa/GPT-SoVITS/GPT_SoVITS/pretrained_models/s1bert25hz-2kh-longer-epoch=68e-step=50232.ckpt"
+    sovits_model: "/Volumes/Seagate/GitHub项目/Furinaaa/GPT-SoVITS/logs/furina-voice/logs_s2_v2Pro/G_950.pth"
     
     # 预训练基础模型（如果还没训练芙宁娜模型）
     pretrained:
@@ -16,7 +16,7 @@ tts:
   
   # 参考音频（用于零样本推理）
   reference:
-    audio_path: "/Volumes/Seagate/Furinaaa/GPT-SoVITS/output/slicer_opt/fyningna.wav_0000078400_0000283840.wav"
+    audio_path: "/Volumes/Seagate/GitHub项目/Furinaaa/GPT-SoVITS/output/slicer_opt/fyningna.wav_0000078400_0000283840.wav"
     text: "芙宁娜"
     language: "zh"
   
@@ -45,4 +45,3 @@ cosyvoice:
   enabled: false
   model_path: "models/tts/cosyvoice2-0.5b"
   reference_audio: "data/voice_processed/furina_ref.wav"
-

@@ -1,1 +1,1 @@
-{"GPT": {"v2": "/Volumes/Seagate/Furinaaa/GPT-SoVITS/GPT_weights_v2Pro/furina-e15.ckpt"}, "SoVITS": {}}
+{"GPT": {"v2": "/Volumes/Seagate/GitHub项目/Furinaaa/GPT-SoVITS/GPT_SoVITS/pretrained_models/s1bert25hz-2kh-longer-epoch=68e-step=50232.ckpt"}, "SoVITS": {"v2": "/Volumes/Seagate/GitHub项目/Furinaaa/GPT-SoVITS/logs/furina-voice/logs_s2_v2Pro/G_950.pth"}}

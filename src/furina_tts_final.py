@@ -178,10 +178,10 @@ async def test_furina_tts():
     print("="*60 + "\n")
     
     tts = FurinaTTSFinal(
-        gpt_model_path="/Volumes/Seagate/Furinaaa/GPT-SoVITS/GPT_weights_v2Pro/furina-e15.ckpt",
-        sovits_model_path="/Volumes/Seagate/Furinaaa/GPT-SoVITS/SoVITS_weights_v2Pro/furina_e10_s3750.pth",
-        reference_audio="/Volumes/Seagate/Furinaaa/furina-ai/data/voice_raw/fyningna.wav",
-        reference_text="枫丹的子民们，聆听正义的判决吧！",
+        gpt_model_path=str(Path(__file__).parent.parent.parent / "GPT-SoVITS/GPT_SoVITS/pretrained_models/s1bert25hz-2kh-longer-epoch=68e-step=50232.ckpt"),
+        sovits_model_path=str(Path(__file__).parent.parent.parent / "GPT-SoVITS/logs/furina-voice/logs_s2_v2Pro/G_950.pth"),
+        reference_audio=str(Path(__file__).parent.parent.parent / "GPT-SoVITS/output/slicer_opt/fyningna.wav_0000078400_0000283840.wav"),
+        reference_text="芙宁娜",
     )
     
     if not tts.model_loaded:

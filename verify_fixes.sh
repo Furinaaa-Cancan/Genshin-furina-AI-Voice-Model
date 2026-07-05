@@ -5,7 +5,9 @@ echo "  验证所有修复是否正确应用"
 echo "=========================================="
 echo ""
 
-cd /Volumes/Seagate/Furinaaa/furina-ai || exit 1
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+WORKSPACE_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+cd "$SCRIPT_DIR" || exit 1
 
 # 颜色
 GREEN='\033[0;32m'
@@ -18,8 +20,8 @@ fail=0
 
 # 检查 1: TTS 配置文件
 echo "[1/5] 检查 TTS 配置文件..."
-if grep -q "furina-e15.ckpt" configs/tts_config.yaml && \
-   grep -q "furina_e10_s3750.pth" configs/tts_config.yaml; then
+if grep -q "s1bert25hz-2kh-longer-epoch=68e-step=50232.ckpt" configs/tts_config.yaml && \
+   grep -q "G_950.pth" configs/tts_config.yaml; then
     echo -e "${GREEN}✓${NC} TTS 配置使用正确的训练模型"
     ((pass++))
 else
@@ -30,8 +32,8 @@ echo ""
 
 # 检查 2: TTS 函数名
 echo "[2/5] 检查 TTS 函数名..."
-if grep -q "change_sovits_weights," src/tts_service.py && \
-   grep -q "change_gpt_weights," src/tts_service.py && \
+if grep -q "change_sovits_weights" src/tts_service.py && \
+   grep -q "change_gpt_weights" src/tts_service.py && \
    ! grep -q "change_sovits_weights_l" src/tts_service.py && \
    ! grep -q "change_gpt_weights_l" src/tts_service.py; then
     echo -e "${GREEN}✓${NC} TTS 函数名正确"
@@ -67,9 +69,9 @@ echo ""
 
 # 检查 5: 模型文件存在
 echo "[5/5] 检查训练模型文件..."
-if [ -f "/Volumes/Seagate/Furinaaa/GPT-SoVITS/GPT_weights_v2Pro/furina-e15.ckpt" ] && \
-   [ -f "/Volumes/Seagate/Furinaaa/GPT-SoVITS/SoVITS_weights_v2Pro/furina_e10_s3750.pth" ] && \
-   [ -f "/Volumes/Seagate/Furinaaa/furina-ai/data/voice_raw/fyningna.wav" ]; then
+if [ -f "$WORKSPACE_DIR/GPT-SoVITS/GPT_SoVITS/pretrained_models/s1bert25hz-2kh-longer-epoch=68e-step=50232.ckpt" ] && \
+   [ -f "$WORKSPACE_DIR/GPT-SoVITS/logs/furina-voice/logs_s2_v2Pro/G_950.pth" ] && \
+   [ -f "$WORKSPACE_DIR/GPT-SoVITS/output/slicer_opt/fyningna.wav_0000078400_0000283840.wav" ]; then
     echo -e "${GREEN}✓${NC} 所有训练模型文件存在"
     ((pass++))
 else
@@ -104,8 +106,6 @@ else
     echo "  - CORS_FIX.md"
     echo ""
 fi
-
-
 
 
 

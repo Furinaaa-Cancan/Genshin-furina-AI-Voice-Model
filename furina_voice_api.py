@@ -13,7 +13,10 @@ import soundfile as sf
 from pathlib import Path
 
 # 添加GPT-SoVITS路径
-gpt_sovits_path = "/Volumes/Seagate/Furinaaa/GPT-SoVITS"
+PROJECT_ROOT = Path(__file__).resolve().parent
+WORKSPACE_ROOT = PROJECT_ROOT.parent
+GPT_SOVITS_ROOT = WORKSPACE_ROOT / "GPT-SoVITS"
+gpt_sovits_path = str(GPT_SOVITS_ROOT)
 sys.path.append(gpt_sovits_path)
 
 # 导入GPT-SoVITS模块
@@ -33,9 +36,9 @@ i18n = I18nAuto()
 
 # 模型配置
 CONFIG = {
-    "gpt_model_path": f"{gpt_sovits_path}/GPT_SoVITS/pretrained_models/s1bert25hz-2kh-longer-epoch=68e-step=50232.ckpt",
-    "sovits_model_path": f"{gpt_sovits_path}/logs/furina-voice/logs_s2_v2Pro/G_950.pth",
-    "ref_audio_path": f"{gpt_sovits_path}/output/slicer_opt/fyningna.wav_0000078400_0000283840.wav",
+    "gpt_model_path": str(GPT_SOVITS_ROOT / "GPT_SoVITS/pretrained_models/s1bert25hz-2kh-longer-epoch=68e-step=50232.ckpt"),
+    "sovits_model_path": str(GPT_SOVITS_ROOT / "logs/furina-voice/logs_s2_v2Pro/G_950.pth"),
+    "ref_audio_path": str(GPT_SOVITS_ROOT / "output/slicer_opt/fyningna.wav_0000078400_0000283840.wav"),
     "ref_text": "你好，这是一个测试。",
     "output_dir": "/tmp/furina_voice_output"
 }

@@ -11,7 +11,8 @@ GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 NC='\033[0m'
 
-BASE_DIR="/Volumes/Seagate/Furinaaa"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+BASE_DIR="$(cd "$SCRIPT_DIR/../.." && pwd)"
 FURINA_AI="$BASE_DIR/furina-ai"
 
 echo "Step 1: 克隆 GPT-SoVITS"

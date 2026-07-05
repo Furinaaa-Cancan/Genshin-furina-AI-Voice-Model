@@ -225,9 +225,10 @@ async def test_gpt_sovits_tts():
     """测试GPT-SoVITS TTS API"""
     
     # 配置路径
-    gpt_model = "/Volumes/Seagate/Furinaaa/GPT-SoVITS/GPT_weights_v2Pro/furina-e15.ckpt"
-    sovits_model = "/Volumes/Seagate/Furinaaa/GPT-SoVITS/SoVITS_weights_v2Pro/furina_e10_s3750.pth"
-    reference_audio = "/Volumes/Seagate/Furinaaa/furina-ai/data/voice_raw/fyningna.wav"
+    gpt_sovits_root = Path(__file__).parent.parent.parent / "GPT-SoVITS"
+    gpt_model = str(gpt_sovits_root / "GPT_SoVITS/pretrained_models/s1bert25hz-2kh-longer-epoch=68e-step=50232.ckpt")
+    sovits_model = str(gpt_sovits_root / "logs/furina-voice/logs_s2_v2Pro/G_950.pth")
+    reference_audio = str(gpt_sovits_root / "output/slicer_opt/fyningna.wav_0000078400_0000283840.wav")
     
     print("=== 测试GPT-SoVITS TTS API ===\n")
     
@@ -244,7 +245,7 @@ async def test_gpt_sovits_tts():
     if not tts.model_loaded:
         print("⚠️ GPT-SoVITS API未就绪")
         print("请先手动启动GPT-SoVITS服务器:")
-        print("  cd /Volumes/Seagate/Furinaaa/GPT-SoVITS")
+        print(f"  cd {gpt_sovits_root}")
         print("  python api_v2.py")
         return
     

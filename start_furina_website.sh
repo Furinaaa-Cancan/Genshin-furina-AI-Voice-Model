@@ -2,6 +2,11 @@
 
 echo "🎭 启动芙宁娜语音网站..."
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+WORKSPACE_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+GPT_SOVITS_DIR="$WORKSPACE_DIR/GPT-SoVITS"
+WEBSITE_DIR="$SCRIPT_DIR/furina-website"
+
 # 检查conda环境
 if ! command -v conda &> /dev/null; then
     echo "❌ 请先安装Anaconda/Miniconda"
@@ -15,7 +20,7 @@ lsof -ti:8080 2>/dev/null | xargs kill -9 2>/dev/null || true
 
 # 启动后端API
 echo "🔄 启动后端API服务器..."
-cd /Volumes/Seagate/Furinaaa/GPT-SoVITS
+cd "$GPT_SOVITS_DIR" || exit 1
 conda activate gpt-sovits && python furina_voice_api.py &
 API_PID=$!
 echo "📝 API PID: $API_PID"
@@ -35,7 +40,7 @@ fi
 
 # 启动前端服务器
 echo "🔄 启动前端网页服务器..."
-cd /Volumes/Seagate/Furinaaa/furina-ai/furina-website
+cd "$WEBSITE_DIR" || exit 1
 python3 -m http.server 8080 &
 WEB_PID=$!
 echo "📝 WEB PID: $WEB_PID"

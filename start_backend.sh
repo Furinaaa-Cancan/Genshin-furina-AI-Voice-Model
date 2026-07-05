@@ -4,6 +4,8 @@
 
 echo "🌊 启动芙宁娜AI语音对话服务..."
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 # 激活conda环境
 source ~/miniconda3/etc/profile.d/conda.sh
 conda activate gpt-sovits
@@ -15,5 +17,5 @@ python3 -c "import ollama; print('✓ ollama已加载')" || {
 }
 
 # 启动服务
-cd /Volumes/Seagate/Furinaaa/furina-ai/src
+cd "$SCRIPT_DIR/src" || exit 1
 python3 app.py

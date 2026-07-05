@@ -5,13 +5,18 @@ import os
 import sys
 import subprocess
 import time
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent
+WORKSPACE_ROOT = PROJECT_ROOT.parent
+GPT_SOVITS_ROOT = WORKSPACE_ROOT / "GPT-SoVITS"
 
 def start_gpt_sovits_api():
     """启动GPT-SoVITS API服务器"""
     
     print("🚀 启动GPT-SoVITS API服务器...")
     
-    gpt_sovits_path = "/Volumes/Seagate/Furinaaa/GPT-SoVITS"
+    gpt_sovits_path = str(GPT_SOVITS_ROOT)
     
     # 切换到GPT-SoVITS目录
     os.chdir(gpt_sovits_path)
@@ -53,7 +58,7 @@ def start_web_interface():
     
     print("🌐 启动Web界面...")
     
-    gpt_sovits_path = "/Volumes/Seagate/Furinaaa/GPT-SoVITS"
+    gpt_sovits_path = str(GPT_SOVITS_ROOT)
     
     # 切换到GPT-SoVITS目录
     os.chdir(gpt_sovits_path)
@@ -111,7 +116,7 @@ def main():
         # 启动API服务器
         api_process = subprocess.Popen(
             ["python", "api_v2.py", "--host", "0.0.0.0", "--port", "9880"],
-            cwd="/Volumes/Seagate/Furinaaa/GPT-SoVITS"
+            cwd=str(GPT_SOVITS_ROOT)
         )
         
         time.sleep(3)
@@ -119,7 +124,7 @@ def main():
         # 启动Web界面
         web_process = subprocess.Popen(
             ["python", "webui.py"],
-            cwd="/Volumes/Seagate/Furinaaa/GPT-SoVITS"
+            cwd=str(GPT_SOVITS_ROOT)
         )
         
         print("✅ 两个服务都已启动")

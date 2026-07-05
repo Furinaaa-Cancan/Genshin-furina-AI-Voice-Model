@@ -13,7 +13,9 @@ def test_model_files():
     """测试模型文件是否存在"""
     print("🔍 检查模型文件...")
     
-    gpt_sovits_path = "/Volumes/Seagate/Furinaaa/GPT-SoVITS"
+    project_root = Path(__file__).resolve().parent
+    workspace_root = project_root.parent
+    gpt_sovits_path = str(workspace_root / "GPT-SoVITS")
     files_to_check = [
         f"{gpt_sovits_path}/logs/furina-voice/logs_s2_v2Pro/G_950.pth",
         f"{gpt_sovits_path}/GPT_SoVITS/pretrained_models/s1bert25hz-2kh-longer-epoch=68e-step=50232.ckpt",
@@ -58,7 +60,7 @@ def start_api_server():
             ['python3', 'furina_voice_api.py'],
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
-            cwd='/Volumes/Seagate/Furinaaa/furina-ai'
+            cwd=str(Path(__file__).resolve().parent)
         )
         
         # 等待服务器启动

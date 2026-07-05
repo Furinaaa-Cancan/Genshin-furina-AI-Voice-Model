@@ -12,7 +12,7 @@ YELLOW='\033[1;33m'
 NC='\033[0m' # No Color
 
 # 项目根目录
-PROJECT_ROOT="/Volumes/Seagate/Furinaaa/furina-ai"
+PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$PROJECT_ROOT" || exit 1
 
 # 清理函数
@@ -155,7 +155,6 @@ TAIL_PID=$!
 
 # 等待中断信号
 wait $BACKEND_PID
-
 
 
 

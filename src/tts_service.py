@@ -330,11 +330,10 @@ if __name__ == "__main__":
     async def test():
         print("=== 测试TTS服务 ===\n")
         
-        # 确保这些路径是正确的，并且模型文件存在
-        # 请根据你的实际路径修改
-        _gpt_model_path = "/Volumes/Seagate/Furinaaa/GPT-SoVITS/GPT_weights_v2Pro/furina-e15.ckpt"
-        _sovits_model_path = "/Volumes/Seagate/Furinaaa/GPT-SoVITS/SoVITS_weights_v2Pro/furina_e10_s3750.pth"
-        _reference_audio = "/Volumes/Seagate/Furinaaa/furina-ai/data/voice_raw/fyningna.wav"
+        gpt_sovits_root = Path(__file__).parent.parent.parent / "GPT-SoVITS"
+        _gpt_model_path = str(gpt_sovits_root / "GPT_SoVITS/pretrained_models/s1bert25hz-2kh-longer-epoch=68e-step=50232.ckpt")
+        _sovits_model_path = str(gpt_sovits_root / "logs/furina-voice/logs_s2_v2Pro/G_950.pth")
+        _reference_audio = str(gpt_sovits_root / "output/slicer_opt/fyningna.wav_0000078400_0000283840.wav")
 
         # 检查测试文件是否存在
         if not Path(_gpt_model_path).exists():
@@ -354,7 +353,7 @@ if __name__ == "__main__":
                 gpt_model_path=_gpt_model_path,
                 sovits_model_path=_sovits_model_path,
                 reference_audio=_reference_audio,
-                reference_text="枫丹的子民们，聆听正义的判决吧！", # 更改参考文本以匹配音频内容
+                reference_text="芙宁娜",
                 reference_language="zh",
                 device="mps" # 或者 "cpu", "cuda"
             )
@@ -383,4 +382,3 @@ if __name__ == "__main__":
             print(f"测试TTS服务时发生错误: {e}")
 
     asyncio.run(test())
-

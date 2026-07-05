@@ -74,7 +74,7 @@ async def test_tts_api():
     except Exception as e:
         print(f"✗ TTS API不可用: {e}")
         print("提示: 请先启动GPT-SoVITS服务器")
-        print("  cd /Volumes/Seagate/Furinaaa/GPT-SoVITS")
+        print(f"  cd {Path(__file__).resolve().parent.parent / 'GPT-SoVITS'}")
         print("  conda activate gpt-sovits")
         print("  python furina_voice_api.py")
         return False

@@ -15,6 +15,11 @@ RED='\033[0;31m'
 BLUE='\033[0;34m'
 NC='\033[0m' # No Color
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+WORKSPACE_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+GPT_SOVITS_DIR="$WORKSPACE_DIR/GPT-SoVITS"
+WEBSITE_DIR="$SCRIPT_DIR/furina-website"
+
 # 检查端口是否被占用
 check_port() {
     if lsof -Pi :$1 -sTCP:LISTEN -t >/dev/null ; then
@@ -70,7 +75,7 @@ if ! check_backend; then
     echo -e "${BLUE}[1/2]${NC} 启动芙宁娜AI后端服务..."
     echo ""
     echo "在新终端窗口运行："
-    echo "  cd /Volumes/Seagate/Furinaaa/furina-ai/src"
+    echo "  cd \"$SCRIPT_DIR/src\""
     echo "  python3 app.py"
     echo ""
     read -p "按回车键继续（请确保已启动后端）..."
@@ -79,7 +84,7 @@ fi
 if ! check_website; then
     echo ""
     echo -e "${BLUE}[2/2]${NC} 启动网站服务..."
-    cd /Volumes/Seagate/Furinaaa/furina-ai/furina-website
+    cd "$WEBSITE_DIR" || exit 1
     
     # 清理端口
     lsof -ti:8080 | xargs kill -9 2>/dev/null

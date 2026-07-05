@@ -16,7 +16,7 @@ print("=" * 60)
 
 # 配置
 API_URL = "http://127.0.0.1:9880"
-GPT_SOVITS_ROOT = Path("/Volumes/Seagate/Furinaaa/GPT-SoVITS")
+GPT_SOVITS_ROOT = Path(__file__).resolve().parent.parent / "GPT-SoVITS"
 
 # 测试文本
 TEST_TEXTS = [

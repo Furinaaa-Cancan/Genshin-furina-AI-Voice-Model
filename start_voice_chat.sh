@@ -13,6 +13,10 @@ YELLOW='\033[1;33m'
 RED='\033[0;31m'
 NC='\033[0m' # No Color
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+WORKSPACE_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+GPT_SOVITS_DIR="$WORKSPACE_DIR/GPT-SoVITS"
+
 # 检查依赖
 check_dependency() {
     if command -v $1 &> /dev/null; then
@@ -38,7 +42,7 @@ echo ""
 echo -e "${YELLOW}[1/2]${NC} 启动GPT-SoVITS语音API服务..."
 echo "在新终端窗口中运行以下命令："
 echo ""
-echo "  cd /Volumes/Seagate/Furinaaa/GPT-SoVITS"
+echo "  cd \"$GPT_SOVITS_DIR\""
 echo "  conda activate gpt-sovits"
 echo "  python furina_voice_api.py"
 echo ""
@@ -67,7 +71,7 @@ echo "检查Python依赖..."
 pip3 install -q -r requirements.txt 2>/dev/null
 
 # 启动应用
-cd /Volumes/Seagate/Furinaaa/furina-ai/src
+cd "$SCRIPT_DIR/src" || exit 1
 echo ""
 echo -e "${GREEN}✓${NC} 正在启动芙宁娜AI服务..."
 echo ""

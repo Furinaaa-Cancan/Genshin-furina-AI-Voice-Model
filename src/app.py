@@ -81,12 +81,12 @@ def load_config():
             "tts": {
                 "tts": {
                     "models": {
-                        "gpt_model": "/Volumes/Seagate/Furinaaa/GPT-SoVITS/GPT_weights_v2Pro/furina-e15.ckpt",
-                        "sovits_model": "/Volumes/Seagate/Furinaaa/GPT-SoVITS/SoVITS_weights_v2Pro/furina_e10_s3750.pth"
+                        "gpt_model": "/Volumes/Seagate/GitHub项目/Furinaaa/GPT-SoVITS/GPT_SoVITS/pretrained_models/s1bert25hz-2kh-longer-epoch=68e-step=50232.ckpt",
+                        "sovits_model": "/Volumes/Seagate/GitHub项目/Furinaaa/GPT-SoVITS/logs/furina-voice/logs_s2_v2Pro/G_950.pth"
                     },
                     "reference": {
-                        "audio_path": "data/voice_raw/fyningna.wav",
-                        "text": "枫丹的子民们，聆听正义的判决吧！",
+                        "audio_path": "/Volumes/Seagate/GitHub项目/Furinaaa/GPT-SoVITS/output/slicer_opt/fyningna.wav_0000078400_0000283840.wav",
+                        "text": "芙宁娜",
                         "language": "zh"
                     }
                 }
@@ -204,7 +204,7 @@ def initialize_services():
             else:
                 logger.warning("⚠ GPT-SoVITS API未就绪")
                 logger.info("提示：请先启动GPT-SoVITS服务器：")
-                logger.info("  cd /Volumes/Seagate/Furinaaa/GPT-SoVITS")
+                logger.info(f"  cd {Path(__file__).resolve().parents[2] / 'GPT-SoVITS'}")
                 logger.info("  python api_v2.py")
                 raise Exception("GPT-SoVITS API未就绪")
                 
@@ -732,4 +732,3 @@ if __name__ == "__main__":
         sys.path.insert(0, str(gpt_sovits_root))
 
     main()
-

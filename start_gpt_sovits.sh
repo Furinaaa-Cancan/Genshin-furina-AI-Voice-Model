@@ -6,8 +6,12 @@
 echo "🌊 启动GPT-SoVITS API服务器..."
 echo "================================"
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+WORKSPACE_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+GPT_SOVITS_DIR="$WORKSPACE_DIR/GPT-SoVITS"
+
 # 切换到GPT-SoVITS目录
-cd /Volumes/Seagate/Furinaaa/GPT-SoVITS
+cd "$GPT_SOVITS_DIR" || exit 1
 
 # 检查api_v2.py是否存在
 if [ -f "api_v2.py" ]; then

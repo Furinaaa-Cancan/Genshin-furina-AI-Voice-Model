@@ -20,8 +20,8 @@ os.environ["bert_path"] = str(gpt_sovits_root / "GPT_SoVITS/pretrained_models/ch
 os.environ["cnhubert_base_path"] = str(gpt_sovits_root / "GPT_SoVITS/pretrained_models/chinese-hubert-base")
 
 # 设置GPT和SoVITS模型路径环境变量（覆盖weight.json配置）
-os.environ["gpt_path"] = str(gpt_sovits_root / "GPT_weights_v2Pro/furina-e15.ckpt")
-os.environ["sovits_path"] = str(gpt_sovits_root / "SoVITS_weights_v2Pro/furina_e10_s3750.pth")
+os.environ["gpt_path"] = str(gpt_sovits_root / "GPT_SoVITS/pretrained_models/s1bert25hz-2kh-longer-epoch=68e-step=50232.ckpt")
+os.environ["sovits_path"] = str(gpt_sovits_root / "logs/furina-voice/logs_s2_v2Pro/G_950.pth")
 
 print("=== 测试芙宁娜 TTS 服务 ===\n")
 
@@ -34,10 +34,10 @@ except ImportError as e:
     sys.exit(1)
 
 # 模型路径
-GPT_MODEL = "/Volumes/Seagate/Furinaaa/GPT-SoVITS/GPT_weights_v2Pro/furina-e15.ckpt"
-SOVITS_MODEL = "/Volumes/Seagate/Furinaaa/GPT-SoVITS/SoVITS_weights_v2Pro/furina_e10_s3750.pth"
-REFERENCE_AUDIO = "/Volumes/Seagate/Furinaaa/GPT-SoVITS/furina_ref_5s.wav"
-REFERENCE_TEXT = "哼哼，你好呐！"  # 匹配参考音频的文本
+GPT_MODEL = str(gpt_sovits_root / "GPT_SoVITS/pretrained_models/s1bert25hz-2kh-longer-epoch=68e-step=50232.ckpt")
+SOVITS_MODEL = str(gpt_sovits_root / "logs/furina-voice/logs_s2_v2Pro/G_950.pth")
+REFERENCE_AUDIO = str(gpt_sovits_root / "output/slicer_opt/fyningna.wav_0000078400_0000283840.wav")
+REFERENCE_TEXT = "芙宁娜"  # 匹配参考音频的文本
 
 print("\n检查文件是否存在:")
 print(f"  GPT模型: {'✅' if Path(GPT_MODEL).exists() else '❌'} {GPT_MODEL}")
@@ -139,7 +139,6 @@ except Exception as e:
     traceback.print_exc()
 
 print("\n=== 测试完成 ===")
-
 
 
 

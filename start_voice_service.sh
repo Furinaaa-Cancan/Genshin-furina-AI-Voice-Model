@@ -4,6 +4,9 @@
 
 echo "🚀 启动芙宁娜语音服务..."
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+WORKSPACE_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+
 # 检查Python环境
 if ! command -v python3 &> /dev/null; then
     echo "❌ 请先安装Python3"
@@ -30,7 +33,7 @@ else
 fi
 
 # 检查GPT-SoVITS路径
-GPT_SOVITS_PATH="/Volumes/Seagate/Furinaaa/GPT-SoVITS"
+GPT_SOVITS_PATH="$WORKSPACE_DIR/GPT-SoVITS"
 if [ ! -d "$GPT_SOVITS_PATH" ]; then
     echo "❌ GPT-SoVITS路径不存在: $GPT_SOVITS_PATH"
     exit 1
@@ -71,4 +74,5 @@ echo "按 Ctrl+C 停止服务"
 echo ""
 
 # 启动服务
+cd "$SCRIPT_DIR" || exit 1
 python3 furina_voice_api.py

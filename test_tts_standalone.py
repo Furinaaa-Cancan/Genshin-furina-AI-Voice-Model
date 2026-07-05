@@ -103,7 +103,7 @@ except ImportError as e:
     print("2. 模块路径不正确")
     print()
     print("解决方案:")
-    print("   cd /Volumes/Seagate/Furinaaa/GPT-SoVITS")
+    print(f"   cd {Path(__file__).resolve().parent.parent / 'GPT-SoVITS'}")
     print("   source venv/bin/activate")
     print("   pip install -r requirements.txt")
     sys.exit(1)
